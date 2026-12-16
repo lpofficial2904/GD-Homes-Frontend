@@ -1,0 +1,59 @@
+'use client';
+import { useState, type FormEvent } from 'react';
+import { useRouter } from 'next/navigation';
+import { ListingStudio } from './listing-studio';
+import { PropertyIcon } from './property-icon';
+import { EnquiryConfirmation, type EnquiryDelivery } from './enquiry-confirmation';
+import { areaPages } from '@/lib/seo';
+import { defaultPropertyEnquiryMessage } from '@shared/property-enquiry-message';
+
+export function ListPropertyButton({ purpose, propertyType, label }: { purpose?: 'Buy' | 'Rent'; propertyType?: string; label?: string }) {
+  const router = useRouter();
+  const [open, setOpen] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState('');
+  const [success, setSuccess] = useState(false);
+  async function publish(draft: Record<string, string>) {
+    setBusy(true); setError('');
+    try {
+      const response = await fetch('/api/properties', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(draft) });
+      const data = await response.json(); if (!response.ok) throw new Error(data.error);
+      setOpen(false); setSuccess(true); router.refresh();
+    } catch (error) { setError(error instanceof Error ? error.message : 'Please retry.'); } finally { setBusy(false); }
+  }
+  return <><button onClick={() => { setError(''); setOpen(true); }} className="mt-6 rounded-xl bg-navy px-7 py-4 text-sm font-semibold text-white hover:bg-[#29513d]">{label || 'List your Jaipur property'}</button>{success && <p role="status" className="mt-3 text-sm text-[#5c7950]">Your property is published.</p>}{open && <ListingStudio busy={busy} error={error} close={() => { if (!busy) setOpen(false); }} publish={publish} initialPurpose={purpose} initialType={propertyType}/>}</>;
+}
+export function PropertyEnquiry({ id, title, price, purpose, priceLabel, priceSuffix, totalPrice, formId = 'property-enquiry-form', onSuccess }: { id?: string; title?: string; price?: string; purpose?: string; priceLabel?: string; priceSuffix?: string; totalPrice?: string; formId?: string; onSuccess?: (delivery: EnquiryDelivery) => void }) {
+  const [busy, setBusy] = useState(false); const [error, setError] = useState(''); const [sent, setSent] = useState(false);
+  const [location, setLocation] = useState('');
+  const [delivery, setDelivery] = useState<EnquiryDelivery>({});
+  async function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault(); setBusy(true); setError('');
+    const body = { ...Object.fromEntries(new FormData(event.currentTarget)), ...(id ? { propertyId: id, enquiryType: 'property' } : { enquiryType: 'general' }) };
+    try {
+      const response = await fetch('/api/enquiries', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error);
+      const result: EnquiryDelivery = { enquiryReference: data.enquiryReference, whatsappUrl: data.whatsappUrl, dealerName: data.dealerName, emailStatus: data.emailStatus };
+      setDelivery(result);
+      if (onSuccess) onSuccess(result); else setSent(true);
+    }
+    catch (error) { setError(error instanceof Error ? error.message : 'Please retry.'); } finally { setBusy(false); }
+  }
+  if (sent) return <><div className="enquiry-card enquiry-success"><span className="enquiry-success-icon"><PropertyIcon name="check"/></span><h2 className="editorial">Enquiry received.</h2><p>Thank you. Your enquiry has been saved successfully.</p></div><EnquiryConfirmation title={title} {...delivery}/></>;
+  return <form id={formId} tabIndex={-1} onSubmit={submit} className="enquiry-card">
+    <div className="enquiry-card-header"><p className="eyebrow">Your next move</p><h2 className="editorial">{id ? 'Let’s talk about this property.' : 'Let’s find your next address.'}</h2><p>Interested? Leave your details to register an enquiry.</p></div>
+    <div className="enquiry-card-body">
+      {price && <div className="enquiry-price"><div><span>{priceLabel ?? (purpose === 'Rent' ? 'Monthly rent' : 'Total price')}</span><strong>{price}{(priceSuffix ?? (purpose === 'Rent' ? '/ month' : '')) && <small> {priceSuffix ?? '/ month'}</small>}</strong>{totalPrice && <p className="enquiry-total-price">{totalPrice}</p>}</div><span className="enquiry-type">{purpose === 'Rent' ? 'For rent' : 'For sale'}</span></div>}
+      <label className="enquiry-label">Full name<input name="name" required minLength={2} maxLength={100} autoComplete="name" placeholder="Your full name" className="field"/></label>
+      <div className="enquiry-contact-grid"><label className="enquiry-label">Email address<input name="email" type="email" required maxLength={200} autoComplete="email" placeholder="you@example.com" className="field"/></label><label className="enquiry-label">Phone number<input name="phone" type="tel" required minLength={7} maxLength={20} autoComplete="tel" placeholder="Your phone number" className="field"/></label></div>
+      {!id && <><div className="enquiry-preference-grid"><label className="enquiry-label">I am looking to<select name="purpose" required defaultValue={purpose ?? ''} className="field"><option value="" disabled>Select Buy / Sell / Rent</option><option value="Buy">Buy a property</option><option value="Sell">Sell my property</option><option value="Rent">Rent a property</option></select></label><label className="enquiry-label">Preferred location<select name={location === 'other' ? undefined : 'location'} required value={location} onChange={event => setLocation(event.target.value)} className="field"><option value="" disabled>Select Jaipur locality</option>{Object.values(areaPages).map(area => <option value={area.name} key={area.name}>{area.name}</option>)}<option value="other">Other area in Jaipur</option></select></label></div>{location === 'other' && <label className="enquiry-label">Locality in Jaipur<input name="location" required minLength={2} maxLength={100} placeholder="Enter your preferred Jaipur locality" className="field"/></label>}</>}
+      {id && title && <p className="enquiry-target-property"><PropertyIcon name="home"/><span>Enquiry for <strong>{title}</strong></span></p>}
+      <label className="enquiry-label">{id ? 'Message to the listing contact' : 'Your message'} <span>(optional)</span><textarea name="message" rows={3} maxLength={2000} placeholder={id ? 'Ask about this property’s latest price, availability or a site visit.' : 'What would you like to know?'} defaultValue={title ? defaultPropertyEnquiryMessage(title) : ''} className="field"/></label>
+      {error && <p role="alert" className="enquiry-error">{error}</p>}
+      <button disabled={busy} className="enquiry-submit">{busy ? 'Saving enquiry...' : id ? 'Request price & details' : 'Send enquiry'}<PropertyIcon name="arrow"/></button>
+      {id && <p className="enquiry-whatsapp-note">Your enquiry includes this property’s details. WhatsApp opens for the listing contact when available; tap Send there to deliver the message.</p>}
+      <p className="enquiry-privacy"><PropertyIcon name="lock"/>Your contact details are saved privately with your enquiry.</p>
+    </div>
+  </form>;
+}

@@ -1,0 +1,11 @@
+import { Suspense } from 'react';
+import Link from 'next/link';
+import { intentPages } from '@/lib/seo';
+import { SeoShell, Breadcrumbs, SeoBrowseLinks } from './seo-shell';
+import { PropertyCollection } from './property-collection';
+import { ListPropertyButton } from './property-actions';
+
+export function IntentLanding({ intent }: { intent: keyof typeof intentPages }) {
+  const page = intentPages[intent as keyof typeof intentPages];
+  return <SeoShell><Breadcrumbs items={[{ name: `${page.purpose} property in Jaipur`, path: `/${intent}` }]}/><section className="mt-8 rounded-2xl bg-[#eef2e7] px-6 py-10 sm:px-10"><p className="eyebrow text-gold">Exclusively Jaipur</p><h1 className="editorial mt-4 max-w-3xl text-4xl leading-tight sm:text-5xl">{page.heading}</h1><p className="mt-6 max-w-3xl text-base leading-8 text-[#687d5d]">{page.intro}</p>{page.purpose === 'Sell' ? <ListPropertyButton purpose="Buy" label="List a property for sale"/> : <Link href="#page-property-results" className="mt-6 inline-block rounded-lg bg-navy px-6 py-3.5 text-sm font-semibold text-white">{page.purpose === 'Rent' ? 'Explore rental homes by location and budget' : 'Explore homes for sale by location and budget'}</Link>}{page.purpose === 'Rent' && <div><ListPropertyButton purpose="Rent" label="List a property for rent"/></div>}</section><Suspense fallback={<p className="mt-8 text-sm text-slate-500">Loading Jaipur listings…</p>}><PropertyCollection purpose={page.purpose === 'Sell' ? 'Buy' : page.purpose} excludePlots/></Suspense><section className="mt-14 max-w-3xl"><h2 className="editorial text-3xl">{page.guideTitle}</h2><ul className="mt-5 space-y-4">{page.guide.map(item => <li key={item} className="border-l-2 border-gold/40 pl-5 text-base leading-8 text-slate-500">{item}</li>)}</ul></section><section className="mt-12 max-w-3xl"><h2 className="editorial text-3xl">Questions about {page.purpose === 'Rent' ? 'renting' : page.purpose === 'Buy' ? 'buying' : 'selling'} in Jaipur</h2><div className="mt-5 space-y-3">{page.faqs.map(faq => <details key={faq.q} className="rounded-xl border border-[#dce3d5] bg-white px-5 py-4"><summary className="cursor-pointer text-base font-medium">{faq.q}</summary><p className="mt-3 text-sm leading-7 text-slate-500">{faq.a}</p></details>)}</div></section><SeoBrowseLinks/></SeoShell>;
+}

@@ -1,0 +1,11 @@
+Local copies of the existing illustrative sample-property photographs.
+These are demonstration photos, not verified photos of Jaipur listings.
+
+Source host: https://images.unsplash.com/
+hero.jpg: photo-1600596542815-ffad4c1539a9
+villa.jpg: photo-1613977257363-707ba9348227
+living.jpg: photo-1600210492486-724fe5c67fb0
+house.jpg: photo-1600047509807-ba8f99d2cdde
+interior.jpg: photo-1600607687920-4e2a09cf159d
+
+Downloaded from the existing project URLs at 1280px width (hero 1920px).

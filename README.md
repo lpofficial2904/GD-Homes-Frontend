@@ -1,36 +1,13 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# GD Homes frontend
 
-## Getting Started
+Next.js pages, components, styling, public assets and SEO live here. API handlers, Nodemailer, private storage and uploads live in ../backend.
 
-First, run the development server:
+Run npm install, then npm run dev. Start the backend separately or run npm run dev from the project root to start both. The website runs on http://localhost:3000 and proxies /api to BACKEND_URL (default https://api.gdhomes.in).
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+Use npm run build for production, npm start to serve it, npm test for UI/integration tests and npm run seo:audit for the existing SEO audit.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Shared property models/validation use @shared/* mapped to ../backend/lib. Keep both folders available when building. SMTP credentials and property/enquiry data do not belong in this folder. See ../README.md for configuration and deployment.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Run `npm run refresh:check` while both servers are running to check direct page loads and reloads for every existing property, locality and property-type route. Set `WEBSITE_URL` to check a deployed origin instead of localhost.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Production hosting must run the Next.js server (`npm run build`, then `npm start` in frontend). Forward all website URLs to that server, including `/properties/...`, `/jaipur/...` and `/property-types/...`. Serving the frontend source/build as static files or forwarding page URLs to the backend API will cause deep-link 404s. A blanket rewrite to `/` or `index.html` would serve the wrong page; use the Next.js server for page routing. Keep genuine missing/deleted property URLs as 404s for correct search indexing.
