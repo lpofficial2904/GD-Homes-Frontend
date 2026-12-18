@@ -1,4 +1,5 @@
 'use client';
+import { recordLead } from '@/lib/lead-events';
 import { useState, type FormEvent } from 'react';
 import { useRouter } from 'next/navigation';
 import { ListingStudio } from './listing-studio';
@@ -7,7 +8,7 @@ import { EnquiryConfirmation, type EnquiryDelivery } from './enquiry-confirmatio
 import { areaPages } from '@/lib/seo';
 import { defaultPropertyEnquiryMessage } from '@shared/property-enquiry-message';
 
-export function ListPropertyButton({ purpose, propertyType, label }: { purpose?: 'Buy' | 'Rent'; propertyType?: string; label?: string }) {
+export function ListPropertyButton({ purpose, propertyType, label, mobileNavigation = false }: { purpose?: 'Buy' | 'Rent'; propertyType?: string; label?: string; mobileNavigation?: boolean }) {
   const router = useRouter();
   const [open, setOpen] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -18,10 +19,10 @@ export function ListPropertyButton({ purpose, propertyType, label }: { purpose?:
     try {
       const response = await fetch('/api/properties', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(draft) });
       const data = await response.json(); if (!response.ok) throw new Error(data.error);
-      setOpen(false); setSuccess(true); router.refresh();
+      recordLead('listing_submitted', { propertyId: data.id, purpose: draft.purpose }); setOpen(false); setSuccess(true); window.dispatchEvent(new Event('gd-catalogue-updated')); router.refresh();
     } catch (error) { setError(error instanceof Error ? error.message : 'Please retry.'); } finally { setBusy(false); }
   }
-  return <><button onClick={() => { setError(''); setOpen(true); }} className="mt-6 rounded-xl bg-navy px-7 py-4 text-sm font-semibold text-white hover:bg-[#29513d]">{label || 'List your Jaipur property'}</button>{success && <p role="status" className="mt-3 text-sm text-[#5c7950]">Your property is published.</p>}{open && <ListingStudio busy={busy} error={error} close={() => { if (!busy) setOpen(false); }} publish={publish} initialPurpose={purpose} initialType={propertyType}/>}</>;
+  return <><button type="button" aria-label={mobileNavigation ? 'List your property' : undefined} onClick={() => { setError(''); setOpen(true); }} className={mobileNavigation ? 'mobile-bottom-list' : 'mt-6 rounded-xl bg-navy px-7 py-4 text-sm font-semibold text-white hover:bg-[#29513d]'}>{mobileNavigation ? <><span aria-hidden="true">+</span><small>List property</small></> : label || 'List your Jaipur property'}</button>{success && <p role="status" className={mobileNavigation ? 'sr-only' : 'mt-3 text-sm text-[#5c7950]'}>Your property is published.</p>}{open && <ListingStudio busy={busy} error={error} close={() => { if (!busy) setOpen(false); }} publish={publish} initialPurpose={purpose} initialType={propertyType}/>}</>;
 }
 export function PropertyEnquiry({ id, title, price, purpose, priceLabel, priceSuffix, totalPrice, formId = 'property-enquiry-form', onSuccess }: { id?: string; title?: string; price?: string; purpose?: string; priceLabel?: string; priceSuffix?: string; totalPrice?: string; formId?: string; onSuccess?: (delivery: EnquiryDelivery) => void }) {
   const [busy, setBusy] = useState(false); const [error, setError] = useState(''); const [sent, setSent] = useState(false);
@@ -35,6 +36,7 @@ export function PropertyEnquiry({ id, title, price, purpose, priceLabel, priceSu
       const data = await response.json();
       if (!response.ok) throw new Error(data.error);
       const result: EnquiryDelivery = { enquiryReference: data.enquiryReference, whatsappUrl: data.whatsappUrl, dealerName: data.dealerName, emailStatus: data.emailStatus };
+      recordLead('generate_lead', { propertyId: id, purpose: typeof (body as Record<string, unknown>).purpose === 'string' ? String((body as Record<string, unknown>).purpose) : purpose });
       setDelivery(result);
       if (onSuccess) onSuccess(result); else setSent(true);
     }

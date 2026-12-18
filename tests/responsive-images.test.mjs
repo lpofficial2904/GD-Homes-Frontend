@@ -18,3 +18,17 @@ test('owner image URLs are never rewritten', () => {
     assert.deepEqual(responsiveImageProps(source, '100vw'), {});
   }
 });
+
+test('our public uploaded and bundled images offer optimized small-screen downloads', () => {
+  for (const source of ['/api/property-media/12345678-1234-4000-8000-123456789012.png', '/images/properties/hero.jpg', '/properties/generated-covers/golden-city.png']) {
+    const props = responsiveImageProps(source, '50vw');
+    assert.equal(props.sizes, '50vw');
+    const first = new URL(props.srcSet.split(', ')[0].split(' ')[0], 'https://gdhomes.in');
+    assert.equal(first.pathname, '/_next/image');
+    assert.equal(first.searchParams.get('url'), source);
+    assert.equal(first.searchParams.get('w'), '384');
+    assert.equal(first.searchParams.get('q'), '75');
+  }
+  assert.deepEqual(responsiveImageProps('/api/enquiries', '100vw'), {});
+  assert.deepEqual(responsiveImageProps('/api/property-media/layout.pdf', '100vw'), {});
+});

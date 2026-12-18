@@ -49,7 +49,7 @@ export function LuxuryHero({
             <br className="hidden sm:block" /> From a fresh start to your
             forever address, your next chapter begins here.
           </p>
-          <div className="mt-8 flex flex-wrap gap-3">
+          <div className="hero-primary-actions mt-8 flex flex-wrap gap-3">
             <button
               onClick={onExplore}
               className="luxury-button inline-flex min-h-12 items-center justify-center gap-2.5 rounded-lg bg-[#e2c89f] px-6 py-3.5 text-sm font-semibold text-[#17392d] hover:bg-[#f1dfc1]"

@@ -11,10 +11,32 @@ const ts = require('typescript');
 function load(file, imports) {
   const compiled = { exports: {} };
   const code = ts.transpileModule(readFileSync(new URL(file, import.meta.url), 'utf8'), { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022, jsx: ts.JsxEmit.ReactJSX } }).outputText;
-  new Function('require', 'module', 'exports', 'Buffer', code)(key => imports[key.replace(/\.ts$/, '').replace(/^\.\.\/lib\//, '@shared/')], compiled, compiled.exports, Buffer);
+  new Function('require', 'module', 'exports', 'Buffer', code)(key => key === './storage-config' || key === './storage-config.ts' ? { storageMode: () => 'json' } : imports[key.replace(/\.ts$/, '').replace(/^\.\.\/lib\//, '@shared/')], compiled, compiled.exports, Buffer);
   return compiled.exports;
 }
 const image = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jD1EAAAAASUVORK5CYII=', 'base64');
+
+test('mobile contact bar works without a dealer and attaches the open property to WhatsApp', () => {
+  const React = require('react');
+  const { renderToStaticMarkup } = require('react-dom/server');
+  const { PropertyContactButtons } = load('../app/property-contact-buttons.tsx', {
+    '@shared/company-contact': load('../../backend/lib/company-contact.ts', {}),
+    'react/jsx-runtime': require('react/jsx-runtime'),
+    './enquiry-jump-link': { EnquiryJumpLink: () => null },
+  });
+  for (const [propertyId, title] of [['plot-one', 'DS Enclave'], ['flat-two', 'Sodala 3 BHK']]) {
+    const html = renderToStaticMarkup(React.createElement(PropertyContactButtons, { mobile: true, propertyId, title }));
+    assert.match(html, /class="property-mobile-contact"/);
+    assert.equal((html.match(/<a /g) || []).length, 2);
+    assert.ok(html.includes('tel:+919828325258'));
+    const encoded = html.match(/https:\/\/wa.me\/919828325258\?text=([^"]+)/)?.[1];
+    const message = decodeURIComponent(encoded);
+    assert.ok(message.includes(title));
+    assert.ok(message.includes(`https://gdhomes.in/properties/${propertyId}`));
+    assert.ok(!message.includes('undefined'));
+    assert.ok(html.includes('rel="noopener noreferrer"'));
+  }
+});
 test('multiple image upload and brochure persist under generated safe names and serve correct types', async () => {
   const directory = await fs.mkdtemp(path.join(os.tmpdir(), 'gdhomes-media-'));
   try {
@@ -53,12 +75,12 @@ test('multiple image upload and brochure persist under generated safe names and 
 test('dealer card uses the authorised phone/WhatsApp and brochure has view/download controls', () => {
   const React = require('react');
   const { renderToStaticMarkup } = require('react-dom/server');
-  const imports = { 'react/jsx-runtime': require('react/jsx-runtime'), './property-icon': { PropertyIcon: () => React.createElement('svg', { 'aria-hidden': true }) } };
+  const imports = { '@shared/company-contact': load('../../backend/lib/company-contact.ts', {}), 'react/jsx-runtime': require('react/jsx-runtime'), './property-icon': { PropertyIcon: () => React.createElement('svg', { 'aria-hidden': true }) } };
   imports['./enquiry-jump-link'] = { EnquiryJumpLink: () => React.createElement('a', { href: '#property-enquiry-form', className: 'contact-enquiry' }, 'Get enquiry') };
   imports['./brand-logo'] = load('../app/brand-logo.tsx', imports);
   imports['./property-contact-buttons'] = load('../app/property-contact-buttons.tsx', imports);
   const { DealerContact } = load('../app/dealer-contact.tsx', imports);
-  const contact = renderToStaticMarkup(React.createElement(DealerContact, { dealer: { name: 'GD Homes', phone: '+919828325258', whatsapp: '+919828325258' }, title: 'VIZATA ENCLAVE' }));
+  const contact = renderToStaticMarkup(React.createElement(DealerContact, { dealer: { name: 'GD Homes', phone: '+919111111111', whatsapp: '+919222222222' }, title: 'VIZATA ENCLAVE' }));
   assert.ok(contact.includes('tel:+919828325258'));
   assert.ok(contact.includes('https://wa.me/919828325258?text='));
   assert.ok(contact.includes('GD Homes'));

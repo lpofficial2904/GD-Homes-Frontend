@@ -3,7 +3,8 @@ import type { FormEvent, ReactNode } from 'react';
 import { formatPrice } from '@shared/properties';
 import { CurrentLocation } from './current-location';
 import type { Coordinates } from '@/lib/geolocation';
-import { JAIPUR_AREAS } from '@shared/service-area';
+import Link from 'next/link';
+import type { propertyLocalities } from '@shared/property-localities';
 
 type Props = {
   purpose: string; setPurpose: (value: string) => void;
@@ -12,7 +13,9 @@ type Props = {
   budget: string; setBudget: (value: string) => void;
   onSearch: (event: FormEvent) => void;
   onSell: () => void; onCity: (city: string) => void;
+  locations: ReturnType<typeof propertyLocalities>;
   origin: Coordinates | null; onDetected: (point: Coordinates) => void; onManualLocation: () => void;
+  nearbyOnly: boolean; setNearbyOnly: (value: boolean) => void;
   radius: number; setRadius: (radius: number) => void; clearNearby: () => void;
   locationBusy: boolean; searchBusy: boolean; onLocatingChange: (busy: boolean) => void;
 };
@@ -46,8 +49,8 @@ export function PropertySearch(props: Props) {
         </label>
         <button type="submit" disabled={props.locationBusy || props.searchBusy} className="inline-flex min-h-14 lg:min-h-[78px] items-center justify-center gap-2.5 rounded-xl bg-navy px-6 py-4 text-sm font-semibold text-white shadow-[0_6px_16px_-6px_#173c3060] hover:bg-[#28513f]"><SearchIcon name="search"/>{props.locationBusy || props.searchBusy ? 'Getting your location?' : 'Find my home'}</button>
       </form>
-      {props.origin && <div className="mx-5 mb-4 flex flex-wrap items-center gap-3 rounded-xl border border-[#d9e3d1] bg-[#f0f5eb] px-4 py-3 sm:mx-7"><span className="text-sm font-semibold text-navy">Near my current location</span><label className="flex items-center gap-2 text-xs text-[#63765a]">Within<select value={props.radius} onChange={e => props.setRadius(Number(e.target.value))} className="rounded-lg border border-[#d1ddc7] bg-white px-3 py-2 text-sm text-navy">{[1, 3, 5, 10, 25, 50].map(radius => <option key={radius} value={radius}>{radius} km</option>)}</select></label><span className="text-xs text-[#76866b]">Search uses latitude & longitude</span><button type="button" onClick={props.clearNearby} className="ml-auto text-xs font-semibold text-[#697c5e] underline underline-offset-4">Use city search</button></div>}
-      <div className="flex flex-wrap items-center gap-x-2 gap-y-2 px-5 pb-5 sm:px-7"><span className="mr-1 text-xs font-medium text-[#788272]">Popular in Jaipur</span>{JAIPUR_AREAS.slice(0, 4).map(city => <button type="button" key={city} onClick={() => props.onCity(city)} className="rounded-full border border-[#e6e9df] bg-white px-3 py-1.5 text-xs text-[#5d705f] hover:border-[#cbb68c] hover:bg-[#f5f1e6] hover:text-navy">{city}</button>)}</div>
+      {props.origin && <div className="mx-5 mb-4 flex flex-wrap items-center gap-3 rounded-xl border border-[#d9e3d1] bg-[#f0f5eb] px-4 py-3 sm:mx-7"><span className="text-sm font-semibold text-navy">Nearest properties first</span><label className="flex items-center gap-2 text-xs text-[#63765a]"><input type="checkbox" checked={props.nearbyOnly} onChange={event => props.setNearbyOnly(event.target.checked)}/>Only nearby</label>{props.nearbyOnly && <label className="flex items-center gap-2 text-xs text-[#63765a]">Within<select value={props.radius} onChange={e => props.setRadius(Number(e.target.value))} className="rounded-lg border border-[#d1ddc7] bg-white px-3 py-2 text-sm text-navy">{[1, 3, 5, 10, 25, 50].map(radius => <option key={radius} value={radius}>{radius} km</option>)}</select></label>}<span className="text-xs text-[#76866b]">{props.nearbyOnly ? 'Within your selected radius' : 'All matching properties included'}</span><button type="button" onClick={props.clearNearby} className="ml-auto text-xs font-semibold text-[#697c5e] underline underline-offset-4">Use city search</button></div>}
+      {props.locations.length > 0 && <nav className="property-locality-links" aria-label="Browse listed property locations"><span>Explore by location</span>{props.locations.map(location => location.propertyIds.length === 1 ? <Link key={location.label} href={`/properties/${location.propertyIds[0]}`} aria-label={`View property in ${location.label}`}>{location.label}<small>1</small></Link> : <button type="button" key={location.label} onClick={() => props.onCity(location.label)} aria-label={`View ${location.propertyIds.length} properties in ${location.label}`}>{location.label}<small>{location.propertyIds.length}</small></button>)}</nav>}
     </div>
   </section>;
 }

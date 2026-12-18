@@ -11,12 +11,12 @@ function load(relative, imports = {}) {
   const source = readFileSync(new URL(relative, import.meta.url), 'utf8');
   const code = ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 } }).outputText;
   const compiled = { exports: {} };
-  new Function('require', 'module', 'exports', code)(name => { name = name.replace(/\.ts$/, '').replace(/^\.\.\/lib\//, '@shared/'); if (name in imports) return imports[name]; throw new Error('Unexpected import: ' + name); }, compiled, compiled.exports);
+  new Function('require', 'module', 'exports', code)(name => { name = name.replace(/\.ts$/, '').replace(/^\.\.\/lib\//, '@shared/'); if (name in imports) return imports[name]; if (name === './storage-config') return load('../../backend/lib/storage-config.ts'); if (name === './company-contact') return load('../../backend/lib/company-contact.ts'); throw new Error('Unexpected import: ' + name); }, compiled, compiled.exports);
   return compiled.exports;
 }
 const serviceArea = load('../../backend/lib/service-area.ts');
 const pricing = load('../../backend/lib/property-pricing.ts', { './properties': load('../../backend/lib/properties.ts') });
-const schema = load('../../backend/lib/listing-fields.ts', { './service-area': serviceArea, './property-pricing': pricing });
+const schema = load('../../backend/lib/listing-fields.ts', { './company-contact': load('../../backend/lib/company-contact.ts'), './service-area': serviceArea, './property-pricing': pricing });
 function sale(extra = {}) {
   return { ...schema.newListingDraft(), title: 'Test Jaipur apartment', city: 'Jaipur', locality: 'Mansarovar', pincode: '302020', listedBy: 'Owner', area: '1200', areaKind: 'Built-up area', beds: '2', baths: '2', balconies: '1', floor: '0', totalFloors: '4', furnishing: 'Semi furnished', coveredParking: '0', openParking: '1', price: '6500000', priceNegotiable: 'Yes', ownership: 'Freehold', transactionType: 'Resale', constructionStatus: 'Ready to move', propertyAge: '1-5 years', reraStatus: 'Not provided', image: 'https://example.org/jaipur-home.jpg', description: 'A test property description with sufficient detail about the layout and facilities.', contactName: 'Test Advertiser', contactEmail: 'owner@example.org', contactPhone: '9000000000', authorityConfirmed: 'yes', photoRightsConfirmed: 'yes', ...extra };
 }
@@ -148,9 +148,11 @@ test('uploaded photos and PDF brochures are accepted and explicit dealer contact
   assert.equal(result.property.details.photos.length, 2);
   assert.equal(result.property.brochure.url, draft.brochureUrl);
   assert.equal(result.property.dealer.phone, '+919828325258');
+  assert.equal(result.property.dealer.email, 'info@gdhomes.in');
   assert.equal(result.contact.email, 'owner@example.org');
   const privateOnly = schema.parsePropertySubmission({ ...draft, dealerPublic: '' });
-  assert.equal(privateOnly.property.dealer, undefined);
+  assert.equal(privateOnly.property.dealer.phone, '+919828325258');
+  assert.equal(privateOnly.contact.phone, draft.contactPhone);
   assert.equal(schema.parsePropertySubmission({ ...draft, image: '/api/property-media/../../data.json' }).ok, false);
   assert.equal(schema.parsePropertySubmission({ ...draft, dealerPhone: 'invalid' }).ok, false);
 });
@@ -225,7 +227,7 @@ test('rich specifications and private contacts survive a real disk write and fre
   const directory = await disk.mkdtemp(path.join(os.tmpdir(), 'gdhomes-listing-'));
   try {
     const result = schema.parsePropertySubmission(rental({ gallery: 'https://example.org/room.jpg', amenities: 'Lift' }));
-    const property = { ...result.property, id: 'test-property', featured: false };
+    const property = { ...result.property, id: 'test-property', featured: false, dealer: { name: 'Advertiser', phone: '+919111111111', whatsapp: '+919222222222' } };
     const store = load('../../backend/lib/store.ts', {
       './readable-references': load('../../backend/lib/readable-references.ts'),
       'server-only': {},
@@ -238,6 +240,9 @@ test('rich specifications and private contacts survive a real disk write and fre
     assert.equal(read.properties[0].details.values.securityDeposit, 0);
     assert.deepEqual(read.properties[0].details.photos, ['https://example.org/jaipur-home.jpg', 'https://example.org/room.jpg']);
     assert.equal(read.listingContacts['test-property'].email, 'owner@example.org');
+    assert.equal(read.listingContacts['test-property'].phone, result.contact.phone);
+    assert.equal(read.properties[0].dealer.phone, '+919828325258');
+    assert.equal(read.properties[0].dealer.whatsapp, '+919828325258');
     const plot = schema.parsePropertySubmission(sale({ type: 'Plot', landUse: 'Residential', area: '200', areaUnit: 'Gaj (sq.yd)', price: '25000' })).property;
     await store.updateStore(data => data.properties.push({ ...plot, id: 'test-plot', featured: false }));
     const reloadedPlot = (await store.readStore()).properties.find(item => item.id === 'test-plot');

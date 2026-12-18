@@ -46,8 +46,8 @@ test('JSON-LD serialization cannot terminate its script element', () => {
 test('intent and locality pages have distinct content and valid route paths', () => {
   const config = seo();
   assert.equal(new Set(Object.values(config.intentPages).map(page => page.title)).size, 3);
-  assert.equal(new Set(Object.values(config.areaPages).map(page => page.focus)).size, 6);
-  assert.equal(new Set(config.staticSeoPaths).size, 16);
+  assert.equal(new Set(Object.values(config.areaPages).map(page => page.focus)).size, 9);
+  assert.equal(new Set(config.staticSeoPaths).size, 20);
   assert.ok(config.staticSeoPaths.every(path => path.startsWith('/') && !path.includes('?')));
 });
 test('production sitemap includes real Jaipur listings and excludes samples/other cities', async () => {
@@ -58,7 +58,7 @@ test('production sitemap includes real Jaipur listings and excludes samples/othe
   const imports = {
     '@/lib/seo': config,
     'next/server': { connection: async () => {} },
-    '@/lib/backend-client': { getProperties: async () => ( [{ id: 'gd-jp-101', city: 'Jaipur' }, { id: 'real-listing', city: 'Jaipur' }, { id: 'elsewhere', city: 'Mumbai' }]) },
+    '@/lib/backend-client': { getProperties: async () => ( [{ id: 'gd-jp-101', city: 'Jaipur' }, { id: 'real-listing', city: 'Jaipur', image: '/api/property-media/test.jpg', details: { photos: ['/api/property-media/test.jpg'] } }, { id: 'elsewhere', city: 'Mumbai' }]) },
     '@shared/service-area': { isJaipurCity: city => city === 'Jaipur' },
   };
   new Function('require', 'module', 'exports', code)(key => imports[key.replace(/\.ts$/, '').replace(/^\.\.\/lib\//, '@shared/')], compiled, compiled.exports);
@@ -74,13 +74,13 @@ test('production robots allows pages and keeps API endpoints out of search', () 
   const compiled = { exports: {} };
   new Function('require', 'module', 'exports', code)(() => config, compiled, compiled.exports);
   const result = compiled.exports.default();
-  assert.equal(result.rules.allow, '/');
-  assert.deepEqual(result.rules.disallow, ['/api/']);
+  assert.deepEqual(result.rules.allow, ['/', '/api/property-media/']);
+  assert.deepEqual(result.rules.disallow, ['/api/', '/wishlist']);
   assert.equal(result.sitemap, 'https://example.com/sitemap.xml');
 });
 
 test('individual properties can share their actual listing image without invented dimensions', () => {
- const config = seo({ NEXT_PUBLIC_SITE_URL: 'https://gdhomes.com', SEO_INDEXING_ENABLED: 'true' });
+ const config = seo({ NEXT_PUBLIC_SITE_URL: 'https://gdhomes.in', SEO_INDEXING_ENABLED: 'true' });
  const image = { url: 'https://images.example.org/real-listing.jpg', alt: 'An owner-supplied Jaipur home' };
  const metadata = config.pageMetadata('Home', 'Description', '/properties/real', false, image);
  assert.deepEqual(metadata.openGraph.images, [image]);
@@ -89,9 +89,9 @@ test('individual properties can share their actual listing image without invente
 });
 
 test('the production domain has self-canonical landing pages and discoverable property types', () => {
- const config = seo({ NEXT_PUBLIC_SITE_URL: 'https://gdhomes.com', SEO_INDEXING_ENABLED: 'true' });
- for (const path of ['/property-types/flats', '/property-types/villas', '/property-types/independent-houses', '/property-types/plots', '/about-gd-homes']) {
+ const config = seo({ NEXT_PUBLIC_SITE_URL: 'https://gdhomes.in', SEO_INDEXING_ENABLED: 'true' });
+ for (const path of ['/property-types/flats', '/property-types/villas', '/property-types/independent-houses', '/buy-property-in-jaipur', '/about-gd-homes']) {
   assert.ok(config.staticSeoPaths.includes(path));
-  assert.equal(config.pageMetadata('Title', 'Description', path).alternates.canonical, 'https://gdhomes.com' + path);
+  assert.equal(config.pageMetadata('Title', 'Description', path).alternates.canonical, 'https://gdhomes.in' + path);
  }
 });

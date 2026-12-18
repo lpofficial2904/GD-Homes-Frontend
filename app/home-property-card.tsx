@@ -21,7 +21,7 @@ export function HomePropertyCard({ property, saved, onSave }: { property: Proper
       <span className="signature-card-type">{property.type}</span>
     </div>
     <div className="signature-card-body">
-      <div className="signature-card-price-row"><p className="signature-card-price">{price.text}{price.suffix && <span>{price.suffix}</span>}</p><span className="signature-card-new"><i/>New</span></div>
+      <div className="signature-card-price-row"><p className="signature-card-price">{price.text}{price.suffix && <span>{price.suffix}</span>}</p><span className="signature-card-new"><i/>{property.presentation?.cardBadge || 'New'}</span></div>
       <p className="signature-card-price-caption">{plot ? `${price.totalLabel}: ${price.totalText}` : property.purpose === 'Rent' ? 'Monthly rent' : 'Total asking price'}</p>
       <h3 className="signature-card-title editorial"><Link href={href}>{property.title}</Link></h3>
       <p className="signature-card-location"><PropertyIcon name="pin"/>{property.locality}, {property.city}</p>
@@ -29,7 +29,7 @@ export function HomePropertyCard({ property, saved, onSave }: { property: Proper
         {plot ? <><div><PropertyIcon name="area"/><span><strong>{propertyAreaLabel(property)}</strong><small>Plot area</small></span></div><div><PropertyIcon name="home"/><span><strong>Plot</strong><small>Property type</small></span></div></> : <><div><PropertyIcon name="bed"/><span><strong>{property.beds}</strong><small>Bedrooms</small></span></div><div><PropertyIcon name="bath"/><span><strong>{property.baths}</strong><small>Bathrooms</small></span></div><div><PropertyIcon name="area"/><span><strong>{propertyAreaLabel(property)}</strong><small>Total area</small></span></div></>}
       </div>
       <div className="signature-card-highlights"><PropertyQuickFacts property={property}/>{property.distanceKm !== undefined && <span className="signature-card-distance"><PropertyIcon name="pin"/>{formatDistance(property.distanceKm)} away</span>}</div>
-      <Link href={href} className="signature-card-cta"><span>{plot ? 'Explore this plot' : 'View property details'}</span><span className="signature-card-arrow"><PropertyIcon name="arrow"/></span></Link>
+      <Link href={href} className="signature-card-cta"><span>{property.presentation?.cardAction || (plot ? 'Explore this plot' : 'View property details')}</span><span className="signature-card-arrow"><PropertyIcon name="arrow"/></span></Link>
     </div>
   </article>;
 }

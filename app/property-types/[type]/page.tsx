@@ -6,6 +6,7 @@ import { propertyTypes } from '@shared/property-types';
 import { areaPages, pageMetadata } from '@/lib/seo';
 import { SeoShell, Breadcrumbs } from '../../seo-shell';
 import { ListPropertyButton } from '../../property-actions';
+import { SeoEnquiry } from '../../seo-enquiry-section';
 import { PropertyCollection } from '../../property-collection';
 
 type Props = { params: Promise<{ type: string }> };
@@ -24,7 +25,7 @@ async function TypeContent({ params }: Props) {
     <section className="seo-landing-hero"><p className="eyebrow text-gold">Find your kind of home</p><h1 className="editorial">{page.title}.</h1><p>{page.intro}</p><div className="seo-link-row"><Link href="/buy-property-in-jaipur">Buying in Jaipur</Link><Link href="/rent-property-in-jaipur">Renting in Jaipur</Link><Link href="/sell-property-in-jaipur">List a property</Link></div>{page.type === 'Plot' && <ListPropertyButton propertyType="Plot" label="List a plot"/>}</section>
     <Suspense fallback={<p className="mt-8" role="status">Loading Jaipur listings...</p>}><PropertyCollection propertyType={page.type}/></Suspense>
     <section className="seo-guide"><p className="eyebrow text-gold">Compare with confidence</p><h2 className="editorial">Before shortlisting a {page.singular}.</h2><ul>{page.checks.map(check => <li key={check}>{check}</li>)}</ul><details><summary>{page.question}</summary><p>{page.answer}</p></details></section>
-    <nav className="seo-topic-links" aria-label="Browse other property types">{Object.entries(propertyTypes).filter(([slug]) => slug !== type).map(([slug, other]) => <Link href={`/property-types/${slug}`} key={slug}>{other.name} in Jaipur</Link>)}</nav>
+    <SeoEnquiry purpose="Buy"/><nav className="seo-topic-links" aria-label="Browse other property types">{Object.entries(propertyTypes).filter(([slug]) => slug !== type).map(([slug, other]) => <Link href={slug === 'plots' ? '/buy-property-in-jaipur?category=plots' : `/property-types/${slug}`} key={slug}>{other.name} in Jaipur</Link>)}</nav>
     <nav className="seo-topic-links" aria-label="Browse Jaipur localities">{Object.entries(areaPages).map(([slug, area]) => <Link href={`/jaipur/${slug}`} key={slug}>{area.name} properties</Link>)}</nav>
   </>;
 }

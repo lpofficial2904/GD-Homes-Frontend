@@ -9,6 +9,7 @@ import { EnquiryConfirmation, type EnquiryDelivery } from './enquiry-confirmatio
 import { PropertyImage } from './property-image';
 import { PropertyIcon } from './property-icon';
 import { scheduleEnquiryPopup } from '@/lib/enquiry-popup-timer';
+import { currentLocationSession } from '@/lib/location-session';
 
 type EnquiryProperty = { id: string; title: string; locality: string; image: string; price: string; suffix: string; purpose: string };
 
@@ -24,7 +25,8 @@ function TimedEnquiry({ property, initialPurpose }: { property?: EnquiryProperty
     return scheduleEnquiryPopup(() => {
       const typing = document.activeElement?.matches('input, textarea, select, [contenteditable="true"]');
       // Do not stack an automatic enquiry on navigation, listing or success dialogs.
-      return !document.hidden && !document.querySelector('dialog[open]') && !typing;
+      const locationPhase = currentLocationSession.getSnapshot().phase;
+      return locationPhase !== 'locating' && locationPhase !== 'resolving' && !document.hidden && !document.querySelector('dialog[open]') && !typing;
     }, () => setOpen(true));
   }, []);
 

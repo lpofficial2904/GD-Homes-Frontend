@@ -1,11 +1,12 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
+import { FindHomeLink } from './find-home-link';
 import { BrandLogo } from './brand-logo';
 import { PropertyIcon } from './property-icon';
 import { WishlistLink } from './wishlist-controls';
 
-export function MobileNavigationPanel({ close, onList, home = false }: { close: () => void; onList?: () => void; home?: boolean }) {
+export function MobileNavigationPanel({ close, onList }: { close: () => void; onList?: () => void; home?: boolean }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const closeRef = useRef(close);
   useEffect(() => { closeRef.current = close; }, [close]);
@@ -20,13 +21,13 @@ export function MobileNavigationPanel({ close, onList, home = false }: { close: 
     return () => { desktop.removeEventListener('change', resize); modal?.close(); document.body.style.overflow = previous; };
   }, []);
   const links = [
-    { href: '/buy-property-in-jaipur', label: 'Find Your Home', note: 'Find a place to call your own' },
+    { href: '/buy-property-in-jaipur', label: 'Find Your Home', note: 'Explore homes, land and plots' },
     { href: '/sell-property-in-jaipur', label: 'Sell With Us', note: 'Give your property its next chapter' },
     { href: '/rent-property-in-jaipur', label: 'Homes for Rent', note: 'Make your next move' },
-    { href: '/property-types/plots', label: 'Land & Plots', note: 'Space to build your vision' },
-    { href: home ? '#why-us' : '/about-gd-homes', label: 'Discover GD Homes', note: 'A little more personal' },
+    { href: '/about-gd-homes', label: 'Our Story', note: 'Get to know GD Homes' },
+    { href: '/contact-gd-homes', label: 'Connect With Us', note: 'Let us hear your plans' },
   ];
-  return <dialog ref={dialog} className="mobile-navigation-panel" aria-label="Mobile navigation" onCancel={event => { event.preventDefault(); close(); }}><div className="mobile-navigation-inner"><header className="mobile-navigation-header"><Link href="/" onClick={close} className="brand-home-link" aria-label="GD Homes home"><BrandLogo/></Link><button type="button" onClick={close} aria-label="Close navigation"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="m6 6 12 12M6 18 18 6"/></svg></button></header><div className="mobile-navigation-body"><div className="mobile-wishlist-entry"><WishlistLink onClick={close} showLabel/></div><p className="eyebrow">Your next chapter starts here</p><nav aria-label="Mobile navigation links">{links.map((link, index) => <Link key={link.href} href={link.href} onClick={close}><span className="mobile-navigation-number">0{index + 1}</span><span><span className="editorial mobile-navigation-label">{link.label}</span><small>{link.note}</small></span><PropertyIcon name="arrow"/></Link>)}</nav></div><footer className="mobile-navigation-footer">{onList ? <button type="button" onClick={() => { close(); onList(); }}>List your property <PropertyIcon name="arrow"/></button> : <Link href="/sell-property-in-jaipur" onClick={close}>List your property <PropertyIcon name="arrow"/></Link>}<p>Buy. Sell. Rent. Belong.<span>Exclusively Jaipur.</span></p></footer></div></dialog>;
+  return <dialog ref={dialog} className="mobile-navigation-panel" aria-label="Mobile navigation" onCancel={event => { event.preventDefault(); close(); }}><div className="mobile-navigation-inner"><header className="mobile-navigation-header"><Link href="/" onClick={close} className="brand-home-link" aria-label="GD Homes home"><BrandLogo/></Link><button type="button" onClick={close} aria-label="Close navigation"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="m6 6 12 12M6 18 18 6"/></svg></button></header><div className="mobile-navigation-body"><div className="mobile-wishlist-entry"><WishlistLink onClick={close} showLabel/></div><p className="eyebrow">Your next chapter starts here</p><nav aria-label="Mobile navigation links">{links.map((link, index) => link.href === '/buy-property-in-jaipur' ? <FindHomeLink key={link.href} onClick={close}><span className="mobile-navigation-number">0{index + 1}</span><span><span className="editorial mobile-navigation-label">{link.label}</span><small>{link.note}</small></span><PropertyIcon name="arrow"/></FindHomeLink> : <Link key={link.href} href={link.href} onClick={close}><span className="mobile-navigation-number">0{index + 1}</span><span><span className="editorial mobile-navigation-label">{link.label}</span><small>{link.note}</small></span><PropertyIcon name="arrow"/></Link>)}</nav></div><footer className="mobile-navigation-footer">{onList ? <button type="button" onClick={() => { close(); onList(); }}>List your property <PropertyIcon name="arrow"/></button> : <Link href="/sell-property-in-jaipur" onClick={close}>List your property <PropertyIcon name="arrow"/></Link>}<p>Buy. Sell. Rent. Belong.<span>Exclusively Jaipur.</span></p></footer></div></dialog>;
 }
 
 export function MobileNavigation() {

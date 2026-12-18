@@ -1,51 +1,40 @@
 'use client';
-import { useEffect, useRef, useState } from 'react';
-import { getCurrentCoordinates, resolveCurrentAddress, type Coordinates, type LocationAddress } from '@/lib/geolocation';
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
+import type { Coordinates } from '@/lib/geolocation';
+import { currentLocationSession } from '@/lib/location-session';
 
 export function CurrentLocation({ query, setQuery, onDetected, onManual, onLocatingChange }: { query: string; setQuery: (value: string) => void; onDetected: (point: Coordinates) => void; onManual: () => void; onLocatingChange: (busy: boolean) => void }) {
-  const [phase, setPhase] = useState<'idle' | 'locating' | 'resolving'>('idle');
-  const [error, setError] = useState('');
-  const [address, setAddress] = useState<LocationAddress | null>(null);
-  const request = useRef(0);
-  const active = useRef(false);
+  const location = useSyncExternalStore(currentLocationSession.subscribe, currentLocationSession.getSnapshot, currentLocationSession.getServerSnapshot);
+  const [detection, setDetection] = useState(() => ({ enabled: !query.trim(), query }));
+  const acceptDetection = detection.enabled && (query === detection.query || query === location.address?.displayLabel);
   const attempted = useRef(false);
-  const abort = useRef<AbortController | null>(null);
+  const appliedPoint = useRef<Coordinates | null>(null);
+  const appliedAddress = useRef('');
+  const callbacks = useRef({ onDetected, setQuery });
+  useEffect(() => { callbacks.current = { onDetected, setQuery }; }, [onDetected, setQuery]);
+  const phase = acceptDetection && location.phase === 'locating' ? 'locating' : acceptDetection && location.phase === 'resolving' ? 'resolving' : 'idle';
   const busy = phase !== 'idle';
+  const error = acceptDetection ? location.error : '';
   useEffect(() => { onLocatingChange(phase === 'locating'); }, [phase, onLocatingChange]);
-  useEffect(() => () => { request.current++; abort.current?.abort(); }, []);
-  // A city chip or other external search must take priority over an older lookup.
-  useEffect(() => { if (active.current) { request.current++; abort.current?.abort(); active.current = false; setPhase('idle'); } }, [query]);
-
-  async function locate() {
-    if (active.current) return;
-    active.current = true; attempted.current = true;
-    const id = ++request.current;
-    abort.current?.abort();
-    setPhase('locating'); setError(''); setAddress(null);
-    try {
-      const position = await getCurrentCoordinates();
-      if (id !== request.current) return;
-      onDetected(position); setPhase('resolving');
-      const controller = new AbortController(); abort.current = controller;
-      const timeout = setTimeout(() => controller.abort(), 12000);
-      let result: LocationAddress;
-      try { result = await resolveCurrentAddress(position, controller.signal); } finally { clearTimeout(timeout); }
-      if (id !== request.current) return;
-      active.current = false;
-      setAddress(result); setQuery(result.displayLabel);
-    } catch (error) {
-      if (id !== request.current) return;
-      active.current = false; setQuery('');
-      setError(error instanceof DOMException && error.name === 'AbortError'
-        ? 'Address lookup timed out. Please retry or enter your city manually.'
-        : error instanceof Error ? error.message : 'Location lookup failed. Enter your city manually.');
-    } finally { if (id === request.current) { active.current = false; setPhase('idle'); } }
+  useEffect(() => {
+    if (!acceptDetection) return;
+    if (location.point && appliedPoint.current !== location.point) {
+      appliedPoint.current = location.point;
+      callbacks.current.onDetected(location.point);
+    }
+    if (location.address && appliedAddress.current !== location.address.displayLabel) {
+      appliedAddress.current = location.address.displayLabel;
+      callbacks.current.setQuery(location.address.displayLabel);
+    }
+  }, [location, acceptDetection]);
+  function locate() {
+    setDetection({ enabled: true, query }); attempted.current = true; appliedAddress.current = '';
+    void currentLocationSession.request(true);
   }
   function edit(value: string) {
-    request.current++; abort.current?.abort(); active.current = false;
-    setPhase('idle'); setError('');  setAddress(null); onManual(); setQuery(value);
+    setDetection({ enabled: false, query: value }); onManual(); setQuery(value);
   }
-  const currentAddress = address?.displayLabel === query ? address : null;
+  const currentAddress = acceptDetection && location.address?.displayLabel === query ? location.address : null;
   return <div className="min-w-0">
     <div onClick={event => { if (!(event.target as HTMLElement).closest('input,button,a')) void locate(); }} className={`search-control group flex min-h-[78px] min-w-0 cursor-pointer items-center gap-3 rounded-xl border bg-[#fbfcf8] px-4 py-3.5 transition-colors focus-within:border-gold focus-within:bg-white hover:border-[#b8c3b2] ${currentAddress ? 'border-[#92ab84]' : 'border-[#e0e5da]'}`} aria-busy={busy}>
       <button type="button" onClick={() => void locate()} disabled={busy} aria-label="Use my current location" title="Use my current location" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#efeee2] text-[#99753d] hover:bg-[#e7e3d0]">
