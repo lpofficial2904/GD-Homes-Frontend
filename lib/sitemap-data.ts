@@ -1,3 +1,4 @@
+import { propertyPath } from '@shared/property-url';
 import 'server-only';
 import { staticSeoPaths, absoluteUrl, indexingEnabled } from './seo';
 import { getSeoConfiguration, getSeoInventory, localityEligibility } from './public-seo';
@@ -14,7 +15,7 @@ export async function sitemapGroups(){
   const groups:Record<string,SitemapEntry[]>={static:staticSeoPaths.filter(path=>!path.startsWith('/jaipur/')).map(path=>({path})),localities:[],properties:[],guides:[{path:'/guides/jaipur'}],buy:[],pincodes:[]};
   groups.static.push({path:'/listing-information-policy'});
   for(const location of config.locations){const eligibility=await localityEligibility(location.slug);if(eligibility?.indexable)groups.localities.push({path:`/jaipur/${location.slug}`});}
-  for(const property of properties){const modified=property.updatedAt||property.createdAt;groups.properties.push({path:`/properties/${property.id}`,...(modified&&Number.isFinite(Date.parse(modified))?{lastmod:new Date(modified).toISOString()}:{}),images:[...new Set([property.image,...(property.details?.photos||[])].filter(Boolean))]});}
+  for(const property of properties){const modified=property.updatedAt||property.createdAt;groups.properties.push({path:propertyPath(property),...(modified&&Number.isFinite(Date.parse(modified))?{lastmod:new Date(modified).toISOString()}:{}),images:[...new Set([property.image,...(property.details?.photos||[])].filter(Boolean))]});}
   for(const page of curatedLandings)if(landingInventory(properties,page).length)groups.buy.push({path:`/buy/jaipur/${page.slug}`});
   for(const postal of verifiedPostalOffices)if(matchingInventory(properties,{pincode:postal.code}).length)groups.pincodes.push({path:`/property/jaipur/pincode/${postal.code}`});
   for(const article of config.articles)if(article.status==='published')groups.guides.push({path:`${article.language==='hi'?'/hi':''}/guides/jaipur/${article.slug}`,...(article.updatedAt&&Number.isFinite(Date.parse(article.updatedAt))?{lastmod:new Date(article.updatedAt).toISOString()}:{} )});

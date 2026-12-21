@@ -1,3 +1,4 @@
+import {propertyPath} from '../../backend/lib/property-url.ts';
 ﻿import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -27,6 +28,7 @@ const nearbyModule = await import('../../backend/lib/nearby.ts');
 function renderCard(file, props) {
   const imports = {
     'react/jsx-runtime': require('react/jsx-runtime'),
+    '@shared/property-url':{propertyPath},
     'next/link': { default: ({ children, ...attributes }) => React.createElement('a', attributes, children) },
     '@shared/properties': propertyModule, '@shared/property-pricing': pricingModule, '@shared/nearby': nearbyModule,
     './property-image': { PropertyImage: props => React.createElement('img', props) },
@@ -45,6 +47,6 @@ test('customized card action and badge appear in both home and collection cards'
     const html = renderCard(file, { property, saved: false, onSave: () => {} });
     assert.ok(html.includes('Explore available homes'));
     assert.ok(html.includes('New launch'));
-    assert.ok(html.includes('/properties/' + property.id));
+    assert.ok(html.includes(propertyPath(property)));
   }
 });

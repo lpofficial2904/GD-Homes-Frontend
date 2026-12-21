@@ -57,13 +57,13 @@ function TimedEnquiry({ property, initialPurpose }: { property?: EnquiryProperty
 export function GeneralEnquiryPopup() {
   const pathname = usePathname();
   // Detail pages own a separate, property-specific timer and enquiry target.
-  if (/^\/properties\/[^/]+\/?$/.test(pathname)) return null;
+  if (/^\/properties\//.test(pathname)) return null;
   const initialPurpose = pathname === '/buy-property-in-jaipur' ? 'Buy' : pathname === '/sell-property-in-jaipur' ? 'Sell' : pathname === '/rent-property-in-jaipur' ? 'Rent' : undefined;
   return <TimedEnquiry initialPurpose={initialPurpose}/>;
 }
 
 export function PropertyEnquiryPopup({ property }: { property: EnquiryProperty }) {
   const pathname = usePathname();
-  if (pathname !== `/properties/${property.id}`) return null;
+  if (!pathname.startsWith("/properties/")) return null;
   return <TimedEnquiry key={property.id} property={property}/>;
 }

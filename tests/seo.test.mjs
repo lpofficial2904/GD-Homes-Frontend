@@ -1,3 +1,4 @@
+import {propertyPath} from '../../backend/lib/property-url.ts';
 import { publicInventory, matchingInventory } from '../../backend/lib/seo-policy.ts';
 import { areaPages } from '../../backend/lib/seo-locations.ts';
 import { test } from 'node:test';
@@ -57,10 +58,10 @@ test('production sitemap includes real Jaipur listings and excludes samples/othe
  const source=readFileSync(new URL('../lib/sitemap-data.ts',import.meta.url),'utf8');
  const code=ts.transpileModule(source,{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText;
  const compiled={exports:{}};
- const imports={'server-only':{},'./seo':config,'./public-seo':{getSeoConfiguration:async()=>({pages:[],locations:[],articles:[]}),getSeoInventory:async()=>[{id:'gd-jp-101',city:'Jaipur'},{id:'real-listing',city:'Jaipur',image:'/api/property-media/test.jpg'},{id:'elsewhere',city:'Mumbai'}]},'@shared/seo-policy':{publicInventory,matchingInventory},'@shared/seo-registry':{verifiedPostalOffices:[]},'@shared/seo-landings':{curatedLandings:[]},'@shared/property-types':{propertyTypes:{}}};
+ const imports={'@shared/property-url':{propertyPath},'server-only':{},'./seo':config,'./public-seo':{getSeoConfiguration:async()=>({pages:[],locations:[],articles:[]}),getSeoInventory:async()=>[{id:'gd-jp-101',city:'Jaipur'},{id:'real-listing',title:'Real home',locality:'Ajmer Road',city:'Jaipur',image:'/api/property-media/test.jpg'},{id:'elsewhere',city:'Mumbai'}]},'@shared/seo-policy':{publicInventory,matchingInventory},'@shared/seo-registry':{verifiedPostalOffices:[]},'@shared/seo-landings':{curatedLandings:[]},'@shared/property-types':{propertyTypes:{}}};
  new Function('require','module','exports',code)(key=>imports[key],compiled,compiled.exports);
- const groups=await compiled.exports.sitemapGroups();assert.deepEqual(groups.properties.map(item=>item.path),['/properties/real-listing']);
- assert.ok(compiled.exports.sitemapXml(groups.properties).includes('https://example.com/properties/real-listing'));
+ const groups=await compiled.exports.sitemapGroups();assert.deepEqual(groups.properties.map(item=>item.path),['/properties/jaipur/ajmer-road/real-home--real-listing']);
+ assert.ok(compiled.exports.sitemapXml(groups.properties).includes('https://example.com/properties/jaipur/ajmer-road/real-home--real-listing'));
 });
 
 test('production robots allows pages and keeps API endpoints out of search', () => {

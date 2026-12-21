@@ -1,4 +1,5 @@
 'use client';
+import { propertyPath } from '@shared/property-url';
 
 import Link from 'next/link';
 import { propertyAreaLabel, type Property } from '@shared/properties';
@@ -12,7 +13,7 @@ export function HomePropertyCard({ property, saved, onSave }: { property: Proper
   const price = propertyPrice(property);
   const plot = property.type === 'Plot';
   const graphic = property.image.endsWith('/cover.svg') || property.image.includes('/layout.png') || property.image.includes('/ds-enclave/') || property.image.includes('/golden-city/');
-  const href = `/properties/${property.id}`;
+  const href = propertyPath(property);
   return <article className="signature-property-card">
     <Link href={href} className="signature-card-link" aria-label={`View ${property.title}`}>
     <div className={`signature-card-media${graphic ? ' signature-card-graphic' : ''}`}>

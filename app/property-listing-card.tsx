@@ -1,3 +1,4 @@
+import { propertyPath } from '@shared/property-url';
 import Link from 'next/link';
 import type { Property } from '@shared/properties';
 import { propertyPrice } from '@shared/property-pricing';
@@ -11,7 +12,7 @@ export function PropertyListingCard({ property, locationNote }: { property: Prop
   const pricing = propertyPrice(property);
   const plot = property.type === 'Plot';
   return <article className="collection-card"><div className="collection-wishlist-control"><WishlistButton id={property.id} title={property.title}/></div>
-    <Link href={`/properties/${property.id}`} className="collection-card-link" aria-label={`Explore ${property.title} in ${property.locality}, Jaipur`}>
+    <Link href={propertyPath(property)} className="collection-card-link" aria-label={`Explore ${property.title} in ${property.locality}, Jaipur`}>
       <div className={`collection-card-photo${property.image.endsWith('/cover.svg') || property.image.includes('/layout.png') || property.image.includes('/ds-enclave/') || property.image.includes('/golden-city/') ? ' project-cover-frame' : ''}`}>
         <PropertyImage sizes={'(min-width: 1280px) 400px, (min-width: 700px) 50vw, 100vw'} src={property.image} alt={`${property.title}, ${property.type} in ${property.locality}, Jaipur`} width={650} height={460} loading="lazy" decoding="async"/>
         <div className="collection-card-badges"><span className="collection-card-purpose"><i/>{rental ? 'For rent' : 'For sale'}</span>{property.featured && <span className="collection-card-featured">Featured</span>}</div>

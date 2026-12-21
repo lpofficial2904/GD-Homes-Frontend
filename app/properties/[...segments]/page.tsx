@@ -1,9 +1,10 @@
+import {propertyPath,resolvePropertyPath} from '@shared/property-url';
 import { managedMetadata } from '@/lib/public-seo';
 import { propertyAreaLabel } from '@shared/properties';
 import type { Metadata } from 'next';
 import { Suspense, cache } from 'react';
 import { connection } from 'next/server';
-import { notFound } from 'next/navigation';
+import { notFound, permanentRedirect } from 'next/navigation';
 import { getProperties } from '@/lib/backend-client';
 import { isJaipurCity } from '@shared/service-area';
 import { formatPrice } from '@shared/properties';
@@ -28,30 +29,32 @@ import { EnquiryJumpLink } from '../../enquiry-jump-link';
 import { PropertyFurnishingPrices } from '../../property-furnishing-prices';
 import { furnishingPrices } from '@shared/furnishing-prices';
 
-type Props = { params: Promise<{ id: string }> };
+type Props = { params: Promise<{ segments: string[] }> };
 const getCatalogue = cache(async () => {
   await connection();
   return (await getProperties()).filter(property => isJaipurCity(property.city) && (!property.status || property.status === 'published'));
 });
-const getProperty = cache(async (id: string) => (await getCatalogue()).find(property => property.id === id));
+const getProperty = cache(async (segments:string[]) => {const property=resolvePropertyPath(await getCatalogue(),segments);if(!property)notFound();if('/properties/'+segments.join('/')!==propertyPath(property))permanentRedirect(propertyPath(property));return property;});
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { id } = await params;
-  const property = await getProperty(id);
+  const { segments } = await params;
+  const property = await getProperty(segments);
+  const id=property.id;
   if (!property) notFound();
   const pricing = propertyPrice(property);
   const description = `${property.type} ${property.purpose === 'Buy' ? 'for sale' : 'for rent'} in ${property.locality}, Jaipur. ${pricing.text} ${pricing.suffix}${pricing.plot ? ', ' + pricing.totalLabel.toLowerCase() + ' ' + pricing.totalText : ''}, ${propertyAreaLabel(property)}${property.type === 'Plot' ? '' : ', ' + property.beds + ' bedrooms'}. View details and enquire with GD Homes.`;
-  return managedMetadata(property.seo?.title || `${property.title} in ${property.locality}, Jaipur`, property.seo?.description || description, `/properties/${id}`, id.startsWith('gd-'), {url:property.image,alt:property.title});
+  return managedMetadata(property.seo?.title || `${property.title} in ${property.locality}, Jaipur`, property.seo?.description || description, propertyPath(property), id.startsWith('gd-'), {url:property.image,alt:property.title});
 }
 async function PropertyContent({ params }: Props) {
-  const { id } = await params;
-  const property = await getProperty(id);
+  const { segments } = await params;
+  const property = await getProperty(segments);
+  const id=property.id;
   if (!property) notFound();
   const pricing = propertyPrice(property);
   const sample = id.startsWith('gd-');
   const presentation = property.presentation;
   const hiddenSections = new Set(presentation?.hiddenSections || []);
   const hasFurnishingPrices = furnishingPrices(property).length > 0;
-  return <div className="property-detail"><PropertyEnquiryPopup property={{ id, title: property.title, locality: property.locality, image: property.image, price: pricing.text, suffix: pricing.suffix, purpose: property.purpose }}/><Breadcrumbs items={[{ name: 'Jaipur properties', path: '/properties' }, { name: property.title, path: `/properties/${id}` }]}/>
+  return <div className="property-detail"><PropertyEnquiryPopup property={{ id, title: property.title, locality: property.locality, image: property.image, price: pricing.text, suffix: pricing.suffix, purpose: property.purpose }}/><Breadcrumbs items={[{ name: 'Jaipur properties', path: '/properties' }, { name: property.title, path: propertyPath(property) }]}/>
     <div className="property-heading">
       <div><p className="eyebrow text-gold">{presentation?.eyebrow || 'A place to call your own'}</p><h1 className="editorial">{property.title}</h1><p className="property-address"><PropertyIcon name="pin"/>{property.locality}, Jaipur, Rajasthan</p></div>
       <div className="property-heading-price"><span className="property-status">{property.purpose === 'Buy' ? 'FOR SALE' : 'FOR RENT'}</span>{hasFurnishingPrices ? <PropertyFurnishingPrices property={property}/> : <><p>{pricing.text}{pricing.suffix && <small> {pricing.suffix}</small>}</p><span>{pricing.label}</span></>}{pricing.plot && <p className="property-total-price">{pricing.totalLabel}: {pricing.totalText}</p>}</div>
@@ -74,6 +77,6 @@ async function PropertyContent({ params }: Props) {
     {!hiddenSections.has('resources') && <PropertyProjectResources property={property}/>}
     {!hiddenSections.has('brochure') && (property.brochure?.url || property.plotOffer?.layoutUrl) && <PropertyBrochure heading={presentation?.brochureHeading} url={property.brochure?.url || property.plotOffer!.layoutUrl} title={property.title}/>}
     {!hiddenSections.has('nearby') && <NearbyPropertySuggestions current={property} properties={await getCatalogue()}/>}
-    {!sample && absoluteUrl('/') && <JsonLd data={{ '@context': 'https://schema.org', '@type': 'RealEstateListing', name: property.title, description: property.description, url: absoluteUrl(`/properties/${id}`), ...(property.createdAt ? { datePosted: property.createdAt } : {}), ...(property.updatedAt ? { dateModified: property.updatedAt } : {}), image: (property.details?.photos.length ? property.details.photos : [property.image]).map(image => absoluteUrl(image) || image), about: { '@type': property.type === 'Plot' ? 'Place' : property.type === 'Apartment' ? 'Apartment' : 'Residence', name: property.title, address: { '@type': 'PostalAddress', streetAddress: property.details?.values.publicAddress || property.locality, addressLocality: 'Jaipur', addressRegion: 'Rajasthan', addressCountry: 'IN' }, ...(property.latitude !== undefined && property.longitude !== undefined ? { geo: { '@type': 'GeoCoordinates', latitude: property.latitude, longitude: property.longitude } } : {}), ...(property.type !== 'Plot' ? { ...(property.beds > 0 ? { numberOfBedrooms: property.beds } : {}), ...(property.baths > 0 ? { numberOfBathroomsTotal: property.baths } : {}), floorSize: { '@type': 'QuantitativeValue', value: property.area, unitCode: 'FTK' } } : {}) }, offers: { '@type': property.plotOffer ? 'AggregateOffer' : 'Offer', ...(property.plotOffer ? { lowPrice: property.plotOffer.minGaj * property.pricing!.ratePerGaj, highPrice: property.plotOffer.maxGaj * property.pricing!.ratePerGaj } : property.type === 'Plot' && property.area === 0 ? { priceSpecification: { '@type': 'UnitPriceSpecification', price: property.pricing?.ratePerGaj, priceCurrency: 'INR', referenceQuantity: { '@type': 'QuantitativeValue', value: 1, unitText: 'square yard' } } } : { price: property.price }), priceCurrency: 'INR', name: property.purpose === 'Rent' ? 'Monthly asking rent' : 'Advertised sale price', businessFunction: property.purpose === 'Rent' ? 'http://purl.org/goodrelations/v1#LeaseOut' : 'http://purl.org/goodrelations/v1#Sell' } }}/>}</div>;
+    {!sample && absoluteUrl('/') && <JsonLd data={{ '@context': 'https://schema.org', '@type': 'RealEstateListing', name: property.title, description: property.description, url: absoluteUrl(propertyPath(property)), ...(property.createdAt ? { datePosted: property.createdAt } : {}), ...(property.updatedAt ? { dateModified: property.updatedAt } : {}), image: (property.details?.photos.length ? property.details.photos : [property.image]).map(image => absoluteUrl(image) || image), about: { '@type': property.type === 'Plot' ? 'Place' : property.type === 'Apartment' ? 'Apartment' : 'Residence', name: property.title, address: { '@type': 'PostalAddress', streetAddress: property.details?.values.publicAddress || property.locality, addressLocality: 'Jaipur', addressRegion: 'Rajasthan', addressCountry: 'IN' }, ...(property.latitude !== undefined && property.longitude !== undefined ? { geo: { '@type': 'GeoCoordinates', latitude: property.latitude, longitude: property.longitude } } : {}), ...(property.type !== 'Plot' ? { ...(property.beds > 0 ? { numberOfBedrooms: property.beds } : {}), ...(property.baths > 0 ? { numberOfBathroomsTotal: property.baths } : {}), floorSize: { '@type': 'QuantitativeValue', value: property.area, unitCode: 'FTK' } } : {}) }, offers: { '@type': property.plotOffer ? 'AggregateOffer' : 'Offer', ...(property.plotOffer ? { lowPrice: property.plotOffer.minGaj * property.pricing!.ratePerGaj, highPrice: property.plotOffer.maxGaj * property.pricing!.ratePerGaj } : property.type === 'Plot' && property.area === 0 ? { priceSpecification: { '@type': 'UnitPriceSpecification', price: property.pricing?.ratePerGaj, priceCurrency: 'INR', referenceQuantity: { '@type': 'QuantitativeValue', value: 1, unitText: 'square yard' } } } : { price: property.price }), priceCurrency: 'INR', name: property.purpose === 'Rent' ? 'Monthly asking rent' : 'Advertised sale price', businessFunction: property.purpose === 'Rent' ? 'http://purl.org/goodrelations/v1#LeaseOut' : 'http://purl.org/goodrelations/v1#Sell' } }}/>}</div>;
 }
 export default function PropertyPage(props: Props) { return <SeoShell><Suspense fallback={<p className="py-12 text-sm">Loading property details…</p>}><PropertyContent {...props}/></Suspense></SeoShell>; }
