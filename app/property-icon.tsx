@@ -7,6 +7,7 @@ const paths = {
   bath: <><path d="M3 12h18M5 12V5a2 2 0 0 1 4 0v1m-5 6 1 6h14l1-6M7 18v3m10-3v3"/></>,
   area: <><path d="M9 3H3v6m12-6h6v6M3 15v6h6m12-6v6h-6M3 3l6 6m12-6-6 6M3 21l6-6m12 6-6-6"/></>,
   arrow: <path d="M4 12h16m-6-6 6 6-6 6"/>,
+  message: <><path d="M20 4H4a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h3v4l5-4h8a1 1 0 0 0 1-1V5a1 1 0 0 0-1-1Z"/><path d="M7 8h10M7 12h7"/></>,
   lock: <><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></>,
   check: <><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></>,
   gate: <><path d="M3 21V5h3v16M18 21V5h3v16M6 8h12M6 20h12M9 8v12m3-12v12m3-12v12M2 5h5m10 0h5"/></>,
@@ -30,19 +31,30 @@ const paths = {
   solar: <><circle cx="16" cy="6" r="3"/><path d="M16 1v1m5 4h2m-3-4 1-1M2 13h15l3 8H4l-2-8Zm4 0 2 8m4-8 2 8M3 17h15"/></>,
   recycle: <><path d="m8 5 4-3 4 6m-8-3 1 4-4-1m14 2 3 5-3 3h-5m5 0-2-3m2 3 2 3M10 19H4l-2-4 3-5m0 0 1 4m-1-4-4 1"/></>,
   facility: <><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 8h2m4 0h2m-8 4h2m4 0h2m-8 4h8"/></>,
+  rainwater: <><path d="M7 10a4 4 0 1 1 7-4 3 3 0 1 1 3 4H7Z"/><path d="m7 13-1 2m6-2-1 2m6-2-1 2M4 18h16v3H4zM8 18v-2m8 2v-2"/></>,
+  waterlines: <><path d="M3 4h8v5H8v7h8v-3h5v8H3V4Z"/><path d="M1.5 4h11M16 11.5h5M8 16v5"/><path d="M17 2s-2 2.3-2 3.8a2 2 0 0 0 4 0C19 4.3 17 2 17 2Z"/></>,
+  borewell: <><path d="M4 20h16M7 20V7h10v13M5 7h14M8 3h8v4M12 7v13"/><path d="M17 11h4v4m-8-9 5-3M9 13H7m2 4H7"/></>,
+  paving: <><path d="M6 3h12l3 18H3L6 3Z"/><path d="M5 8h14M4 14h16M12 3v5m-4 0v6m8-6v6m-4 0v7"/></>,
+  demarcation: <><path d="M5 8V4h4m6 0h4v4m0 8v4h-4M9 20H5v-4"/><path d="m5 8 7 4 7-4m-7 4v8M5 4l7 4 7-4"/><circle cx="5" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></>,
 };
 
-export function AmenityIcon({ amenity }: { amenity: string }) {
+export function amenityIconName(amenity: string): keyof typeof paths {
   const rules: [RegExp, keyof typeof paths][] = [
     [/cctv|surveillance|camera/i, 'camera'], [/solar/i, 'solar'], [/street.*light|light.*street/i, 'light'],
-    [/sewer|sewage|drain/i, 'pipes'], [/water|rain|borewell/i, 'water'], [/electri|power|light facility/i, 'power'],
-    [/security|guard|surveillance/i, 'shield'], [/gate|entrance|entry/i, 'gate'],
-    [/play|child/i, 'play'], [/park(?!ing)|green|plant|garden/i, 'trees'], [/road|tile/i, 'road'], [/temple|mandir/i, 'temple'],
+    [/rain.*water|water.*harvest/i, 'rainwater'], [/bore\s*well/i, 'borewell'], [/water.*(?:pipe|line)|(?:pipe|line).*water/i, 'waterlines'],
+    [/sewer|sewage|drain/i, 'pipes'], [/water/i, 'water'], [/electri|power|light facility/i, 'power'],
+    [/security|guard|surveillance/i, 'shield'],
+    [/play|child/i, 'play'], [/park(?!ing)|green|plant|garden/i, 'trees'], [/interlock|tile.*road/i, 'paving'], [/road/i, 'road'], [/gate|entrance|entry/i, 'gate'], [/temple|mandir/i, 'temple'],
     [/community|clubhouse/i, 'community'], [/walk|jog/i, 'walk'], [/car|parking/i, 'car'],
     [/lift|elevator/i, 'lift'], [/pool|swim/i, 'pool'], [/gym|fitness/i, 'gym'], [/compost|recycl/i, 'recycle'],
-    [/hall/i, 'hall'], [/demarcation|boundary/i, 'area'],
+    [/hall/i, 'hall'], [/demarcation|boundary/i, 'demarcation'],
   ];
-  return <PropertyIcon name={rules.find(([pattern]) => pattern.test(amenity))?.[1] || 'facility'}/>;
+  return rules.find(([pattern]) => pattern.test(amenity))?.[1] || 'facility';
+}
+export function AmenityIcon({ amenity }: { amenity: string }) {
+  const name = amenityIconName(amenity);
+  const tone = ['water', 'waterlines', 'rainwater', 'borewell', 'pool', 'pipes'].includes(name) ? 'water' : ['trees', 'recycle', 'walk', 'play'].includes(name) ? 'nature' : ['power', 'solar', 'light', 'temple'].includes(name) ? 'gold' : 'jade';
+  return <span className="amenity-glyph" data-tone={tone}><PropertyIcon name={name}/></span>;
 }
 export function PropertyIcon({ name, style, className }: { name: keyof typeof paths; style?: CSSProperties; className?: string }) {
   return <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" style={style} className={className}>{paths[name]}</svg>;

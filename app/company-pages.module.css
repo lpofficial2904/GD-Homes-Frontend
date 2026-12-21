@@ -1,0 +1,113 @@
+.page { --ink: #173c30; --muted: #627367; --line: #dce2d5; --gold: #aa8348; }
+.page :global(.company-about-hero) { gap: 64px; padding: 60px 0 36px; }
+.page :global(.company-hero h1) { font-size: clamp(40px, 4.7vw, 66px); line-height: 1.08; margin: 24px 0; }
+.page :global(.company-hero > div > p:last-of-type) { font-size: 16px; color: var(--muted); line-height: 1.9; }
+.page :global(.company-actions) { gap: 24px; margin-top: 32px; }
+.page :global(.company-actions a) { font-size: 14px; min-height: 48px; }
+.page :global(.company-actions a:first-child) { border-radius: 12px; padding: 15px 22px; box-shadow: 0 8px 20px #173c3014; }
+.page :global(.company-actions a:last-child) { text-decoration: underline; text-underline-offset: 6px; text-decoration-color: #bca475; }
+.page :global(.company-hero-photo) { border-radius: 150px 24px 24px 24px; border: 7px solid #fffefa; box-shadow: 0 18px 50px -30px #173c3066; }
+.page :global(.company-hero-photo > img) { height: 490px; }
+.page :global(.company-hero-photo figcaption) { bottom: 32px; left: 30px; }
+.page :global(.company-hero-photo figcaption p) { font-size: 36px; }
+.identityStrip { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; padding: 23px 26px; margin-bottom: 64px; border: 1px solid var(--line); border-radius: 14px; background: #efF2e9; }
+.identityStrip span { display: inline-flex; align-items: center; gap: 11px; font-size: 13px; color: #4d6657; }
+.identityStrip svg { width: 20px; height: 20px; color: var(--gold); }
+.page :global(.company-story) { border-top: 0; padding: 0 0 54px; gap: 80px; }
+.page :global(.company-story h2), .page :global(.company-section-heading h2), .journey h2 { font-size: clamp(32px, 3.5vw, 46px); line-height: 1.15; letter-spacing: -.025em; }
+.page :global(.company-story > div > p) { font-size: 16px; line-height: 1.9; color: var(--muted); }
+.page .storySignature { margin-top: 27px; font-size: 9px; letter-spacing: .2em; color: var(--gold); }
+.page :global(.company-services) { padding-top: 58px; }
+.page :global(.company-service-grid) { gap: 18px; margin-top: 32px; }
+.page :global(.company-service-grid article) { position: relative; overflow: hidden; padding: 30px; border-radius: 19px; background: linear-gradient(145deg, #fffefa, #f1f3eb); box-shadow: 0 12px 32px -30px #173c3055; }
+.page :global(.company-service-grid article:nth-child(2)) { background: #173c30; border-color: #173c30; color: #fffbed; }
+.page :global(.company-service-grid article:nth-child(2) p) { color: #d1ddcf; }
+.page :global(.company-service-grid article:nth-child(2) a), .page :global(.company-service-grid article:nth-child(2) .company-service-number) { color: #e6cca1; }
+.page :global(.company-service-number) { display: grid; place-items: center; width: 42px; height: 42px; border: 1px solid #ac8a5140; border-radius: 50%; font-size: 13px; margin-bottom: 26px; }
+.page :global(.company-service-grid h3) { margin-top: 0; font-size: 29px; line-height: 1.18; }
+.page :global(.company-service-grid p) { font-size: 15px; line-height: 1.85; }
+.page :global(.company-service-grid a) { width: 100%; justify-content: space-between; padding-top: 20px; border-top: 1px solid #a9b59f40; }
+.page :global(.company-values) { padding: 45px 0 55px; gap: 30px; }
+.page :global(.company-values > div > svg) { width: 42px; height: 42px; padding: 10px; box-sizing: content-box; color: #a58249; background: #eeeee2; border-radius: 16px; }
+.page :global(.company-values h3) { font-size: 18px; margin: 18px 0 10px; }
+.page :global(.company-values p) { font-size: 15px; color: var(--muted); }
+.journey { display: grid; grid-template-columns: .9fr 1.1fr; gap: 60px; padding: 44px; background: #eef1e8; border: 1px solid var(--line); border-radius: 24px; margin-bottom: 52px; }
+.journey h2 { margin: 17px 0; }
+.journey p { color: var(--muted); font-size: 15px; line-height: 1.85; }
+.journey ol { list-style: none; margin: 0; padding: 0; }
+.journey li { display: flex; align-items: flex-start; gap: 18px; padding: 20px 0; border-bottom: 1px solid #d5ddcd; }
+.journey li:first-child { padding-top: 0; }
+.journey li:last-child { padding-bottom: 0; border-bottom: 0; }
+.journey li > span { display: grid; place-items: center; flex-shrink: 0; width: 36px; height: 36px; border: 1px solid #c9d2bd; border-radius: 50%; color: #94723e; font-size: 12px; background: #fafaf4; }
+.journey h3 { font-size: 17px; font-weight: 500; margin-bottom: 6px; }
+.page :global(.company-closing) { position: relative; overflow: hidden; padding: 42px; border-radius: 22px; background: linear-gradient(120deg, #214e3d, #102f27); }
+.page :global(.company-closing h2) { font-size: clamp(31px, 3.5vw, 45px); }
+.page :global(.company-closing > a) { min-height: 50px; display: inline-flex; align-items: center; justify-content: space-between; gap: 22px; padding: 14px 22px; background: #e2cca0; color: #173c30; border-radius: 10px; font-size: 14px; }
+.page :global(.company-small-note) { color: var(--muted); }
+.page :global(.company-contact-hero) { display: grid; grid-template-columns: 1fr 250px; align-items: center; gap: 30px; text-align: left; position: relative; padding: 50px; margin: 30px 0 26px; border-radius: 26px; background: #173c30; color: #fffaf0; overflow: hidden; }
+.page :global(.company-contact-hero .eyebrow) { color: #dcc08a; }
+.page :global(.company-contact-hero h1) { font-size: clamp(36px, 4.2vw, 57px); margin: 21px 0; }
+.page :global(.company-contact-hero h1 em) { color: #e1c99a; }
+.page :global(.company-contact-hero > div > p:not(.eyebrow)) { font-size: 16px; line-height: 1.9; color: #d0ddce; max-width: 540px; }
+.heroLink { display: inline-flex; align-items: center; gap: 22px; color: #ecd6ac; font-size: 14px; margin-top: 25px; border-bottom: 1px solid #d5c29966; padding-bottom: 9px; }
+.heroLink svg { width: 18px; height: 18px; }
+.contactSeal { display: flex; flex-direction: column; align-items: center; justify-content: center; aspect-ratio: 1; border: 1px solid #d7c29855; border-radius: 50%; box-shadow: 0 0 0 16px #e0c99b06, 0 0 0 34px #e0c99b05; text-align: center; }
+.contactSeal > svg { width: 30px; height: 30px; color: #e1c99a; margin-bottom: 14px; }
+.contactSeal > span, .contactSeal small { font-size: 9px; letter-spacing: .2em; color: #e1c99a; }
+.page .contactSeal > p { font-size: 32px !important; line-height: 1.15 !important; margin: 14px 0 18px; color: #fffaf0 !important; }
+.page :global(.signature-contact-cards > .signature-contact-card) { border-radius: 18px; padding: 28px; }
+.page :global(.signature-contact-cards h2) { font-size: clamp(20px, 2vw, 26px); }
+.page :global(.signature-contact-cards p) { font-size: 15px; }
+.page :global(.signature-contact-top) { margin-bottom: 29px; }
+.page :global(.company-contact-main) { gap: 44px; padding: 54px 0 20px; align-items: start; }
+.page :global(.company-office) { padding: 32px 0; }
+.page :global(.company-office h2) { font-size: clamp(31px, 3.2vw, 42px); }
+.page :global(.company-office address) { border-radius: 18px; padding: 26px; margin-top: 27px; background: #eff2e9; }
+.page :global(.company-office address .company-contact-icon) { border-radius: 12px; background: #fffdf5; }
+.page :global(.company-directions) { margin-top: 12px; margin-left: 26px; }
+.page :global(.company-office > .company-small-note) { margin: 16px 26px 0; }
+.page :global(.company-contact-guide) { padding: 26px; border: 1px solid var(--line); border-radius: 18px; background: #fffef9; }
+.page :global(.company-contact-guide h3) { font-size: 18px; }
+.page :global(.company-contact-guide nav a) { padding: 8px 16px; font-size: 13px; background: #f2f4ec; }
+.page :global(.company-contact-form) { padding: 35px; border-radius: 22px; border-top: 4px solid #b59359; box-shadow: 0 18px 50px -35px #173c3055; }
+.page :global(.company-contact-form > h2) { font-size: 36px; }
+.page :global(.company-contact-form > p:not(.eyebrow)) { font-size: 15px; }
+.page :global(a:focus-visible) { outline: 3px solid #ad8d54; outline-offset: 5px; }
+@media (max-width: 1000px) {
+  .page :global(.company-contact-hero) { grid-template-columns: 1fr 180px; padding: 35px; }
+  .page :global(.company-about-hero) { gap: 30px; }
+  .page :global(.company-contact-main) { gap: 26px; }
+  .page :global(.signature-contact-cards > .signature-contact-card) { padding: 22px; }
+}
+@media (max-width: 850px) {
+  .page :global(.company-about-hero) { padding: 32px 0 25px; }
+  .page :global(.company-hero h1) { font-size: clamp(38px, 7.5vw, 56px); }
+  .page :global(.company-hero-photo) { border-radius: 90px 20px 20px 20px; }
+  .page :global(.company-hero-photo > img) { height: 330px; }
+  .identityStrip { margin-bottom: 35px; padding: 20px; gap: 14px 25px; }
+  .page :global(.company-story) { gap: 22px; padding-bottom: 32px; }
+  .page :global(.company-services) { padding-top: 34px; }
+  .page :global(.company-service-grid article) { padding: 26px; }
+  .page :global(.company-service-number) { margin-bottom: 18px; }
+  .page :global(.company-values) { gap: 24px; padding: 32px 0; }
+  .page :global(.company-values > div) { position: relative; padding-left: 75px; }
+  .page :global(.company-values > div > svg) { position: absolute; left: 0; top: 0; width: 28px; height: 28px; }
+  .page :global(.company-values h3) { margin-top: 0; }
+  .journey { grid-template-columns: 1fr; gap: 28px; padding: 26px; border-radius: 18px; margin-bottom: 30px; }
+  .page :global(.company-closing) { padding: 28px; gap: 25px; }
+  .page :global(.company-contact-hero) { grid-template-columns: 1fr; padding: 30px 26px; margin-top: 25px; border-radius: 20px; }
+  .page :global(.company-contact-hero h1) { font-size: clamp(35px, 7vw, 49px); }
+  .contactSeal { display: none; }
+  .page :global(.signature-contact-cards > .signature-contact-card) { padding: 25px; }
+  .page :global(.signature-contact-top) { margin-bottom: 20px; }
+  .page :global(.signature-contact-cards h2) { font-size: 25px; }
+  .page :global(.company-contact-main) { padding-top: 24px; gap: 24px; }
+  .page :global(.company-office) { padding: 15px 0 0; }
+  .page :global(.company-contact-form) { padding: 27px 22px; border-radius: 18px; }
+}
+@media (max-width: 380px) {
+  .page :global(.company-actions) { gap: 12px; }
+  .page :global(.company-contact-hero) { padding: 26px 20px; }
+  .page :global(.company-contact-hero h1) { font-size: 32px; }
+  .page :global(.signature-contact-cards h2) { font-size: 23px; }
+}

@@ -50,7 +50,7 @@ for (const path of queued) {
   visited.add(finalPath);
   console.log(`PASS ${path}`);
 }
-for (const path of ['/buy-property-in-jaipur', '/rent-property-in-jaipur', '/sell-property-in-jaipur', '/property-types/flats', '/property-types/villas', '/property-types/independent-houses', '/jaipur/diggi-road', '/jaipur/ajmer-road', '/jaipur/sodala', '/about-gd-homes', '/contact-gd-homes', '/privacy-policy']) {
+for (const path of ['/buy-property-in-jaipur', '/rent-property-in-jaipur', '/sell-property-in-jaipur', '/property-types/flats', '/property-types/villas', '/property-types/independent-houses', '/jaipur/diggi-road', '/jaipur/ajmer-road', '/jaipur/sodala', '/our-story', '/connect-with-us', '/privacy-policy']) {
   assert.ok(visited.has(path), `Important page is not reachable from internal links: ${path}`);
 }
 const robots = await request('/robots.txt');

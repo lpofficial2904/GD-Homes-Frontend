@@ -14,6 +14,7 @@ function load(file, imports) {
   new Function('require', 'module', 'exports', 'Buffer', code)(key => key === './storage-config' || key === './storage-config.ts' ? { storageMode: () => 'json' } : imports[key.replace(/\.ts$/, '').replace(/^\.\.\/lib\//, '@shared/')], compiled, compiled.exports, Buffer);
   return compiled.exports;
 }
+const business = (await import('../lib/business.ts')).business;
 const image = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jD1EAAAAASUVORK5CYII=', 'base64');
 
 test('mobile contact bar works without a dealer and attaches the open property to WhatsApp', () => {
@@ -21,6 +22,7 @@ test('mobile contact bar works without a dealer and attaches the open property t
   const { renderToStaticMarkup } = require('react-dom/server');
   const { PropertyContactButtons } = load('../app/property-contact-buttons.tsx', {
     '@shared/company-contact': load('../../backend/lib/company-contact.ts', {}),
+    '@/lib/use-public-business': { usePublicBusiness: () => business },
     'react/jsx-runtime': require('react/jsx-runtime'),
     './enquiry-jump-link': { EnquiryJumpLink: () => null },
   });
@@ -76,6 +78,7 @@ test('dealer card uses the authorised phone/WhatsApp and brochure has view/downl
   const React = require('react');
   const { renderToStaticMarkup } = require('react-dom/server');
   const imports = { '@shared/company-contact': load('../../backend/lib/company-contact.ts', {}), 'react/jsx-runtime': require('react/jsx-runtime'), './property-icon': { PropertyIcon: () => React.createElement('svg', { 'aria-hidden': true }) } };
+  imports['@/lib/use-public-business'] = { usePublicBusiness: () => business };
   imports['./enquiry-jump-link'] = { EnquiryJumpLink: () => React.createElement('a', { href: '#property-enquiry-form', className: 'contact-enquiry' }, 'Get enquiry') };
   imports['./brand-logo'] = load('../app/brand-logo.tsx', imports);
   imports['./property-contact-buttons'] = load('../app/property-contact-buttons.tsx', imports);
@@ -96,3 +99,14 @@ test('dealer card uses the authorised phone/WhatsApp and brochure has view/downl
   assert.ok(brochure.includes('application/pdf'));
   assert.ok(brochure.includes('download=""'));
 });
+
+ test('configured public contacts and uploaded logo override stale advertiser details', () => {
+  const React=require('react');const {renderToStaticMarkup}=require('react-dom/server');
+  const configured={...business,name:'Configured Company',phone:'+919876543210',whatsapp:'+919999999999',email:'team@example.com',logoUrl:'/api/property-media/custom.png',logoAlt:'Configured logo'};
+  const imports={'react/jsx-runtime':require('react/jsx-runtime'),'@/lib/use-public-business':{usePublicBusiness:()=>configured},'./enquiry-jump-link':{EnquiryJumpLink:()=>null}};
+  const {PropertyContactButtons}=load('../app/property-contact-buttons.tsx',imports);
+  const html=renderToStaticMarkup(React.createElement(PropertyContactButtons,{mobile:true,title:'Test Property',dealer:{phone:'+911111111111'}}));
+  assert.ok(html.includes('tel:+919876543210'));assert.ok(html.includes('https://wa.me/919999999999?'));assert.ok(!html.includes('+911111111111'));
+  const {BrandLogo}=load('../app/brand-logo.tsx',imports);
+  const logo=renderToStaticMarkup(React.createElement(BrandLogo));assert.ok(logo.includes('/api/property-media/custom.png'));assert.ok(logo.includes('Configured logo'));
+ });

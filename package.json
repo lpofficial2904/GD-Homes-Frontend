@@ -8,6 +8,7 @@
     "start": "next start",
     "lint": "eslint",
     "seo:audit": "node scripts/seo-audit.mjs",
+    "seo:health": "node scripts/seo-health.mjs",
     "test": "node --test --test-reporter=dot tests/*.test.mjs",
     "refresh:check": "node scripts/check-refresh.mjs"
   },

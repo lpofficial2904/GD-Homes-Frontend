@@ -52,16 +52,7 @@ export const intentPages = {
     faqs: [{ q: 'Which cities can I list a property in?', a: 'GD Homes currently accepts listings in Jaipur only. The city is fixed to Jaipur in the listing form.' }, { q: 'Do I need coordinates to publish a listing?', a: 'Coordinates are optional, but listings without them cannot appear in distance-based nearby results. Only use the property’s actual position.' }],
   },
 } as const;
-export const areaPages = {
-  sodala: { name: 'Sodala', focus: 'Explore listed apartments in Sodala on Main Ajmer Road, Jaipur. Compare the advertised area, semi-furnished and fully furnished prices, supplied room photographs and floor plan. Ask GD Homes to confirm the exact building, furnishing inventory, current asking terms and a suitable site-visit time.' },
-  'narayan-vihar': { name: 'Narayan Vihar', focus: 'GD Homes is based in Narayan Vihar at Shiv Shakti Complex, near Shree Shyam Properties. Contact our Jaipur team to discuss buying, selling or renting a property in this area. Share your preferred colony, budget and property type so we can discuss suitable options without treating a broad locality name as an exact address.' },
-  'diggi-road': { name: 'Diggi Road', focus: 'Compare residential plot projects listed along the Diggi Road corridor, including DS Enclave, Golden City, Anand Vihar-A and Shree Shyam City-B. Review each project location, plot-size range, per-gaj rate, road-wise pricing and seller-declared approval information before arranging a site visit. Projects along this road have different map locations and development terms.' },
-  mansarovar: { name: 'Mansarovar', focus: 'Compare apartments and independent homes in Mansarovar using your budget, space requirements and preferred daily route.' },
-  'vaishali-nagar': { name: 'Vaishali Nagar', focus: 'Explore flats, houses and villas in Vaishali Nagar. Compare the specific street, floor, parking and property condition rather than relying on the locality name alone.' },
-  jagatpura: { name: 'Jagatpura', focus: 'Shortlist homes in Jagatpura by monthly rent or purchase budget. Ask about move-in readiness, building access and recurring maintenance charges.' },
-  sanganer: { name: 'Sanganer', focus: 'Browse property listings in Sanganer and confirm the exact neighbourhood and map point. A broad area label can cover several different residential pockets.' },
-  'malviya-nagar': { name: 'Malviya Nagar', focus: 'Compare available homes in Malviya Nagar by room layout, usable area and asking price. Visit the actual property to assess light, noise and access.' },
-  'ajmer-road': { name: 'Ajmer Road', focus: 'Explore homes listed along Ajmer Road and verify the exact project or colony. Use coordinates to compare the location with the places you travel to regularly.' },
-} as const;
-export const staticSeoPaths = ['/', '/properties', '/about-gd-homes', '/contact-gd-homes', '/privacy-policy', ...Object.keys(propertyTypes).filter(slug => slug !== 'plots').map(slug => `/property-types/${slug}`), ...Object.keys(intentPages).map(slug => `/${slug}`), ...Object.keys(areaPages).map(slug => `/jaipur/${slug}`)];
+export { areaPages } from '@shared/seo-locations';
+import { areaPages } from '@shared/seo-locations';
+export const staticSeoPaths = ['/', '/properties', '/our-story', '/connect-with-us', '/privacy-policy', ...Object.keys(propertyTypes).filter(slug => slug !== 'plots').map(slug => `/property-types/${slug}`), ...Object.keys(intentPages).map(slug => `/${slug}`), ...Object.keys(areaPages).map(slug => `/jaipur/${slug}`)];
 export function jsonLd(data: unknown) { return JSON.stringify(data).replace(/</g, '\\u003c'); }

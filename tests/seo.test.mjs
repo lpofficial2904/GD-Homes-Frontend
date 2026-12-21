@@ -1,3 +1,5 @@
+import { publicInventory, matchingInventory } from '../../backend/lib/seo-policy.ts';
+import { areaPages } from '../../backend/lib/seo-locations.ts';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -11,7 +13,7 @@ function seo(env = {}) {
   const typesCode = ts.transpileModule(readFileSync(new URL('../../backend/lib/property-types.ts', import.meta.url), 'utf8'), { compilerOptions: { module: ts.ModuleKind.CommonJS } }).outputText;
   const typesModule = { exports: {} };
   new Function('module', 'exports', typesCode)(typesModule, typesModule.exports);
-  new Function('require', 'module', 'exports', 'process', code)(name => { if (name === '@shared/property-types') return typesModule.exports; throw new Error('Unexpected import: ' + name); }, compiled, compiled.exports, { env });
+  new Function('require', 'module', 'exports', 'process', code)(name => { if (name === '@shared/seo-locations') return { areaPages }; if (name === '@shared/property-types') return typesModule.exports; throw new Error('Unexpected import: ' + name); }, compiled, compiled.exports, { env });
   return compiled.exports;
 }
 test('an unconfigured deployment cannot emit invented canonicals or allow indexing', () => {
@@ -51,22 +53,16 @@ test('intent and locality pages have distinct content and valid route paths', ()
   assert.ok(config.staticSeoPaths.every(path => path.startsWith('/') && !path.includes('?')));
 });
 test('production sitemap includes real Jaipur listings and excludes samples/other cities', async () => {
-  const config = seo({ NEXT_PUBLIC_SITE_URL: 'https://example.com', SEO_INDEXING_ENABLED: 'true' });
-  const source = readFileSync(new URL('../app/sitemap.ts', import.meta.url), 'utf8');
-  const code = ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 } }).outputText;
-  const compiled = { exports: {} };
-  const imports = {
-    '@/lib/seo': config,
-    'next/server': { connection: async () => {} },
-    '@/lib/backend-client': { getProperties: async () => ( [{ id: 'gd-jp-101', city: 'Jaipur' }, { id: 'real-listing', city: 'Jaipur', image: '/api/property-media/test.jpg', details: { photos: ['/api/property-media/test.jpg'] } }, { id: 'elsewhere', city: 'Mumbai' }]) },
-    '@shared/service-area': { isJaipurCity: city => city === 'Jaipur' },
-  };
-  new Function('require', 'module', 'exports', code)(key => imports[key.replace(/\.ts$/, '').replace(/^\.\.\/lib\//, '@shared/')], compiled, compiled.exports);
-  const entries = await compiled.exports.default();
-  assert.ok(entries.some(entry => entry.url === 'https://example.com/properties/real-listing'));
-  assert.ok(entries.every(entry => !entry.url.includes('gd-jp-101') && !entry.url.includes('elsewhere')));
-  assert.equal(entries.length, config.staticSeoPaths.length + 1);
+ const config=seo({NEXT_PUBLIC_SITE_URL:'https://example.com',SEO_INDEXING_ENABLED:'true'});
+ const source=readFileSync(new URL('../lib/sitemap-data.ts',import.meta.url),'utf8');
+ const code=ts.transpileModule(source,{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText;
+ const compiled={exports:{}};
+ const imports={'server-only':{},'./seo':config,'./public-seo':{getSeoConfiguration:async()=>({pages:[],locations:[],articles:[]}),getSeoInventory:async()=>[{id:'gd-jp-101',city:'Jaipur'},{id:'real-listing',city:'Jaipur',image:'/api/property-media/test.jpg'},{id:'elsewhere',city:'Mumbai'}]},'@shared/seo-policy':{publicInventory,matchingInventory},'@shared/seo-registry':{verifiedPostalOffices:[]},'@shared/seo-landings':{curatedLandings:[]},'@shared/property-types':{propertyTypes:{}}};
+ new Function('require','module','exports',code)(key=>imports[key],compiled,compiled.exports);
+ const groups=await compiled.exports.sitemapGroups();assert.deepEqual(groups.properties.map(item=>item.path),['/properties/real-listing']);
+ assert.ok(compiled.exports.sitemapXml(groups.properties).includes('https://example.com/properties/real-listing'));
 });
+
 test('production robots allows pages and keeps API endpoints out of search', () => {
   const config = seo({ NEXT_PUBLIC_SITE_URL: 'https://example.com', SEO_INDEXING_ENABLED: 'true' });
   const source = readFileSync(new URL('../app/robots.ts', import.meta.url), 'utf8');
@@ -75,7 +71,7 @@ test('production robots allows pages and keeps API endpoints out of search', () 
   new Function('require', 'module', 'exports', code)(() => config, compiled, compiled.exports);
   const result = compiled.exports.default();
   assert.deepEqual(result.rules.allow, ['/', '/api/property-media/']);
-  assert.deepEqual(result.rules.disallow, ['/api/', '/wishlist']);
+  assert.deepEqual(result.rules.disallow, ['/api/', '/admin/']);
   assert.equal(result.sitemap, 'https://example.com/sitemap.xml');
 });
 
@@ -90,7 +86,7 @@ test('individual properties can share their actual listing image without invente
 
 test('the production domain has self-canonical landing pages and discoverable property types', () => {
  const config = seo({ NEXT_PUBLIC_SITE_URL: 'https://gdhomes.in', SEO_INDEXING_ENABLED: 'true' });
- for (const path of ['/property-types/flats', '/property-types/villas', '/property-types/independent-houses', '/buy-property-in-jaipur', '/about-gd-homes']) {
+ for (const path of ['/property-types/flats', '/property-types/villas', '/property-types/independent-houses', '/buy-property-in-jaipur', '/our-story']) {
   assert.ok(config.staticSeoPaths.includes(path));
   assert.equal(config.pageMetadata('Title', 'Description', path).alternates.canonical, 'https://gdhomes.in' + path);
  }

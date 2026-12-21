@@ -205,6 +205,9 @@ test('API persists rich details and keeps advertiser contact out of POST and GET
   const api = load('../../backend/routes/properties.ts', {
     '@shared/readable-references': load('../../backend/lib/readable-references.ts'), '@shared/store': { readStore: async () => store, updateStore: async fn => fn(store) },
     '@shared/service-area': serviceArea,
+    '@shared/public-catalogue': { readPublicProperties: async () => store.properties },
+    '@shared/company-contact': load('../../backend/lib/company-contact.ts'),
+    '@shared/site-settings': { readSiteSettings: async () => ({ name:'GD Homes',phone:'+919828325258',whatsapp:'+919828325258',email:'info@gdhomes.in',address:'Jaipur' }) },
     '@shared/listing-fields': schema,
   });
   const response = await api.POST(new Request('http://localhost/api/properties', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(rental()) }));

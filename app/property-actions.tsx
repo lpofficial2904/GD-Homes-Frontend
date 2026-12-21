@@ -1,5 +1,6 @@
 'use client';
 import { recordLead } from '@/lib/lead-events';
+import { enquiryAttribution } from '@/lib/lead-attribution';
 import { useState, type FormEvent } from 'react';
 import { useRouter } from 'next/navigation';
 import { ListingStudio } from './listing-studio';
@@ -30,7 +31,7 @@ export function PropertyEnquiry({ id, title, price, purpose, priceLabel, priceSu
   const [delivery, setDelivery] = useState<EnquiryDelivery>({});
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault(); setBusy(true); setError('');
-    const body = { ...Object.fromEntries(new FormData(event.currentTarget)), ...(id ? { propertyId: id, enquiryType: 'property' } : { enquiryType: 'general' }) };
+    const body = { ...Object.fromEntries(new FormData(event.currentTarget)), attribution:enquiryAttribution(), ...(id ? { propertyId: id, enquiryType: 'property' } : { enquiryType: 'general' }) };
     try {
       const response = await fetch('/api/enquiries', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
       const data = await response.json();
@@ -44,6 +45,7 @@ export function PropertyEnquiry({ id, title, price, purpose, priceLabel, priceSu
   }
   if (sent) return <><div className="enquiry-card enquiry-success"><span className="enquiry-success-icon"><PropertyIcon name="check"/></span><h2 className="editorial">Enquiry received.</h2><p>Thank you. Your enquiry has been saved successfully.</p></div><EnquiryConfirmation title={title} {...delivery}/></>;
   return <form id={formId} tabIndex={-1} onSubmit={submit} className="enquiry-card">
+    <div hidden aria-hidden="true"><label>Leave this field empty<input name="website" tabIndex={-1} autoComplete="off"/></label></div>
     <div className="enquiry-card-header"><p className="eyebrow">Your next move</p><h2 className="editorial">{id ? 'Let’s talk about this property.' : 'Let’s find your next address.'}</h2><p>Interested? Leave your details to register an enquiry.</p></div>
     <div className="enquiry-card-body">
       {price && <div className="enquiry-price"><div><span>{priceLabel ?? (purpose === 'Rent' ? 'Monthly rent' : 'Total price')}</span><strong>{price}{(priceSuffix ?? (purpose === 'Rent' ? '/ month' : '')) && <small> {priceSuffix ?? '/ month'}</small>}</strong>{totalPrice && <p className="enquiry-total-price">{totalPrice}</p>}</div><span className="enquiry-type">{purpose === 'Rent' ? 'For rent' : 'For sale'}</span></div>}

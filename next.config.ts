@@ -6,6 +6,8 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       { source: '/:path*', has: [{ type: 'host', value: 'www.gdhomes.in' }], destination: 'https://gdhomes.in/:path*', permanent: true },
+      { source: '/about-gd-homes', destination: '/our-story', permanent: true },
+      { source: '/contact-gd-homes', destination: '/connect-with-us', permanent: true },
       { source: '/property-types/plots', destination: '/buy-property-in-jaipur?category=plots', permanent: true },
       { source: '/properties/vizata-enclave-sanganer-plots', destination: '/properties/87e5ac6a-7e35-4ee6-8e26-477f1bd0a821', permanent: true },
       { source: '/properties/ds-enclave-diggi-road-plots', destination: '/properties/dc1327a6-de4a-4787-a239-d9a2300227fc', permanent: true },
@@ -14,7 +16,7 @@ const nextConfig: NextConfig = {
   },
   async rewrites() {
     const backend = (process.env.BACKEND_URL || 'https://api.gdhomes.in').replace(/\/$/, '');
-    return ['site-settings', 'catalogue-events', 'catalogue-revision', 'properties', 'enquiries', 'location', 'property-media'].map(endpoint => ({ source: `/api/${endpoint}`, destination: `${backend}/api/${endpoint}` }));
+    return ['seo-config', 'catalogue-events', 'catalogue-revision', 'properties', 'enquiries', 'location', 'property-media'].map(endpoint => ({ source: `/api/${endpoint}`, destination: `${backend}/api/${endpoint}` }));
   },
   async headers() {
     return [

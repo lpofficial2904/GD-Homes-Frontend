@@ -3,11 +3,13 @@ import { Suspense } from 'react';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { propertyTypes } from '@shared/property-types';
-import { areaPages, pageMetadata } from '@/lib/seo';
+import { areaPages } from '@/lib/seo';
 import { SeoShell, Breadcrumbs } from '../../seo-shell';
 import { ListPropertyButton } from '../../property-actions';
 import { SeoEnquiry } from '../../seo-enquiry-section';
 import { PropertyCollection } from '../../property-collection';
+import { managedMetadata, getSeoInventory } from '@/lib/public-seo';
+import { matchingInventory } from '@shared/seo-policy';
 
 type Props = { params: Promise<{ type: string }> };
 export function generateStaticParams() { return Object.keys(propertyTypes).map(type => ({ type })); }
@@ -15,7 +17,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { type } = await params;
   if (!Object.hasOwn(propertyTypes, type)) return { title: 'Page not found', robots: { index: false } };
   const page = propertyTypes[type as keyof typeof propertyTypes];
-  return pageMetadata(page.title, page.description, `/property-types/${type}`);
+  const properties=matchingInventory(await getSeoInventory(),{type:page.type});
+  return managedMetadata(page.title, page.description, `/property-types/${type}`,properties.length===0);
 }
 async function TypeContent({ params }: Props) {
   const { type } = await params;

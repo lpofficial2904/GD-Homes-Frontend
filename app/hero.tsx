@@ -1,7 +1,7 @@
 "use client";
 /* eslint-disable @next/next/no-img-element */
 import { useState } from "react";
-import { photos } from "@shared/properties";
+import { usePublicBusiness } from "@/lib/use-public-business";
 import { responsiveImageProps } from "@/lib/responsive-images";
 
 export function LuxuryHero({
@@ -11,6 +11,7 @@ export function LuxuryHero({
   onExplore: () => void;
   onList: () => void;
 }) {
+  const business = usePublicBusiness();
   const [scene, setScene] = useState<"Exterior" | "Interiors">("Exterior");
   return (
     <section
@@ -19,7 +20,7 @@ export function LuxuryHero({
     >
       <img
         key={scene}
-        src={scene === "Exterior" ? photos.hero : photos.interior}
+        src={scene === "Exterior" ? business.heroImage : business.heroInteriorImage}
         alt={
           scene === "Exterior"
             ? "Architect-designed contemporary villa beside a private swimming pool"
@@ -27,7 +28,7 @@ export function LuxuryHero({
         }
         width={2200}
         height={1400}
-        {...responsiveImageProps(scene === "Exterior" ? photos.hero : photos.interior, "100vw")}
+        {...responsiveImageProps(scene === "Exterior" ? business.heroImage : business.heroInteriorImage, "100vw")}
         fetchPriority="high"
         className="scene-image absolute inset-0 -z-20 h-full w-full object-cover object-[65%_56%]"
       />
@@ -36,18 +37,15 @@ export function LuxuryHero({
       <div className="relative mx-auto max-w-7xl px-6 pb-36 pt-12 sm:px-10 sm:pb-36 sm:pt-16 lg:px-8 lg:pb-36 lg:pt-[72px]">
         <div className="enter max-w-[680px]">
           <p className="mb-6 flex items-center gap-3 text-[10px] font-medium uppercase tracking-[.24em] text-[#ebd3ab] sm:text-xs">
-            <span className="h-px w-8 bg-[#ddc193]" /> Jaipur homes. Exceptional
-            living.
+            <span className="h-px w-8 bg-[#ddc193]" /> {business.heroEyebrow}
           </p>
           <h1 className="editorial text-[clamp(2.8rem,5.1vw,4.8rem)] leading-[1.08] tracking-[-.045em]">
-            Find your place.
+            {business.heroTitle}
             <br />
-            <span className="italic text-[#e7c99b]">In Jaipur.</span>
+            <span className="italic text-[#e7c99b]">{business.heroAccent}</span>
           </h1>
           <p className="mt-6 max-w-[410px] text-[15px] leading-7 text-white/75 sm:text-base">
-            Discover beautiful homes to buy or rent in Jaipur.
-            <br className="hidden sm:block" /> From a fresh start to your
-            forever address, your next chapter begins here.
+            {business.heroDescription}
           </p>
           <div className="hero-primary-actions mt-8 flex flex-wrap gap-3">
             <button

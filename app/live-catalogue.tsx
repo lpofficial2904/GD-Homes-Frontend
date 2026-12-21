@@ -26,6 +26,17 @@ export function LiveCatalogue() {
     let events: EventSource | undefined;
     if (typeof EventSource !== 'undefined') {
       events = new EventSource('/api/catalogue-events');
+      let settingsRevision = '';
+      events.addEventListener('settings', event => {
+        if(stopped)return;
+        try {
+          const revision=JSON.parse((event as MessageEvent).data).revision;
+          if(typeof revision!=='string'||revision===settingsRevision)return;
+          const changed=Boolean(settingsRevision);settingsRevision=revision;
+          window.dispatchEvent(new Event('gd-settings-updated'));
+          if(changed&&!document.activeElement?.matches('input,textarea,select,[contenteditable="true"]'))router.refresh();
+        } catch { /* Polling still refreshes settings if an event is malformed. */ }
+      });
       events.addEventListener('catalogue', event => {
         if (stopped) return;
         try { sync.observe(JSON.parse((event as MessageEvent).data).revision); sync.flush(); } catch { /* Ignore malformed event data. */ }

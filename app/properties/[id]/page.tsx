@@ -1,3 +1,4 @@
+import { managedMetadata } from '@/lib/public-seo';
 import { propertyAreaLabel } from '@shared/properties';
 import type { Metadata } from 'next';
 import { Suspense, cache } from 'react';
@@ -7,7 +8,7 @@ import { getProperties } from '@/lib/backend-client';
 import { isJaipurCity } from '@shared/service-area';
 import { formatPrice } from '@shared/properties';
 import { propertyPrice } from '@shared/property-pricing';
-import { absoluteUrl, pageMetadata } from '@/lib/seo';
+import { absoluteUrl } from '@/lib/seo';
 import { SeoShell, Breadcrumbs, JsonLd } from '../../seo-shell';
 import { PropertyEnquiry } from '../../property-actions';
 import { PropertyCustomContent } from '../../property-custom-content';
@@ -39,7 +40,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!property) notFound();
   const pricing = propertyPrice(property);
   const description = `${property.type} ${property.purpose === 'Buy' ? 'for sale' : 'for rent'} in ${property.locality}, Jaipur. ${pricing.text} ${pricing.suffix}${pricing.plot ? ', ' + pricing.totalLabel.toLowerCase() + ' ' + pricing.totalText : ''}, ${propertyAreaLabel(property)}${property.type === 'Plot' ? '' : ', ' + property.beds + ' bedrooms'}. View details and enquire with GD Homes.`;
-  return pageMetadata(property.seo?.title || `${property.title} in ${property.locality}, Jaipur`, property.seo?.description || description, `/properties/${id}`, id.startsWith('gd-'), { url: property.image, alt: `${property.title} in ${property.locality}, Jaipur` });
+  return managedMetadata(property.seo?.title || `${property.title} in ${property.locality}, Jaipur`, property.seo?.description || description, `/properties/${id}`, id.startsWith('gd-'), {url:property.image,alt:property.title});
 }
 async function PropertyContent({ params }: Props) {
   const { id } = await params;

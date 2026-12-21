@@ -1,0 +1,55 @@
+﻿PASS /
+PASS /buy-property-in-jaipur
+PASS /rent-property-in-jaipur
+PASS /sell-property-in-jaipur
+PASS /about-gd-homes
+PASS /contact-gd-homes
+PASS /properties/4a4fe13d-6f59-4205-ad2c-09f128c13364
+PASS /properties/b55efdac-4ad0-491d-8182-f245a92064f4
+PASS /properties/87e5ac6a-7e35-4ee6-8e26-477f1bd0a821
+PASS /properties/c2774385-a8d0-40dc-9198-ac3db1a377d4
+PASS /properties/936b2ab8-fe57-487e-b9e0-93ea577011d8
+PASS /properties/1625bd51-31ce-473f-8607-51056ea6a757
+PASS /properties/63d96639-660b-48cd-9698-093a503c9e47
+PASS /properties/c40d89d6-c144-4238-87a6-c4ab0f969563
+PASS /properties/b0b10996-a012-468f-a328-151da14bf5ab
+PASS /properties/0ef96750-0687-40d9-aefe-6fdde61b0c7c
+PASS /properties/172c9780-7026-4044-81da-e84436cb2ef4
+PASS /properties/dc1327a6-de4a-4787-a239-d9a2300227fc
+PASS /jaipur/mansarovar
+PASS /jaipur/vaishali-nagar
+PASS /jaipur/jagatpura
+PASS /jaipur/sanganer
+PASS /property-types/flats
+PASS /property-types/villas
+PASS /property-types/independent-houses
+PASS /jaipur/sodala
+PASS /jaipur/narayan-vihar
+PASS /properties
+PASS /jaipur/diggi-road
+PASS /jaipur/malviya-nagar
+PASS /jaipur/ajmer-road
+PASS /privacy-policy
+PASS /wishlist
+node : node:internal/modules/run_main:107
+At line:2 char:1
++ node frontend/scripts/seo-audit.mjs https://gdhomes.in https://gdhome ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (node:internal/modules/run_main:107:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Important page is not reachable from internal links: /our-story
+    at file:///C:/Users/local_a3cyfrc/Desktop/GD%20Homes/frontend/scripts/seo-audit.mjs:54:10
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v24.18.0

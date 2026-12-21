@@ -1,5 +1,7 @@
 # GD Homes SEO audit and implementation
 
+Historical report. For the 21 December enterprise SEO implementation, current evidence, deployment gaps and remaining work, see [the current implementation report](reports/seo/IMPLEMENTATION-REPORT.md). Counts and checks below describe the earlier pass only.
+
 Updated: 18 December 2026. Canonical website: https://gdhomes.in.
 
 ## Outcome and deployment status

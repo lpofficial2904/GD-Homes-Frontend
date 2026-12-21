@@ -1,0 +1,3 @@
+import { sitemapGroups, xmlEscape } from '@/lib/sitemap-data';
+import { absoluteUrl } from '@/lib/seo';
+export async function GET(){try{const groups=await sitemapGroups();return new Response('<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+Object.keys(groups).map(group=>`<sitemap><loc>${xmlEscape(absoluteUrl(`/sitemaps/${group}.xml`)!)}</loc></sitemap>`).join('')+'</sitemapindex>',{headers:{'Content-Type':'application/xml; charset=utf-8','Cache-Control':'public, max-age=0, must-revalidate'}});}catch{return new Response('Sitemap data temporarily unavailable',{status:503,headers:{'Cache-Control':'no-store'}});}}

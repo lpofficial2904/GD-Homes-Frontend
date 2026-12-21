@@ -4,6 +4,7 @@ import { usePathname } from 'next/navigation';
 import Script from 'next/script';
 import Link from 'next/link';
 import { recordLead } from '@/lib/lead-events';
+import { captureAttribution } from '@/lib/lead-attribution';
 const key = 'gd-homes-analytics-consent';
 const id = process.env.NEXT_PUBLIC_GA_ID || '';
 const configured = /^G-[A-Z0-9]+$/.test(id);
@@ -18,6 +19,7 @@ export function AnalyticsPreferences() { return <div className="seo-contact-acti
 export function LeadAnalytics() {
   const pathname = usePathname();
   const consent = useSyncExternalStore(subscribe, preference, () => 'unset');
+  useEffect(() => { captureAttribution(); }, [pathname,consent]);
   useEffect(() => {
     const clicked = (event: MouseEvent) => {
       const anchor = event.target instanceof Element ? event.target.closest('a[href]') as HTMLAnchorElement | null : null;

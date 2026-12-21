@@ -1,8 +1,41 @@
 ﻿import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { createLocationSession } from '../lib/location-session.ts';
+import { createLocationSession, startAutomaticLocation } from '../lib/location-session.ts';
 const point = { latitude: 26.855, longitude: 75.764, accuracy: 20, timestamp: Date.now() };
 const address = { city: 'Jaipur', locality: 'Mansarovar', region: 'Rajasthan', searchQuery: 'Mansarovar', displayLabel: 'Mansarovar' };
+
+test('entry requests location immediately and permission allowed later fetches a fresh position', async () => {
+  let calls = 0;
+  const status = new EventTarget();
+  status.state = 'denied';
+  const session = createLocationSession({
+    getCurrentCoordinates: async () => { calls++; if (status.state === 'denied') throw new Error('Permission blocked'); return point; },
+    resolveCurrentAddress: async () => address,
+  });
+  const stop = startAutomaticLocation(session, { query: async ({ name }) => { assert.equal(name, 'geolocation'); return status; } });
+  await session.request();
+  assert.equal(calls, 1);
+  assert.equal(session.getSnapshot().phase, 'error');
+  status.state = 'granted';
+  status.dispatchEvent(new Event('change'));
+  await session.request();
+  assert.equal(calls, 2);
+  assert.equal(session.getSnapshot().point, point);
+  assert.equal(session.getSnapshot().address, address);
+  stop();
+  status.dispatchEvent(new Event('change'));
+  await Promise.resolve();
+  assert.equal(calls, 2);
+});
+
+test('a missing or unsupported Permissions API does not prevent native location requests', async () => {
+  for (const permissions of [undefined, { query: async () => { throw new Error('Unsupported'); } }]) {
+    const session = createLocationSession({ getCurrentCoordinates: async () => point, resolveCurrentAddress: async () => address });
+    const stop = startAutomaticLocation(session, permissions);
+    assert.equal((await session.request()).phase, 'ready');
+    stop();
+  }
+});
 
 test('automatic location is requested once and shared by simultaneous consumers and navigation', async () => {
   let calls = 0, release;

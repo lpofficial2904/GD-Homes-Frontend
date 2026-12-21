@@ -1,10 +1,12 @@
-import { companyPhone } from '@shared/company-contact';
+'use client';
+import { usePublicBusiness } from '@/lib/use-public-business';
 import type { Property } from '@shared/properties';
 import { EnquiryJumpLink } from './enquiry-jump-link';
 
 export function PropertyContactButtons({ dealer, title, propertyId, mobile = false }: { dealer?: Property['dealer']; title: string; propertyId?: string; mobile?: boolean }) {
-  const phone = companyPhone;
-  const whatsapp = companyPhone.replace(/\D/g, '');
+  const business = usePublicBusiness();
+  const phone = business.phone;
+  const whatsapp = business.whatsapp.replace(/\D/g, '');
   const message = `Hello ${dealer?.name || 'GD Homes'}, I am interested in ${title}. Please share details and availability.${propertyId ? ` Property link: https://gdhomes.in/properties/${encodeURIComponent(propertyId)}` : ''}`;
   if (mobile) return <nav className="property-mobile-contact" aria-label="Quick property contact">
     <a className="property-mobile-call" href={`tel:${phone}`} aria-label={`Call GD Homes about ${title}`}><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7"><path d="m7 3 3 5-2 2c1.4 2.8 3.2 4.6 6 6l2-2 5 3c-1 6-6 4-10 1S3 9 3 6c0-2 2-3 4-3Z"/></svg><span>Call now</span></a>

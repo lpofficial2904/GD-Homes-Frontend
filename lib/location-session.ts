@@ -38,3 +38,27 @@ export function createLocationSession(dependencies = { getCurrentCoordinates, re
 }
 // Coordinates stay in this tab's memory; they are not saved to browser storage.
 export const currentLocationSession = createLocationSession();
+
+// Request on entry, and recover automatically when access is allowed in site settings.
+// Browsers without the Permissions API still use the native geolocation prompt.
+export function startAutomaticLocation(session = currentLocationSession, permissions?: Pick<Permissions, 'query'>) {
+  let disposed = false;
+  let status: PermissionStatus | undefined;
+  const changed = () => {
+    if (!disposed && status?.state === 'granted') void session.request(true);
+  };
+  void session.request();
+  if (permissions) {
+    void permissions.query({ name: 'geolocation' }).then(result => {
+      if (disposed) return;
+      status = result;
+      status.addEventListener('change', changed);
+      // Permission may have changed while the initial request was completing.
+      if (status.state === 'granted' && session.getSnapshot().phase === 'error') changed();
+    }).catch(() => { /* Native location access works independently of this API. */ });
+  }
+  return () => {
+    disposed = true;
+    status?.removeEventListener('change', changed);
+  };
+}

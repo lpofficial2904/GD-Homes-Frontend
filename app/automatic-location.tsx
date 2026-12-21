@@ -1,12 +1,12 @@
 ﻿'use client';
 import { useEffect, useState, useSyncExternalStore } from 'react';
-import { currentLocationSession } from '@/lib/location-session';
+import { currentLocationSession, startAutomaticLocation } from '@/lib/location-session';
 import { PropertyIcon } from './property-icon';
 
 export function AutomaticLocation() {
   const location = useSyncExternalStore(currentLocationSession.subscribe, currentLocationSession.getSnapshot, currentLocationSession.getServerSnapshot);
   const [dismissed, setDismissed] = useState(false);
-  useEffect(() => { void currentLocationSession.request(); }, []);
+  useEffect(() => startAutomaticLocation(currentLocationSession, navigator.permissions), []);
   useEffect(() => {
     if (location.phase !== 'ready') return;
     const timer = setTimeout(() => setDismissed(true), 6000);
