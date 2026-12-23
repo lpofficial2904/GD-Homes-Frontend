@@ -53,5 +53,5 @@ test('permission denial remains recoverable without automatically repeating a pr
 });
 test('reverse lookup failure retains valid coordinates for nearby searches without inventing an address', async () => {
   const session = createLocationSession({ getCurrentCoordinates: async () => point, resolveCurrentAddress: async () => { throw new Error('Address lookup unavailable.'); } });
-  const result = await session.request(); assert.equal(result.phase, 'error'); assert.equal(result.point, point); assert.equal(result.address, null); assert.match(result.error, /unavailable/);
+  const result = await session.request(); assert.equal(result.phase, 'ready'); assert.equal(result.point, point); assert.equal(result.address.displayLabel,'Current location');assert.equal(result.address.match,'coordinates');assert.equal(result.address.locality,'');assert.equal(result.error,'');
 });

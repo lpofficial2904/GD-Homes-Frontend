@@ -137,7 +137,7 @@ test('detailed neighbourhood overrides a broad Sanganer label', async () => {
 });
 test('a broad city label is not claimed to be an exact neighbourhood', async () => {
   mock.method(globalThis, 'fetch', async () => Response.json({ city: 'Sanganer', locality: 'Sanganer' }));
-  await assert.rejects(resolveCurrentAddress({ latitude: 0, longitude: 0, accuracy: 20 }, new AbortController().signal), /no named locality is mapped nearby/);
+  const result=await resolveCurrentAddress({ latitude: 0, longitude: 0, accuracy: 20 }, new AbortController().signal);assert.equal(result.displayLabel,'Sanganer');assert.equal(result.locality,'');assert.equal(result.match,'city');
 });
 test('broad city response triggers a detailed address lookup using the device point', async () => {
   mock.method(globalThis, 'fetch', async (url, options) => {
@@ -190,7 +190,7 @@ test('a numeric ward never replaces the named neighbourhood', async () => {
 test('numeric ward variants are excluded without inventing a nearby area', async () => {
   for (const name of ['33', 'Ward 33', 'Ward No. 33', 'Zone 3']) {
     mock.method(globalThis, 'fetch', async () => Response.json({ city: 'Sanganer', locality: name, localityInfo: { administrative: [{ name, adminLevel: 10, order: 10 }] } }));
-    await assert.rejects(resolveCurrentAddress({ latitude: 0, longitude: 0, accuracy: 20 }, new AbortController().signal), /no named locality is mapped nearby/);
+    const result=await resolveCurrentAddress({ latitude: 0, longitude: 0, accuracy: 20 }, new AbortController().signal);assert.equal(result.displayLabel,'Sanganer');assert.equal(result.locality,'');assert.equal(result.match,'city');
     mock.restoreAll();
   }
 });

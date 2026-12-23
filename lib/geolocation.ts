@@ -96,7 +96,7 @@ export async function resolveCurrentAddress(coordinates: Coordinates, signal: Ab
     const response = await fetch('/api/location', {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ latitude: coordinates.latitude, longitude: coordinates.longitude }),
-      signal, cache: 'no-store',
+      signal:AbortSignal.any([signal,AbortSignal.timeout(5000)]), cache: 'no-store',
     });
     if (response.ok) {
       const result: unknown = await response.json();
@@ -135,7 +135,6 @@ export async function resolveCurrentAddress(coordinates: Coordinates, signal: Ab
   // A city/subdistrict is not a neighbourhood. Do not present it as an exact area
   // when the provider has no finer boundary data for the current coordinates.
   const distinctLocality = locality && locality.toLowerCase() !== city.toLowerCase() ? locality : '';
-  const displayLabel = detailedArea || distinctLocality || 'Current location';
-  if (displayLabel === 'Current location') throw new Error('Your position was found, but no named locality is mapped nearby. Enter your locality manually.');
-  return { city, locality, region: text('principalSubdivision'), searchQuery: aliases[place.toLowerCase()] || place, displayLabel };
+  const displayLabel = detailedArea || distinctLocality || city;
+  return { city, locality:detailedArea||distinctLocality, region: text('principalSubdivision'), searchQuery: aliases[place.toLowerCase()] || place, displayLabel, match:detailedArea||distinctLocality?'locality':'city' };
 }

@@ -28,7 +28,9 @@ export function createLocationSession(dependencies = { getCurrentCoordinates, re
           finally { clearTimeout(timeout); }
           update({ phase: 'ready', point, address, error: '' });
         } catch (error) {
-          update({ phase: 'error', point, address: null, error: error instanceof DOMException && error.name === 'AbortError' ? 'Location address lookup timed out. Enter your locality manually or retry.' : error instanceof Error ? error.message : 'Unable to detect your location. Enter your locality manually.' });
+          if(point){
+            update({phase:'ready',point,address:{city:'',locality:'',region:'',searchQuery:'',displayLabel:'Current location',match:'coordinates',provider:'device'},error:''});
+          }else update({ phase: 'error', point, address: null, error: error instanceof DOMException && error.name === 'AbortError' ? 'Location address lookup timed out. Enter your locality manually or retry.' : error instanceof Error ? error.message : 'Unable to detect your location. Enter your locality manually.' });
         } finally { pending = null; }
         return snapshot;
       });
