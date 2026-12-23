@@ -13,11 +13,40 @@ function publicOrigin(): string | null {
 export const siteOrigin = publicOrigin();
 export const indexingEnabled = Boolean(siteOrigin) && process.env.SEO_INDEXING_ENABLED === 'true';
 export function absoluteUrl(path: string) { return siteOrigin ? new URL(path, siteOrigin).href : undefined; }
-export function pageMetadata(title: string, description: string, path: string, noindex = false, image?: { url: string; alt: string }): Metadata {
+// Editorial keyword tags are descriptive only; Google does not use them for ranking.
+export function pageKeywords(title: string, path: string, description = ''): string[] {
+ const words = ['GD Homes', title.replace(/\s*\|.*$/, '').trim()];
+ if(path === '/') return [...new Set([...words,'property in Jaipur','buy property in Jaipur','sell home in Jaipur','property for rent in Jaipur','property near me','plot near me in Jaipur','buy home near me'])];
+ const utility = /^\/(?:privacy-policy|listing-information-policy|wishlist)(?:\/|$)/.test(path);
+ if(utility) return [...new Set(words)];
+ const city = path.startsWith('/jaipur/') || /^\/(?:properties|property-types|buy-property|rent-property|sell-property)/.test(path);
+ const routeArea = path.split('/')[2];
+ if(path.startsWith('/jaipur/') && routeArea && !['properties','buy','rent','pincode','property-market'].includes(routeArea)) {
+  const locality = routeArea.split('-').map(word=>word[0]?.toUpperCase()+word.slice(1)).join(' ');
+  words.push('property in '+locality+', Jaipur');
+ }
+ const rent = /(?:^|\/|-)rent(?:\/|-|$)/.test(path) || /\bfor rent\b|\brental (?:property|home|flat)/i.test(title+' '+description);
+ const sell = path === '/sell-property-in-jaipur';
+ const plot = /(?:^|\/)(?:plots|residential-plots)(?:\/|$)/.test(path);
+ const villa = /(?:^|\/)villas?(?:\/|$)/.test(path);
+ const flat = /(?:^|\/)flats?(?:\/|$)/.test(path);
+ const house = /(?:^|\/)(?:houses|independent-houses)(?:\/|$)/.test(path);
+ const commercial = /(?:^|\/)commercial(?:\/|$)/.test(path);
+ const kind = plot ? 'plot' : villa ? 'villa' : flat ? 'flat' : house ? 'house' : commercial ? 'commercial property' : 'property';
+ const pincode = path.match(/^\/jaipur\/pincode\/(\d{6})$/)?.[1];
+ if(pincode) return [...new Set([...words,'property in Jaipur '+pincode])];
+ if(city) {
+  words.push(sell?'sell property in Jaipur':kind+(rent?' for rent in Jaipur':' for sale in Jaipur'));
+  words.push(sell?'sell home in Jaipur':rent?kind+' for rent near me':plot?'plot near me in Jaipur':kind+' near me');
+ }
+ if(path==='/our-story'||path==='/connect-with-us') words.push('Jaipur property enquiries','buy sell rent property in Jaipur');
+ return [...new Set(words.filter(Boolean))];
+}
+export function pageMetadata(title: string, description: string, path: string, noindex = false, image?: { url: string; alt: string }, editorialKeyword?: string, secondaryKeywords: string[] = []): Metadata {
   const url = absoluteUrl(path);
   const socialImage = image ?? { url: absoluteUrl('/opengraph-image') || '/opengraph-image', alt: 'GD Homes - Buy, Sell and Rent Property in Jaipur' };
   return {
-    title, description, alternates: url ? { canonical: url } : undefined,
+    title, description, keywords: [...new Set([...pageKeywords(title,path,description),...(editorialKeyword?.trim()?[editorialKeyword.trim()]:[]),...secondaryKeywords.slice(0,6)])], alternates: url ? { canonical: url } : undefined,
     robots: { index: indexingEnabled && !noindex, follow: true, googleBot: { index: indexingEnabled && !noindex, follow: true, 'max-image-preview': 'large', 'max-snippet': -1, 'max-video-preview': -1 } },
     openGraph: { type: 'website', locale: 'en_IN', siteName: 'GD Homes Jaipur', title, description, ...(url ? { url } : {}), images: [image ? socialImage : { ...socialImage, width: 1200, height: 630 }] },
     twitter: { card: 'summary_large_image', title, description, images: [socialImage] },

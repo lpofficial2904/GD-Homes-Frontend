@@ -25,7 +25,7 @@ export function LeadAnalytics() {
       const anchor = event.target instanceof Element ? event.target.closest('a[href]') as HTMLAnchorElement | null : null;
       if (!anchor) return;
       const href = anchor.getAttribute('href') || '';
-      const context = { propertyId: window.location.pathname.match(/^\/properties\/([^/]+)$/)?.[1] };
+      const context = { propertyId: document.querySelector<HTMLElement>('[data-property-id]')?.dataset.propertyId };
       if (href.startsWith('tel:')) recordLead('contact_call', context);
       else if (href.startsWith('mailto:')) recordLead('contact_email', context);
       else if (/^https:\/\/(?:wa\.me|api\.whatsapp\.com)\//.test(href)) recordLead('contact_whatsapp', context);

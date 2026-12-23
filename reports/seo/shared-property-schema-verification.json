@@ -1,0 +1,22 @@
+{
+  "generatedAt": "2026-12-23T05:08:06.504Z",
+  "method": "Read-only property HTML compared with the same shared helper used by admin. No live writes.",
+  "rows": [
+    {
+      "path": "/jaipur/diggi-road/plots/ds-enclave",
+      "status": 200,
+      "sharedGeneratorMatches": true,
+      "schemaType": "RealEstateListing",
+      "offerType": "AggregateOffer",
+      "bathrooms": "omitted"
+    },
+    {
+      "path": "/jaipur/sodala/flats/3-bhk-apartment-for-sale-sodala-main-ajmer-road",
+      "status": 200,
+      "sharedGeneratorMatches": true,
+      "schemaType": "RealEstateListing",
+      "offerType": "Offer",
+      "bathrooms": "omitted"
+    }
+  ]
+}

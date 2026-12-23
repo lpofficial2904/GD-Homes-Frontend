@@ -1,7 +1,7 @@
 'use client';
 import { useEffect } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
-import { createCatalogueSync } from '@/lib/catalogue-sync';
+import { createWebsiteSync } from '@/lib/website-sync';
 
 export function LiveCatalogue() {
   const router = useRouter();
@@ -10,36 +10,30 @@ export function LiveCatalogue() {
     let stopped = false;
     let checking = false;
     const controller = new AbortController();
-    const sync = createCatalogueSync(() => {
+    const sync = createWebsiteSync(() => {
       window.dispatchEvent(new Event('gd-catalogue-updated'));
       router.refresh();
-    }, () => !document.hidden && !document.querySelector('dialog[open], .studio-overlay') && !document.activeElement?.matches('input,textarea,select,[contenteditable="true"]'));
+    }, () => window.dispatchEvent(new Event('gd-settings-updated')), () => !document.hidden && !document.querySelector('dialog[open], .studio-overlay') && !document.activeElement?.matches('input,textarea,select,[contenteditable="true"]'));
     async function check() {
       if (stopped || checking || document.hidden) return;
       checking = true;
       try {
         const response = await fetch('/api/catalogue-revision', { cache: 'no-store', signal: AbortSignal.any([controller.signal, AbortSignal.timeout(8000)]) });
-        if (response.ok && !stopped) { const data = await response.json(); sync.observe(data.revision); sync.flush(); }
+        if (response.ok && !stopped) { const data = await response.json(); sync.observe('catalogue',data.revision); sync.observe('settings',data.settingsRevision); sync.flush(); }
       } catch { /* Keep the last good catalogue during a temporary network failure. */ }
       finally { checking = false; }
     }
     let events: EventSource | undefined;
     if (typeof EventSource !== 'undefined') {
       events = new EventSource('/api/catalogue-events');
-      let settingsRevision = '';
       events.addEventListener('settings', event => {
         if(stopped)return;
-        try {
-          const revision=JSON.parse((event as MessageEvent).data).revision;
-          if(typeof revision!=='string'||revision===settingsRevision)return;
-          const changed=Boolean(settingsRevision);settingsRevision=revision;
-          window.dispatchEvent(new Event('gd-settings-updated'));
-          if(changed&&!document.activeElement?.matches('input,textarea,select,[contenteditable="true"]'))router.refresh();
-        } catch { /* Polling still refreshes settings if an event is malformed. */ }
+        try {sync.observe('settings',JSON.parse((event as MessageEvent).data).revision);sync.flush();}
+        catch { /* Polling recovers missed or malformed configuration events. */ }
       });
       events.addEventListener('catalogue', event => {
         if (stopped) return;
-        try { sync.observe(JSON.parse((event as MessageEvent).data).revision); sync.flush(); } catch { /* Ignore malformed event data. */ }
+        try { sync.observe('catalogue',JSON.parse((event as MessageEvent).data).revision); sync.flush(); } catch { /* Ignore malformed event data. */ }
       });
     }
     void check();

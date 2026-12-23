@@ -1,0 +1,28 @@
+{
+  "generatedAt": "2026-12-23T04:54:14.910Z",
+  "method": "Read-only local production preview backed by the public live catalogue. No property saves.",
+  "targetedBackendTests": "15 passed",
+  "rows": [
+    {
+      "path": "/jaipur/diggi-road/plots/ds-enclave",
+      "status": 200,
+      "keywords": "GD Homes,DS Enclave - 90-100 Gaj Plots in Diggi Road, Jaipur,property in Diggi Road, Jaipur,plot for sale in Jaipur,plot near me in Jaipur,DS Enclave - 90-100 Gaj Plots,residential plot for sale in Diggi Road, Jaipur,residential plot for sale in Jaipur",
+      "contextualDefaultPresent": true,
+      "canonical": "https://gdhomes.in/jaipur/diggi-road/plots/ds-enclave"
+    },
+    {
+      "path": "/jaipur/ajmer-road/plots/shree-ji-vihar-ii",
+      "status": 200,
+      "keywords": "GD Homes,Shree Ji Vihar II - 80-350 Gaj Plots in Ajmer Road, Jaipur,property in Ajmer Road, Jaipur,plot for sale in Jaipur,plot near me in Jaipur,Shree Ji Vihar II - 80-350 Gaj Plots,residential plot for sale in Ajmer Road, Jaipur,residential plot for sale in Jaipur",
+      "contextualDefaultPresent": true,
+      "canonical": "https://gdhomes.in/jaipur/ajmer-road/plots/shree-ji-vihar-ii"
+    },
+    {
+      "path": "/jaipur/sodala/flats/3-bhk-apartment-for-sale-sodala-main-ajmer-road",
+      "status": 200,
+      "keywords": "GD Homes,3 BHK Apartment for Sale - Sodala, Main Ajmer Road in Sodala, Jaipur,property in Sodala, Jaipur,flat for sale in Jaipur,flat near me,3 BHK Apartment for Sale - Sodala, Main Ajmer Road,flat for sale in Sodala, Jaipur,3 BHK flat for sale in Sodala",
+      "contextualDefaultPresent": true,
+      "canonical": "https://gdhomes.in/jaipur/sodala/flats/3-bhk-apartment-for-sale-sodala-main-ajmer-road"
+    }
+  ]
+}

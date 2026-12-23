@@ -11,6 +11,7 @@ export function PropertySpecifications({ property }: { property: Property }) {
   const fields = listingFields.filter(field => !hidden.has(field.key) && (field.detail || field.key === 'beds' || field.key === 'baths') && (!field.when || field.when(context) || (field.key === 'propertyAge' && property.type !== 'Plot' && !values.constructionStatus)));
   function display(key: string, money?: boolean) {
     const value = values[key];
+    if(key==='baths'&&!(Number(value)>0))return <span className="property-not-provided">Not specified</span>;
     return value === undefined || value === '' ? <span className="property-not-provided">Not provided</span> : money ? formatPrice(Number(value)) : value;
   }
   const amenities = details?.amenities ?? [];

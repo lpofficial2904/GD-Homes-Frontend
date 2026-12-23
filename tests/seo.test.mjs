@@ -1,5 +1,5 @@
 import {propertyPath} from '../../backend/lib/property-url.ts';
-import { publicInventory, matchingInventory } from '../../backend/lib/seo-policy.ts';
+import { publicInventory, matchingInventory, askingStatistics } from '../../backend/lib/seo-policy.ts';
 import { areaPages } from '../../backend/lib/seo-locations.ts';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -58,10 +58,10 @@ test('production sitemap includes real Jaipur listings and excludes samples/othe
  const source=readFileSync(new URL('../lib/sitemap-data.ts',import.meta.url),'utf8');
  const code=ts.transpileModule(source,{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText;
  const compiled={exports:{}};
- const imports={'@shared/property-url':{propertyPath},'server-only':{},'./seo':config,'./public-seo':{getSeoConfiguration:async()=>({pages:[],locations:[],articles:[]}),getSeoInventory:async()=>[{id:'gd-jp-101',city:'Jaipur'},{id:'real-listing',title:'Real home',locality:'Ajmer Road',city:'Jaipur',image:'/api/property-media/test.jpg'},{id:'elsewhere',city:'Mumbai'}]},'@shared/seo-policy':{publicInventory,matchingInventory},'@shared/seo-registry':{verifiedPostalOffices:[]},'@shared/seo-landings':{curatedLandings:[]},'@shared/property-types':{propertyTypes:{}}};
+ const imports={'@shared/discovery-routes':{discoveryPaths:()=>[],discoveryPage:()=>null},'@shared/property-url':{propertyPath},'server-only':{},'./seo':config,'./public-seo':{getSeoConfiguration:async()=>({pages:[],locations:[],articles:[]}),getSeoInventory:async()=>[{id:'gd-jp-101',city:'Jaipur'},{id:'real-listing',title:'Real home',type:'Apartment',locality:'Ajmer Road',city:'Jaipur',image:'/api/property-media/test.jpg'},{id:'hidden-search',title:'Noindex home',type:'Apartment',locality:'Ajmer Road',city:'Jaipur',seo:{noindex:true}},{id:'elsewhere',city:'Mumbai'}]},'@shared/seo-policy':{publicInventory,matchingInventory,askingStatistics},'@shared/seo-registry':{verifiedPostalOffices:[]},'@shared/seo-landings':{curatedLandings:[]},'@shared/property-types':{propertyTypes:{}}};
  new Function('require','module','exports',code)(key=>imports[key],compiled,compiled.exports);
- const groups=await compiled.exports.sitemapGroups();assert.deepEqual(groups.properties.map(item=>item.path),['/properties/jaipur/ajmer-road/real-home--real-listing']);
- assert.ok(compiled.exports.sitemapXml(groups.properties).includes('https://example.com/properties/jaipur/ajmer-road/real-home--real-listing'));
+ const groups=await compiled.exports.sitemapGroups();assert.deepEqual(groups.properties.map(item=>item.path),['/jaipur/ajmer-road/flats/real-home']);
+ assert.ok(compiled.exports.sitemapXml(groups.properties).includes('https://example.com/jaipur/ajmer-road/flats/real-home'));
 });
 
 test('production robots allows pages and keeps API endpoints out of search', () => {
@@ -91,4 +91,28 @@ test('the production domain has self-canonical landing pages and discoverable pr
   assert.ok(config.staticSeoPaths.includes(path));
   assert.equal(config.pageMetadata('Title', 'Description', path).alternates.canonical, 'https://gdhomes.in' + path);
  }
+});
+
+// Meta keywords describe each route; utility pages must not inherit sales phrases.
+test('metadata keywords respect category, intent, locality and editorial overrides',()=>{
+ const config=seo({NEXT_PUBLIC_SITE_URL:'https://gdhomes.in',SEO_INDEXING_ENABLED:'true'});
+ const plot=config.pageMetadata('Residential plots for sale in Sanganer','Description','/jaipur/sanganer/buy/plots',false,undefined,'Sanganer residential plots');
+ assert.ok(plot.keywords.includes('plot near me in Jaipur'));
+ assert.ok(plot.keywords.includes('property in Sanganer, Jaipur'));
+ assert.ok(plot.keywords.includes('Sanganer residential plots'));
+ const rent=config.pageMetadata('Flats for rent','Description','/jaipur/rent/flats');
+ assert.ok(rent.keywords.includes('flat for rent near me'));
+ assert.ok(!rent.keywords.includes('flat for sale in Jaipur'));
+ const utility=config.pageMetadata('Privacy Policy','Description','/privacy-policy');
+ assert.deepEqual(utility.keywords,['GD Homes','Privacy Policy']);
+});
+
+test('rental property details and PIN pages do not inherit inappropriate sale phrases',()=>{
+ const config=seo({NEXT_PUBLIC_SITE_URL:'https://gdhomes.in',SEO_INDEXING_ENABLED:'true'});
+ const rental=config.pageMetadata('Actual two-bedroom flat','Apartment for rent in Sodala, Jaipur.','/jaipur/sodala/flats/actual-flat');
+ assert.ok(rental.keywords.includes('flat for rent near me'));
+ assert.ok(!rental.keywords.includes('flat for sale in Jaipur'));
+ const pin=config.pageMetadata('Jaipur PIN 302020','Exact supplied PIN listings','/jaipur/pincode/302020');
+ assert.ok(pin.keywords.includes('property in Jaipur 302020'));
+ assert.ok(!pin.keywords.includes('property for sale in Jaipur'));
 });

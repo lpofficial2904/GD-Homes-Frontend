@@ -1,8 +1,8 @@
 "use client";
-/* eslint-disable @next/next/no-img-element */
+import Image from 'next/image';
 import { useState } from "react";
 import { usePublicBusiness } from "@/lib/use-public-business";
-import { responsiveImageProps } from "@/lib/responsive-images";
+
 
 export function LuxuryHero({
   onExplore,
@@ -16,9 +16,9 @@ export function LuxuryHero({
   return (
     <section
        aria-label="Welcome to GD Homes"
-      className="signature-hero relative isolate mx-3 mt-3 overflow-hidden rounded-[20px] bg-[#102d26] text-white sm:mx-5 sm:mt-5 sm:rounded-[28px] lg:mx-7"
+      className="signature-hero relative isolate mx-3 mt-3 overflow-hidden rounded-[20px] bg-[#102b3d] text-white sm:mx-5 sm:mt-5 sm:rounded-[28px] lg:mx-7"
     >
-      <img
+      <Image
         key={scene}
         src={scene === "Exterior" ? business.heroImage : business.heroInteriorImage}
         alt={
@@ -28,21 +28,24 @@ export function LuxuryHero({
         }
         width={2200}
         height={1400}
-        {...responsiveImageProps(scene === "Exterior" ? business.heroImage : business.heroInteriorImage, "100vw")}
+        unoptimized={/^https?:/.test(scene === "Exterior" ? business.heroImage : business.heroInteriorImage)}
+        sizes="100vw"
+        preload={scene === "Exterior"}
+        loading="eager"
         fetchPriority="high"
         className="scene-image absolute inset-0 -z-20 h-full w-full object-cover object-[65%_56%]"
       />
-      <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#071e19]/95 via-[#102d26]/65 to-[#0c241b]/15" />
-      <div className="absolute inset-0 -z-10 bg-gradient-to-t from-[#09251e]/75 via-transparent to-transparent" />
+      <div className="hero-color-wash absolute inset-0 -z-10" />
+      <div className="hero-depth-wash absolute inset-0 -z-10" />
       <div className="relative mx-auto max-w-7xl px-6 pb-36 pt-12 sm:px-10 sm:pb-36 sm:pt-16 lg:px-8 lg:pb-36 lg:pt-[72px]">
         <div className="enter max-w-[680px]">
-          <p className="mb-6 flex items-center gap-3 text-[10px] font-medium uppercase tracking-[.24em] text-[#ebd3ab] sm:text-xs">
-            <span className="h-px w-8 bg-[#ddc193]" /> {business.heroEyebrow}
+          <p className="mb-6 flex items-center gap-3 text-[10px] font-medium uppercase tracking-[.24em] text-[#c7d9eb] sm:text-xs">
+            <span className="h-px w-8 bg-[#efd19b]" /> {business.heroEyebrow}
           </p>
           <h1 className="editorial text-[clamp(2.8rem,5.1vw,4.8rem)] leading-[1.08] tracking-[-.045em]">
-            {business.heroTitle}
-            <br />
-            <span className="italic text-[#e7c99b]">{business.heroAccent}</span>
+            {business.heroTitle==='Find your place.'&&business.heroAccent==='In Jaipur.'?'Buy, Sell & Rent':business.heroTitle}
+            {' '}<br />
+            <span className="italic text-[#c7d9eb]">{business.heroTitle==='Find your place.'&&business.heroAccent==='In Jaipur.'?'Property in Jaipur.':business.heroAccent}</span>
           </h1>
           <p className="mt-6 max-w-[410px] text-[15px] leading-7 text-white/75 sm:text-base">
             {business.heroDescription}
@@ -50,7 +53,7 @@ export function LuxuryHero({
           <div className="hero-primary-actions mt-8 flex flex-wrap gap-3">
             <button
               onClick={onExplore}
-              className="luxury-button inline-flex min-h-12 items-center justify-center gap-2.5 rounded-lg bg-[#e2c89f] px-6 py-3.5 text-sm font-semibold text-[#17392d] hover:bg-[#f1dfc1]"
+              className="luxury-button inline-flex min-h-12 items-center justify-center gap-2.5 rounded-lg bg-[#efd19b] px-6 py-3.5 text-sm font-semibold text-[#102b3d] hover:bg-[#eaf3ff]"
             >
               <svg
                 aria-hidden="true"
@@ -81,7 +84,7 @@ export function LuxuryHero({
                 height="15"
                 viewBox="0 0 24 24"
                 fill="none"
-                stroke="#dfc193"
+                stroke="#c7d9eb"
                 strokeWidth="1.5"
               >
                 <path d="m12 3 8 4v5c0 5-8 9-8 9s-8-4-8-9V7Z" />
@@ -94,7 +97,7 @@ export function LuxuryHero({
           </div>
         </div>
         <div
-          className="absolute right-8 top-8 hidden items-center gap-2 rounded-full border border-white/20 bg-[#163d30]/30 p-1.5 backdrop-blur-md lg:flex"
+          className="absolute right-8 top-8 hidden items-center gap-2 rounded-full border border-white/20 bg-[#102b3d]/30 p-1.5 backdrop-blur-md lg:flex"
           aria-label="Hero image selection"
         >
           {(["Exterior", "Interiors"] as const).map((value) => (
@@ -110,7 +113,7 @@ export function LuxuryHero({
         </div>
         <div className="absolute bottom-36 right-8 hidden w-[265px] rounded-2xl border border-white/25 bg-white/10 p-4 backdrop-blur-xl lg:block">
           <div className="mb-4 flex items-center gap-3">
-            <span className="flex h-10 w-10 items-center justify-center rounded-full border border-[#e1c89e]/50 text-[#e1c89e]">
+            <span className="flex h-10 w-10 items-center justify-center rounded-full border border-[#dce7f5]/50 text-[#c7d9eb]">
               <svg
                 aria-hidden="true"
                 width="21"
@@ -124,7 +127,7 @@ export function LuxuryHero({
                 <path d="M9 21v-8h6v8" />
               </svg>
             </span>
-            <p className="text-[10px] uppercase leading-5 tracking-[.2em] text-[#e5d0af]">
+            <p className="text-[10px] uppercase leading-5 tracking-[.2em] text-[#c7d9eb]">
               The signature
               <br />
               way of living
@@ -135,7 +138,7 @@ export function LuxuryHero({
             <br />
             More possibility.
             <br />
-            <span className="italic text-[#e7c99b]">More you.</span>
+            <span className="italic text-[#c7d9eb]">More you.</span>
           </p>
           <div className="mt-4 flex items-center gap-2 border-t border-white/20 pt-3 text-xs text-white/75">
             <svg

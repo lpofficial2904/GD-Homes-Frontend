@@ -6,16 +6,23 @@ import type { Property } from '@shared/properties';
 import { initialPropertyFilters as initial, filterDetailedProperties, priceRangeError } from '@shared/property-filters';
 import { NearbyPropertySuggestions } from './nearby-property-suggestions';
 import { PropertyListingCard } from './property-listing-card';
+import {filtersFromQuery,queryWithFilters} from '@shared/filter-url';
+import type {PropertyFilters} from '@shared/property-filters';
+function subscribeQuery(callback:()=>void){window.addEventListener('popstate',callback);window.addEventListener('gd-search-query',callback);return()=>{window.removeEventListener('popstate',callback);window.removeEventListener('gd-search-query',callback);};}
+function updateQuery(params:URLSearchParams){window.history.replaceState(null,'',window.location.pathname+(params.size?'?'+params.toString():'')+window.location.hash);window.dispatchEvent(new Event('gd-search-query'));}
 
 export function PropertyResults({ properties }: { properties: Property[] }) {
-  const [filters, setFilters] = useState(initial);
+  const query=useSyncExternalStore(subscribeQuery,()=>window.location.search,()=>'');
+  const filters=filtersFromQuery(query);
+  const setFilters=(change:PropertyFilters|((previous:PropertyFilters)=>PropertyFilters))=>updateQuery(queryWithFilters(window.location.search,typeof change==='function'?change(filtersFromQuery(window.location.search)):change));
   const location = useSyncExternalStore(currentLocationSession.subscribe, currentLocationSession.getSnapshot, currentLocationSession.getServerSnapshot);
   const [useCurrent, setUseCurrent] = useState(true);
   const [radius, setRadius] = useState(10);
   const [nearbyOnly, setNearbyOnly] = useState(false);
   const origin = useCurrent ? location.point : null;
   const locating = location.phase === 'locating' || location.phase === 'resolving';
-  const [locality, setLocality] = useState('All localities');
+  const locality=new URLSearchParams(query).get('area')||'All localities';
+  const setLocality=(value:string)=>{const params=new URLSearchParams(window.location.search);if(value==='All localities')params.delete('area');else params.set('area',value);updateQuery(params);};
   const [expanded, setExpanded] = useState(false);
   const panelId = useId();
   const activeCount = Object.entries(filters).filter(([key, value]) => key !== 'sort' && value !== initial[key as keyof typeof initial]).length;

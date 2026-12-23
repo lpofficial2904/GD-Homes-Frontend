@@ -50,3 +50,10 @@ test('customized card action and badge appear in both home and collection cards'
     assert.ok(html.includes(propertyPath(property)));
   }
 });
+test('unknown apartment bathrooms do not appear as a zero count in listing cards',()=>{
+ const property={...propertyModule.seedProperties[0],type:'Apartment',baths:0};
+ for(const file of ['../app/home-property-card.tsx','../app/property-listing-card.tsx']){
+  const html=renderCard(file,{property,saved:false,onSave:()=>{}});assert.ok(html.includes('Not specified'));
+  const known=renderCard(file,{property:{...property,baths:2},saved:false,onSave:()=>{}});assert.ok(!known.includes('Not specified'));
+ }
+});

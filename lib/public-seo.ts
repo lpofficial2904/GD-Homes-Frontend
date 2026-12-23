@@ -11,9 +11,9 @@ export const getSeoConfiguration=cache(async()=>{
   return defaultSeoConfiguration();
 });
 export const getSeoInventory=cache(()=>getProperties());
-export async function managedMetadata(title:string,description:string,path:string,noindex=false,image?:{url:string;alt:string}){
+export async function managedMetadata(title:string,description:string,path:string,noindex=false,image?:{url:string;alt:string},keywords?:{primaryKeyword?:string;secondaryKeywords?:string[]}){
   const config=await getSeoConfiguration(),override=config.pages.find(page=>page.path===path);
-  return pageMetadata(override?.title||title,override?.description||description,path,noindex||Boolean(override?.noindex),image);
+  return pageMetadata(override?.title||title,override?.description||description,path,noindex||Boolean(override?.noindex),image,override?.keyword||keywords?.primaryKeyword,override?.secondaryKeywords??keywords?.secondaryKeywords);
 }
 export async function localityEligibility(slug:string){
   const config=await getSeoConfiguration(),location=config.locations.find(location=>location.slug===slug&&location.kind!=='pincode'&&location.approved);

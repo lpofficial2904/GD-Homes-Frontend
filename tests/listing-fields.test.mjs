@@ -1,3 +1,4 @@
+import * as propertyUrls from '../../backend/lib/property-url.ts';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -11,7 +12,7 @@ function load(relative, imports = {}) {
   const source = readFileSync(new URL(relative, import.meta.url), 'utf8');
   const code = ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 } }).outputText;
   const compiled = { exports: {} };
-  new Function('require', 'module', 'exports', code)(name => { name = name.replace(/\.ts$/, '').replace(/^\.\.\/lib\//, '@shared/'); if (name in imports) return imports[name]; if (name === './storage-config') return load('../../backend/lib/storage-config.ts'); if (name === './company-contact') return load('../../backend/lib/company-contact.ts'); throw new Error('Unexpected import: ' + name); }, compiled, compiled.exports);
+  new Function('require', 'module', 'exports', code)(name => { name = name.replace(/\.ts$/, '').replace(/^\.\.\/lib\//, '@shared/'); if (name in imports) return imports[name]; if (name === './storage-config') return load('../../backend/lib/storage-config.ts'); if (name === './company-contact') return load('../../backend/lib/company-contact.ts'); if(name==='@shared/property-url')return propertyUrls; throw new Error('Unexpected import: ' + name); }, compiled, compiled.exports);
   return compiled.exports;
 }
 const serviceArea = load('../../backend/lib/service-area.ts');

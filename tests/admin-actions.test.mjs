@@ -3,12 +3,13 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 const require=createRequire(import.meta.url),ts=require('typescript');
+import {requestAdmin} from '../../admin/lib/admin-request.ts';
 const originalFetch=globalThis.fetch;
 afterEach(()=>{globalThis.fetch=originalFetch;});
 function fixture(){
   const toasts=[];const compiled={exports:{}};
   const code=ts.transpileModule(readFileSync(new URL('../../admin/app/admin-ui.tsx',import.meta.url),'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022,jsx:ts.JsxEmit.ReactJSX}}).outputText;
-  new Function('require','module','exports',code)(name=>name==='./admin-toasts'?{adminToast:(message,kind='success')=>toasts.push({message,kind})}:require(name),compiled,compiled.exports);
+  new Function('require','module','exports',code)(name=>name==='../lib/admin-request'?{requestAdmin}:name==='./admin-toasts'?{adminToast:(message,kind='success')=>toasts.push({message,kind})}:require(name),compiled,compiled.exports);
   return{api:compiled.exports.api,toasts};
 }
 test('admin saves show a success toast only after the server confirms persistence',async()=>{

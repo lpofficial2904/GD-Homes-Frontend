@@ -1,0 +1,58 @@
+{
+  "note": "Single local lab runs, not field measurements or a controlled repeated benchmark. Final accessibility run follows tab-contrast and card-name fixes.",
+  "runs": [
+    {
+      "report": "home-lazy-hero-desktop.json",
+      "fetchTime": "2026-12-22T09:56:02.524Z",
+      "lighthouseVersion": "13.9.1",
+      "formFactor": "desktop",
+      "categories": {
+        "performance": 0.97,
+        "accessibility": 0.97,
+        "best-practices": 0.92,
+        "seo": 1
+      },
+      "lcp": "0.9 s",
+      "tbt": "40 ms",
+      "cls": "0.003",
+      "warnings": [],
+      "failedAccessibility": [
+        "color-contrast",
+        "label-content-name-mismatch"
+      ]
+    },
+    {
+      "report": "home-lazy-hero-mobile.json",
+      "fetchTime": "2026-12-22T09:56:56.480Z",
+      "lighthouseVersion": "13.9.1",
+      "formFactor": "mobile",
+      "categories": {
+        "performance": 0.88,
+        "accessibility": 0.97,
+        "best-practices": 0.92,
+        "seo": 1
+      },
+      "lcp": "2.4 s",
+      "tbt": "310 ms",
+      "cls": "0.003",
+      "warnings": [],
+      "failedAccessibility": [
+        "color-contrast",
+        "label-content-name-mismatch"
+      ]
+    },
+    {
+      "report": "home-accessibility-final.json",
+      "fetchTime": "2026-12-22T10:01:05.737Z",
+      "lighthouseVersion": "13.9.1",
+      "formFactor": "mobile",
+      "categories": {
+        "accessibility": 0.97
+      },
+      "warnings": [],
+      "failedAccessibility": [
+        "color-contrast"
+      ]
+    }
+  ]
+}

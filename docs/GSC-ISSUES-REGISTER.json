@@ -1,0 +1,22 @@
+{
+  "source": "User-supplied GSC summary; account/export not independently verified",
+  "receivedAt": "2026-12-21",
+  "indexed": 42,
+  "notIndexed": 33,
+  "excluded": {
+    "noindex": 12,
+    "alternativeCanonical": 12,
+    "duplicateWithoutCanonical": 5,
+    "redirect": 2,
+    "crawledNotIndexed": 2
+  },
+  "sitemapDiscovered": 34,
+  "performance": {
+    "impressions": 151,
+    "clicks": 2,
+    "ctrPercent": 1.3,
+    "averagePosition": 37.3
+  },
+  "period": "Not provided",
+  "affectedUrlExport": "Pending"
+}

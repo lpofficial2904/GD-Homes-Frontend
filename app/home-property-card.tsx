@@ -15,7 +15,7 @@ export function HomePropertyCard({ property, saved, onSave }: { property: Proper
   const graphic = property.image.endsWith('/cover.svg') || property.image.includes('/layout.png') || property.image.includes('/ds-enclave/') || property.image.includes('/golden-city/');
   const href = propertyPath(property);
   return <article className="signature-property-card">
-    <Link href={href} className="signature-card-link" aria-label={`View ${property.title}`}>
+    <Link href={href} className="signature-card-link" >
     <div className={`signature-card-media${graphic ? ' signature-card-graphic' : ''}`}>
       <div className="signature-card-image-link"><PropertyImage src={property.image} alt={property.title} width={650} height={440} sizes="(min-width:1280px) 400px, (min-width:768px) 50vw, 100vw" loading="lazy" decoding="async"/></div>
       <div className="signature-card-badges"><span className="signature-card-purpose"><i/>{property.purpose === 'Rent' ? 'For rent' : 'For sale'}</span>{property.featured && <span className="signature-card-featured">Featured</span>}</div>
@@ -27,7 +27,7 @@ export function HomePropertyCard({ property, saved, onSave }: { property: Proper
       <h3 className="signature-card-title editorial">{property.title}</h3>
       <p className="signature-card-location"><PropertyIcon name="pin"/>{property.locality}, {property.city}</p>
       <div className={`signature-card-facts${plot ? ' is-plot' : ''}`}>
-        {plot ? <><div><PropertyIcon name="area"/><span><strong>{propertyAreaLabel(property)}</strong><small>Plot area</small></span></div><div><PropertyIcon name="home"/><span><strong>Plot</strong><small>Property type</small></span></div></> : <><div><PropertyIcon name="bed"/><span><strong>{property.beds}</strong><small>Bedrooms</small></span></div><div><PropertyIcon name="bath"/><span><strong>{property.baths}</strong><small>Bathrooms</small></span></div><div><PropertyIcon name="area"/><span><strong>{propertyAreaLabel(property)}</strong><small>Total area</small></span></div></>}
+        {plot ? <><div><PropertyIcon name="area"/><span><strong>{propertyAreaLabel(property)}</strong><small>Plot area</small></span></div><div><PropertyIcon name="home"/><span><strong>Plot</strong><small>Property type</small></span></div></> : <><div><PropertyIcon name="bed"/><span><strong>{property.beds}</strong><small>Bedrooms</small></span></div><div><PropertyIcon name="bath"/><span><strong>{property.baths>0?property.baths:'Not specified'}</strong><small>Bathrooms</small></span></div><div><PropertyIcon name="area"/><span><strong>{propertyAreaLabel(property)}</strong><small>Total area</small></span></div></>}
       </div>
       <div className="signature-card-highlights"><PropertyQuickFacts property={property}/>{property.distanceKm !== undefined && <span className="signature-card-distance"><PropertyIcon name="pin"/>{formatDistance(property.distanceKm)} away</span>}</div>
       <span className="signature-card-cta"><span>{property.presentation?.cardAction || (plot ? 'Explore this plot' : 'View property details')}</span><span className="signature-card-arrow"><PropertyIcon name="arrow"/></span></span>

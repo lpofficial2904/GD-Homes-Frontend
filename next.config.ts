@@ -1,3 +1,4 @@
+import {websiteSecurityHeaders} from '../backend/lib/security-headers';
 import type { NextConfig } from "next";
 import path from 'node:path';
 
@@ -5,13 +6,19 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   async redirects() {
     return [
+      {source:'/guides/jaipur',destination:'/blog',permanent:true},
+      {source:'/guides/jaipur/:slug',destination:'/blog/:slug',permanent:true},
+      {source:'/property/jaipur/pincode/:code',destination:'/jaipur/pincode/:code',permanent:true},
+      {source:'/properties',destination:'/jaipur/properties',permanent:true},
+      {source:'/buy-property-in-jaipur',destination:'/jaipur/buy',permanent:true},
+      {source:'/rent-property-in-jaipur',destination:'/jaipur/rent',permanent:true},
+      {source:'/property-types/flats',destination:'/jaipur/buy/flats',permanent:true},
+      {source:'/property-types/villas',destination:'/jaipur/buy/villas',permanent:true},
+      {source:'/property-types/independent-houses',destination:'/jaipur/buy/houses',permanent:true},
       { source: '/:path*', has: [{ type: 'host', value: 'www.gdhomes.in' }], destination: 'https://gdhomes.in/:path*', permanent: true },
       { source: '/about-gd-homes', destination: '/our-story', permanent: true },
       { source: '/contact-gd-homes', destination: '/connect-with-us', permanent: true },
-      { source: '/property-types/plots', destination: '/buy-property-in-jaipur?category=plots', permanent: true },
-      { source: '/properties/vizata-enclave-sanganer-plots', destination: '/properties/87e5ac6a-7e35-4ee6-8e26-477f1bd0a821', permanent: true },
-      { source: '/properties/ds-enclave-diggi-road-plots', destination: '/properties/dc1327a6-de4a-4787-a239-d9a2300227fc', permanent: true },
-      { source: '/properties/golden-city-diggi-road-plots', destination: '/properties/172c9780-7026-4044-81da-e84436cb2ef4', permanent: true },
+      { source: '/property-types/plots', destination: '/jaipur/buy/plots', permanent: true },
     ];
   },
   async rewrites() {
@@ -21,6 +28,7 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       { source: '/:path*', headers: [
+        ...websiteSecurityHeaders(false),
         { key: 'X-Content-Type-Options', value: 'nosniff' },
         { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
         { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },

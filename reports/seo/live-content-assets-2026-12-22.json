@@ -1,0 +1,1509 @@
+{
+  "generatedAt": "2026-12-22T10:10:46.386Z",
+  "method": "Read-only HTTP HTML and first-party asset HEAD checks; no browser interaction or submissions",
+  "pages": [
+    {
+      "path": "/",
+      "status": 200,
+      "h1": [
+        "Find your place. In Jaipur."
+      ],
+      "openingText": "Jaipur homes. Exceptional living. Find your place. In Jaipur. Discover beautiful homes to buy or rent in Jaipur. From a fresh start to your forever address, your next chapter begins here. Explore homes List your property Homes for every chapter Buy · Sell · Rent Exterior Interiors The signature way of living More space. More possibility. More you. Distinctive addresses across Jaipur Buy Rent Sell Exclusively serving Jaipur Location Detect Property type All property types Apartment Villa Independent House Plot Your budget Any budget Up to ₹50 Lac Up to ₹1 Cr Up to ₹3 Cr Up to ₹5 Cr Up to ₹10 Cr Find my home Explore by location Ajmer Road 3 Bal",
+      "emptyState": [
+        "artment for Sale - Sodala, Main Ajmer Road Sodala , Jaipur 3 Bedrooms 0 Bathrooms 1,350 sq.ft Total area Semi furnished View property details For sale Featured Apartment ₹41.5 Lac New Total asking price 2 BHK Se",
+        "- Gandhi Path West, Vaishali Nagar Vaishali Nagar , Jaipur 2 Bedrooms 0 Bathrooms 900 sq.ft Total area Semi furnished View property details For sale Featured Plot ₹18,500 / gaj New Total price: ₹9.3 Lac - ₹18.5 "
+      ],
+      "propertyLinks": 12,
+      "schemaTypes": [
+        "WebSite",
+        "RealEstateAgent"
+      ],
+      "sameAs": [],
+      "callButtons": 0,
+      "whatsappLinks": 0,
+      "initialMainTextCharacters": 6522,
+      "completeHtmlTextCharacters": 10501,
+      "completeHtmlH1": [
+        "Find your place. In Jaipur."
+      ],
+      "streamedBeyondMain": false,
+      "propertyNamesPresent": true,
+      "zeroBathroomMention": true,
+      "rentalEmptyState": []
+    },
+    {
+      "path": "/our-story",
+      "status": 200,
+      "h1": [
+        "Property is personal. So is your next move."
+      ],
+      "openingText": "Home / Our Story OUR STORY / ROOTED IN JAIPUR Property is personal. So is your next move. From a first home to a fresh start, every property search begins with a different story. GD Homes brings Jaipur homes, rental spaces and residential plots together to help you explore yours. Discover properties Talk to GD Homes OUR FOCUS Jaipur homes. New possibilities. Rooted in Jaipur Homes, land new beginnings A personal conversation A LOCAL PERSPECTIVE Your plans. Our starting point. WE PLAN · WE BUILD · WE DELIVER GD Homes is a Jaipur property listing platform for people looking to buy, sell or rent. Whether you are searching for an apartment, consi",
+      "emptyState": [],
+      "propertyLinks": 0,
+      "schemaTypes": [
+        "WebSite",
+        "RealEstateAgent",
+        "BreadcrumbList",
+        "AboutPage"
+      ],
+      "sameAs": [],
+      "callButtons": 0,
+      "whatsappLinks": 0,
+      "initialMainTextCharacters": 2631,
+      "completeHtmlTextCharacters": 3654,
+      "completeHtmlH1": [
+        "Property is personal. So is your next move."
+      ],
+      "streamedBeyondMain": false,
+      "propertyNamesPresent": false,
+      "zeroBathroomMention": false,
+      "rentalEmptyState": []
+    },
+    {
+      "path": "/connect-with-us",
+      "status": 200,
+      "h1": [
+        "Every great move starts with a conversation."
+      ],
+      "openingText": "Home / Connect With Us CONNECT WITH US / JAIPUR Every great move starts with a conversation. A home to buy, a space to rent or a property to sell. Share your plans and take the next step with GD Homes. Tell us about your next move GD HOMES Your plans. Our Jaipur. BUY · SELL · RENT 01 / CALL A PERSONAL CONVERSATION +91 98283 25258 Your next move starts with a hello. Speak with GD Homes about your property plans. Call GD Homes 02 / WHATSAPP LET&#x27;S TALK PROPERTY One message away. A property you love or a plan in mind? Share your requirements with our team. Start a conversation 03 / EMAIL YOUR PLANS, IN DETAIL info@gdhomes.in Tell us what you",
+      "emptyState": [],
+      "propertyLinks": 0,
+      "schemaTypes": [
+        "WebSite",
+        "RealEstateAgent",
+        "BreadcrumbList",
+        "ContactPage"
+      ],
+      "sameAs": [],
+      "callButtons": 1,
+      "whatsappLinks": 1,
+      "initialMainTextCharacters": 1863,
+      "completeHtmlTextCharacters": 2886,
+      "completeHtmlH1": [
+        "Every great move starts with a conversation."
+      ],
+      "streamedBeyondMain": false,
+      "propertyNamesPresent": false,
+      "zeroBathroomMention": false,
+      "rentalEmptyState": []
+    },
+    {
+      "path": "/privacy-policy",
+      "status": 200,
+      "h1": [
+        "Privacy policy."
+      ],
+      "openingText": "Home / Privacy policy GD HOMES · YOUR INFORMATION Privacy policy. Updated 21 December 2026. This page describes how information is used by the GD Homes website. Enquiries and property listings Enquiry forms collect your name, email, phone number, message and property preferences. A property enquiry also includes the selected listing’s reference, location and advertised details. Enquiries are stored by the backend and emailed to the configured GD Homes inbox so the team can respond. Listing forms also collect property details, authorised media and advertiser contact information. Public dealer contact fields and listing descriptions are visible",
+      "emptyState": [],
+      "propertyLinks": 0,
+      "schemaTypes": [
+        "WebSite",
+        "RealEstateAgent",
+        "BreadcrumbList"
+      ],
+      "sameAs": [],
+      "callButtons": 1,
+      "whatsappLinks": 0,
+      "initialMainTextCharacters": 2775,
+      "completeHtmlTextCharacters": 3815,
+      "completeHtmlH1": [
+        "Privacy policy."
+      ],
+      "streamedBeyondMain": false,
+      "propertyNamesPresent": false,
+      "zeroBathroomMention": false,
+      "rentalEmptyState": []
+    },
+    {
+      "path": "/guides/jaipur",
+      "status": 200,
+      "h1": [],
+      "openingText": "Loading property guides…",
+      "emptyState": [],
+      "propertyLinks": 0,
+      "schemaTypes": [
+        "WebSite",
+        "RealEstateAgent",
+        "BreadcrumbList"
+      ],
+      "sameAs": [],
+      "callButtons": 0,
+      "whatsappLinks": 0,
+      "initialMainTextCharacters": 24,
+      "completeHtmlTextCharacters": 2123,
+      "completeHtmlH1": [
+        "Jaipur property guides."
+      ],
+      "streamedBeyondMain": true,
+      "propertyNamesPresent": false,
+      "zeroBathroomMention": false,
+      "rentalEmptyState": []
+    },
+    {
+      "path": "/listing-information-policy",
+      "status": 200,
+      "h1": [
+        "Listing information editorial policy."
+      ],
+      "openingText": "Home / Listing information policy Clear information, considered decisions Listing information editorial policy. Supplied details and independent verification Property descriptions, asking amounts, facilities and approval references are supplied by advertisers. Publication does not certify title, ownership, construction completion, regulatory status or present availability. Confirm the exact property and have the applicable documents checked independently before committing. Photographs and illustrative presentations A project rendering, conceptual entrance image, neighbourhood illustration or marketing poster is not evidence of the actual comp",
+      "emptyState": [],
+      "propertyLinks": 0,
+      "schemaTypes": [
+        "WebSite",
+        "RealEstateAgent",
+        "BreadcrumbList"
+      ],
+      "sameAs": [],
+      "callButtons": 0,
+      "whatsappLinks": 0,
+      "initialMainTextCharacters": 1820,
+      "completeHtmlTextCharacters": 2876,
+      "completeHtmlH1": [
+        "Listing information &amp; editorial policy."
+      ],
+      "streamedBeyondMain": false,
+      "propertyNamesPresent": false,
+      "zeroBathroomMention": false,
+      "rentalEmptyState": []
+    },
+    {
+      "path": "/properties",
+      "status": 200,
+      "h1": [
+        "Properties for sale and rent in Jaipur."
+      ],
+      "openingText": "Home / Jaipur properties Properties for sale and rent in Jaipur. Explore the GD Homes collection. Open a property page to review details or submit an enquiry. Availability and listing information must be confirmed before transacting. Loading Jaipur properties… Explore your options Find the right property in Jaipur. Buy property in Jaipur Rent property in Jaipur Sell property in Jaipur Contact our Jaipur office Flats apartments in Jaipur Villas in Jaipur Independent houses in Jaipur Land plots in Jaipur Property in Sodala Property in Narayan Vihar Property in Diggi Road Property in Mansarovar Property in Vaishali Nagar Property in Jagatpura Pr",
+      "emptyState": [],
+      "propertyLinks": 0,
+      "schemaTypes": [
+        "WebSite",
+        "RealEstateAgent",
+        "BreadcrumbList",
+        "ItemList"
+      ],
+      "sameAs": [],
+      "callButtons": 0,
+      "whatsappLinks": 0,
+      "initialMainTextCharacters": 717,
+      "completeHtmlTextCharacters": 5727,
+      "completeHtmlH1": [
+        "Properties for sale and rent in Jaipur."
+      ],
+      "streamedBeyondMain": false,
+      "propertyNamesPresent": true,
+      "zeroBathroomMention": true,
+      "rentalEmptyState": []
+    },
+    {
+      "path": "/property-types/flats",
+      "status": 200,
+      "h1": [],
+      "openingText": "Loading property collection...",
+      "emptyState": [],
+      "propertyLinks": 0,
+      "schemaTypes": [
+        "WebSite",
+        "RealEstateAgent",
+        "BreadcrumbList",
+        "ItemList"
+      ],
+      "sameAs": [],
+      "callButtons": 0,
+      "whatsappLinks": 0,
+      "initialMainTextCharacters": 30,
+      "completeHtmlTextCharacters": 4683,
+      "completeHtmlH1": [
+        "Flats in Jaipur for Sale &amp; Rent ."
+      ],
+      "streamedBeyondMain": true,
+      "propertyNamesPresent": true,
+      "zeroBathroomMention": true,
+      "rentalEmptyState": []
+    },
+    {
+      "path": "/buy-property-in-jaipur",
+      "status": 200,
+      "h1": [
+        "Find your home. Or space to build it."
+      ],
+      "openingText": "Home / Buy property in Jaipur Loading Jaipur listings… Exclusively Jaipur Find your home. Or space to build it. Discover homes and plots for sale across Jaipur in one collection. Choose a category, compare location and budget, and open each listing for its area, asking price and complete details. Explore homes and plots by location and budget Choose the right home type in Jaipur A flat shortlist usually starts with bedrooms, floor, lift access, parking and usable area. For a villa or independent house, ask separately about plot area, built-up area, access and maintenance. If you are buying land rather than a ready home, choose Land Plots with",
+      "emptyState": [],
+      "propertyLinks": 0,
+      "schemaTypes": [
+        "WebSite",
+        "RealEstateAgent",
+        "BreadcrumbList",
+        "WebPage",
+        "ItemList"
+      ],
+      "sameAs": [],
+      "callButtons": 1,
+      "whatsappLinks": 1,
+      "initialMainTextCharacters": 4312,
+      "completeHtmlTextCharacters": 9567,
+      "completeHtmlH1": [
+        "Find your home. Or space to build it."
+      ],
+      "streamedBeyondMain": false,
+      "propertyNamesPresent": true,
+      "zeroBathroomMention": true,
+      "rentalEmptyState": []
+    },
+    {
+      "path": "/rent-property-in-jaipur",
+      "status": 200,
+      "h1": [
+        "Property for rent in Jaipur, for your next move."
+      ],
+      "openingText": "Home / Rent property in Jaipur Exclusively Jaipur Property for rent in Jaipur, for your next move. Explore rental listings for your next move in Jaipur. Compare monthly rent, bedrooms and floor area, and ask about furnishing, deposit, maintenance and move-in availability. Explore rental homes by location and budget List a property for rent Loading Jaipur listings… Find a flat or house for rent around your routine Start with your preferred Jaipur locality, bedrooms and monthly budget. Compare apartment and independent-house listings by space, floor access and furnishing. Family, student or working-professional suitability depends on the advert",
+      "emptyState": [],
+      "propertyLinks": 0,
+      "schemaTypes": [
+        "WebSite",
+        "RealEstateAgent",
+        "BreadcrumbList",
+        "WebPage"
+      ],
+      "sameAs": [],
+      "callButtons": 1,
+      "whatsappLinks": 1,
+      "initialMainTextCharacters": 4141,
+      "completeHtmlTextCharacters": 5447,
+      "completeHtmlH1": [
+        "Property for rent in Jaipur, for your next move."
+      ],
+      "streamedBeyondMain": false,
+      "propertyNamesPresent": false,
+      "zeroBathroomMention": false,
+      "rentalEmptyState": [
+        "e clearly marked for demonstration. 00 properties No matching listings are available here yet. Explore all Jaipur properties or list your property ."
+      ]
+    },
+    {
+      "path": "/sell-property-in-jaipur",
+      "status": 200,
+      "h1": [
+        "Sell your property in Jaipur with GD Homes."
+      ],
+      "openingText": "Home / Sell property in Jaipur Exclusively Jaipur Sell your property in Jaipur with GD Homes. Create a clear listing for a property you own or are authorised to market in Jaipur. Add an asking price, floor area, description and photo, then review everything before publishing. List a property for sale List a Jaipur flat, villa, house or plot for sale Choose the correct property type and enter a clear locality, title, area and asking price. Home listings use a total sale price; plot listings use a per-gaj rate and the corresponding area. Include the accurate location and condition so buyers can understand the offer before making an enquiry. Cre",
+      "emptyState": [],
+      "propertyLinks": 0,
+      "schemaTypes": [
+        "WebSite",
+        "RealEstateAgent",
+        "BreadcrumbList",
+        "WebPage"
+      ],
+      "sameAs": [],
+      "callButtons": 1,
+      "whatsappLinks": 1,
+      "initialMainTextCharacters": 4139,
+      "completeHtmlTextCharacters": 5214,
+      "completeHtmlH1": [
+        "Sell your property in Jaipur with GD Homes."
+      ],
+      "streamedBeyondMain": false,
+      "propertyNamesPresent": false,
+      "zeroBathroomMention": false,
+      "rentalEmptyState": []
+    },
+    {
+      "path": "/jaipur/sodala",
+      "status": 200,
+      "h1": [],
+      "openingText": "Loading Jaipur locality...",
+      "emptyState": [],
+      "propertyLinks": 0,
+      "schemaTypes": [
+        "WebSite",
+        "RealEstateAgent",
+        "BreadcrumbList",
+        "ItemList"
+      ],
+      "sameAs": [],
+      "callButtons": 0,
+      "whatsappLinks": 0,
+      "initialMainTextCharacters": 26,
+      "completeHtmlTextCharacters": 5069,
+      "completeHtmlH1": [
+        "Property in Sodala , Jaipur."
+      ],
+      "streamedBeyondMain": true,
+      "propertyNamesPresent": true,
+      "zeroBathroomMention": true,
+      "rentalEmptyState": []
+    },
+    {
+      "path": "/jaipur/narayan-vihar",
+      "status": 200,
+      "h1": [],
+      "openingText": "Loading Jaipur locality...",
+      "emptyState": [],
+      "propertyLinks": 0,
+      "schemaTypes": [
+        "WebSite",
+        "RealEstateAgent",
+        "BreadcrumbList"
+      ],
+      "sameAs": [],
+      "callButtons": 0,
+      "whatsappLinks": 0,
+      "initialMainTextCharacters": 26,
+      "completeHtmlTextCharacters": 4146,
+      "completeHtmlH1": [
+        "Property in Narayan Vihar , Jaipur."
+      ],
+      "streamedBeyondMain": true,
+      "propertyNamesPresent": false,
+      "zeroBathroomMention": false,
+      "rentalEmptyState": [
+        "e clearly marked for demonstration. 00 properties No matching listings are available here yet. Explore all Jaipur properties or list your property ."
+      ]
+    },
+    {
+      "path": "/jaipur/diggi-road",
+      "status": 200,
+      "h1": [],
+      "openingText": "Loading Jaipur locality...",
+      "emptyState": [],
+      "propertyLinks": 0,
+      "schemaTypes": [
+        "WebSite",
+        "RealEstateAgent",
+        "BreadcrumbList",
+        "ItemList"
+      ],
+      "sameAs": [],
+      "callButtons": 0,
+      "whatsappLinks": 0,
+      "initialMainTextCharacters": 26,
+      "completeHtmlTextCharacters": 5873,
+      "completeHtmlH1": [
+        "Property in Diggi Road , Jaipur."
+      ],
+      "streamedBeyondMain": true,
+      "propertyNamesPresent": true,
+      "zeroBathroomMention": false,
+      "rentalEmptyState": []
+    },
+    {
+      "path": "/properties/4a4fe13d-6f59-4205-ad2c-09f128c13364",
+      "status": 200,
+      "h1": [],
+      "openingText": "Loading property details…",
+      "emptyState": [],
+      "propertyLinks": 0,
+      "schemaTypes": [
+        "WebSite",
+        "RealEstateAgent",
+        "BreadcrumbList",
+        "RealEstateListing"
+      ],
+      "sameAs": [],
+      "callButtons": 0,
+      "whatsappLinks": 0,
+      "initialMainTextCharacters": 25,
+      "completeHtmlTextCharacters": 6658,
+      "completeHtmlH1": [
+        "Radha Krishna Vihar II - Residential Plots"
+      ],
+      "streamedBeyondMain": true,
+      "propertyNamesPresent": false,
+      "zeroBathroomMention": false,
+      "rentalEmptyState": []
+    },
+    {
+      "path": "/properties/c2774385-a8d0-40dc-9198-ac3db1a377d4",
+      "status": 200,
+      "h1": [],
+      "openingText": "Loading property details…",
+      "emptyState": [],
+      "propertyLinks": 0,
+      "schemaTypes": [
+        "WebSite",
+        "RealEstateAgent",
+        "BreadcrumbList",
+        "RealEstateListing"
+      ],
+      "sameAs": [],
+      "callButtons": 0,
+      "whatsappLinks": 0,
+      "initialMainTextCharacters": 25,
+      "completeHtmlTextCharacters": 5622,
+      "completeHtmlH1": [
+        "3 BHK Apartment for Sale - Sodala, Main Ajmer Road"
+      ],
+      "streamedBeyondMain": true,
+      "propertyNamesPresent": true,
+      "zeroBathroomMention": true,
+      "rentalEmptyState": []
+    },
+    {
+      "path": "/properties/936b2ab8-fe57-487e-b9e0-93ea577011d8",
+      "status": 200,
+      "h1": [],
+      "openingText": "Loading property details…",
+      "emptyState": [],
+      "propertyLinks": 0,
+      "schemaTypes": [
+        "WebSite",
+        "RealEstateAgent",
+        "BreadcrumbList",
+        "RealEstateListing"
+      ],
+      "sameAs": [],
+      "callButtons": 0,
+      "whatsappLinks": 0,
+      "initialMainTextCharacters": 25,
+      "completeHtmlTextCharacters": 6205,
+      "completeHtmlH1": [
+        "2 BHK Semi-Furnished Flat - Gandhi Path West, Vaishali Nagar"
+      ],
+      "streamedBeyondMain": true,
+      "propertyNamesPresent": false,
+      "zeroBathroomMention": true,
+      "rentalEmptyState": []
+    },
+    {
+      "path": "/properties/b55efdac-4ad0-491d-8182-f245a92064f4",
+      "status": 200,
+      "h1": [],
+      "openingText": "Loading property details…",
+      "emptyState": [],
+      "propertyLinks": 0,
+      "schemaTypes": [
+        "WebSite",
+        "RealEstateAgent",
+        "BreadcrumbList",
+        "RealEstateListing"
+      ],
+      "sameAs": [],
+      "callButtons": 0,
+      "whatsappLinks": 0,
+      "initialMainTextCharacters": 25,
+      "completeHtmlTextCharacters": 6766,
+      "completeHtmlH1": [
+        "Shri Mahadav Nagar - 50-100 Gaj Residential Plots"
+      ],
+      "streamedBeyondMain": true,
+      "propertyNamesPresent": false,
+      "zeroBathroomMention": false,
+      "rentalEmptyState": []
+    },
+    {
+      "path": "/properties/1625bd51-31ce-473f-8607-51056ea6a757",
+      "status": 200,
+      "h1": [],
+      "openingText": "Loading property details…",
+      "emptyState": [],
+      "propertyLinks": 0,
+      "schemaTypes": [
+        "WebSite",
+        "RealEstateAgent",
+        "BreadcrumbList",
+        "RealEstateListing"
+      ],
+      "sameAs": [],
+      "callButtons": 0,
+      "whatsappLinks": 0,
+      "initialMainTextCharacters": 25,
+      "completeHtmlTextCharacters": 6407,
+      "completeHtmlH1": [
+        "Anand Vihar-A - 50-100 Gaj Residential Plots"
+      ],
+      "streamedBeyondMain": true,
+      "propertyNamesPresent": false,
+      "zeroBathroomMention": false,
+      "rentalEmptyState": []
+    },
+    {
+      "path": "/properties/63d96639-660b-48cd-9698-093a503c9e47",
+      "status": 200,
+      "h1": [],
+      "openingText": "Loading property details…",
+      "emptyState": [],
+      "propertyLinks": 0,
+      "schemaTypes": [
+        "WebSite",
+        "RealEstateAgent",
+        "BreadcrumbList",
+        "RealEstateListing"
+      ],
+      "sameAs": [],
+      "callButtons": 0,
+      "whatsappLinks": 0,
+      "initialMainTextCharacters": 25,
+      "completeHtmlTextCharacters": 6368,
+      "completeHtmlH1": [
+        "Shree Shyam City - B | 70-150 Gaj Residential Plots"
+      ],
+      "streamedBeyondMain": true,
+      "propertyNamesPresent": false,
+      "zeroBathroomMention": false,
+      "rentalEmptyState": []
+    },
+    {
+      "path": "/properties/c40d89d6-c144-4238-87a6-c4ab0f969563",
+      "status": 200,
+      "h1": [],
+      "openingText": "Loading property details…",
+      "emptyState": [],
+      "propertyLinks": 0,
+      "schemaTypes": [
+        "WebSite",
+        "RealEstateAgent",
+        "BreadcrumbList",
+        "RealEstateListing"
+      ],
+      "sameAs": [],
+      "callButtons": 0,
+      "whatsappLinks": 0,
+      "initialMainTextCharacters": 25,
+      "completeHtmlTextCharacters": 8585,
+      "completeHtmlH1": [
+        "Unique City Extension - 25 x 50 ft Residential Plots"
+      ],
+      "streamedBeyondMain": true,
+      "propertyNamesPresent": true,
+      "zeroBathroomMention": false,
+      "rentalEmptyState": []
+    },
+    {
+      "path": "/properties/b0b10996-a012-468f-a328-151da14bf5ab",
+      "status": 200,
+      "h1": [],
+      "openingText": "Loading property details…",
+      "emptyState": [],
+      "propertyLinks": 0,
+      "schemaTypes": [
+        "WebSite",
+        "RealEstateAgent",
+        "BreadcrumbList",
+        "RealEstateListing"
+      ],
+      "sameAs": [],
+      "callButtons": 0,
+      "whatsappLinks": 0,
+      "initialMainTextCharacters": 25,
+      "completeHtmlTextCharacters": 9362,
+      "completeHtmlH1": [
+        "Homeland Ring Residency - Residential Plots"
+      ],
+      "streamedBeyondMain": true,
+      "propertyNamesPresent": true,
+      "zeroBathroomMention": false,
+      "rentalEmptyState": []
+    },
+    {
+      "path": "/properties/0ef96750-0687-40d9-aefe-6fdde61b0c7c",
+      "status": 200,
+      "h1": [],
+      "openingText": "Loading property details…",
+      "emptyState": [],
+      "propertyLinks": 0,
+      "schemaTypes": [
+        "WebSite",
+        "RealEstateAgent",
+        "BreadcrumbList",
+        "RealEstateListing"
+      ],
+      "sameAs": [],
+      "callButtons": 0,
+      "whatsappLinks": 0,
+      "initialMainTextCharacters": 25,
+      "completeHtmlTextCharacters": 8121,
+      "completeHtmlH1": [
+        "Shree Ji Vihar II - 80-350 Gaj Plots"
+      ],
+      "streamedBeyondMain": true,
+      "propertyNamesPresent": true,
+      "zeroBathroomMention": false,
+      "rentalEmptyState": []
+    },
+    {
+      "path": "/properties/172c9780-7026-4044-81da-e84436cb2ef4",
+      "status": 200,
+      "h1": [],
+      "openingText": "Loading property details…",
+      "emptyState": [],
+      "propertyLinks": 0,
+      "schemaTypes": [
+        "WebSite",
+        "RealEstateAgent",
+        "BreadcrumbList",
+        "RealEstateListing"
+      ],
+      "sameAs": [],
+      "callButtons": 0,
+      "whatsappLinks": 0,
+      "initialMainTextCharacters": 25,
+      "completeHtmlTextCharacters": 8586,
+      "completeHtmlH1": [
+        "Golden City - 100-250 Gaj Plots"
+      ],
+      "streamedBeyondMain": true,
+      "propertyNamesPresent": true,
+      "zeroBathroomMention": false,
+      "rentalEmptyState": []
+    },
+    {
+      "path": "/properties/dc1327a6-de4a-4787-a239-d9a2300227fc",
+      "status": 200,
+      "h1": [],
+      "openingText": "Loading property details…",
+      "emptyState": [],
+      "propertyLinks": 0,
+      "schemaTypes": [
+        "WebSite",
+        "RealEstateAgent",
+        "BreadcrumbList",
+        "RealEstateListing"
+      ],
+      "sameAs": [],
+      "callButtons": 0,
+      "whatsappLinks": 0,
+      "initialMainTextCharacters": 25,
+      "completeHtmlTextCharacters": 7287,
+      "completeHtmlH1": [
+        "DS Enclave - 90-100 Gaj Plots"
+      ],
+      "streamedBeyondMain": true,
+      "propertyNamesPresent": true,
+      "zeroBathroomMention": false,
+      "rentalEmptyState": []
+    },
+    {
+      "path": "/properties/87e5ac6a-7e35-4ee6-8e26-477f1bd0a821",
+      "status": 200,
+      "h1": [],
+      "openingText": "Loading property details…",
+      "emptyState": [],
+      "propertyLinks": 0,
+      "schemaTypes": [
+        "WebSite",
+        "RealEstateAgent",
+        "BreadcrumbList",
+        "RealEstateListing"
+      ],
+      "sameAs": [],
+      "callButtons": 0,
+      "whatsappLinks": 0,
+      "initialMainTextCharacters": 25,
+      "completeHtmlTextCharacters": 6777,
+      "completeHtmlH1": [
+        "VIZATA ENCLAVE - 70-100 Gaj Plots"
+      ],
+      "streamedBeyondMain": true,
+      "propertyNamesPresent": false,
+      "zeroBathroomMention": false,
+      "rentalEmptyState": []
+    },
+    {
+      "path": "/guides/jaipur/compare-plot-prices-and-gaj-measurements",
+      "status": 200,
+      "h1": [],
+      "openingText": "Loading the guide…",
+      "emptyState": [],
+      "propertyLinks": 0,
+      "schemaTypes": [
+        "WebSite",
+        "RealEstateAgent",
+        "BreadcrumbList",
+        "Article"
+      ],
+      "sameAs": [],
+      "callButtons": 0,
+      "whatsappLinks": 0,
+      "initialMainTextCharacters": 18,
+      "completeHtmlTextCharacters": 3927,
+      "completeHtmlH1": [
+        "How to compare plot prices and gaj measurements in Jaipur"
+      ],
+      "streamedBeyondMain": true,
+      "propertyNamesPresent": false,
+      "zeroBathroomMention": false,
+      "rentalEmptyState": []
+    },
+    {
+      "path": "/guides/jaipur/prepare-a-jaipur-property-listing",
+      "status": 200,
+      "h1": [],
+      "openingText": "Loading the guide…",
+      "emptyState": [],
+      "propertyLinks": 0,
+      "schemaTypes": [
+        "WebSite",
+        "RealEstateAgent",
+        "BreadcrumbList",
+        "Article"
+      ],
+      "sameAs": [],
+      "callButtons": 0,
+      "whatsappLinks": 0,
+      "initialMainTextCharacters": 18,
+      "completeHtmlTextCharacters": 4047,
+      "completeHtmlH1": [
+        "Prepare a clear property listing in Jaipur"
+      ],
+      "streamedBeyondMain": true,
+      "propertyNamesPresent": false,
+      "zeroBathroomMention": false,
+      "rentalEmptyState": []
+    },
+    {
+      "path": "/guides/jaipur/check-a-jaipur-property-before-a-site-visit",
+      "status": 200,
+      "h1": [],
+      "openingText": "Loading the guide…",
+      "emptyState": [],
+      "propertyLinks": 0,
+      "schemaTypes": [
+        "WebSite",
+        "RealEstateAgent",
+        "BreadcrumbList",
+        "Article"
+      ],
+      "sameAs": [],
+      "callButtons": 0,
+      "whatsappLinks": 0,
+      "initialMainTextCharacters": 18,
+      "completeHtmlTextCharacters": 4052,
+      "completeHtmlH1": [
+        "What to confirm before a Jaipur property site visit"
+      ],
+      "streamedBeyondMain": true,
+      "propertyNamesPresent": false,
+      "zeroBathroomMention": false,
+      "rentalEmptyState": []
+    },
+    {
+      "path": "/buy/jaipur/ajmer-road/residential-plots",
+      "status": 200,
+      "h1": [],
+      "openingText": "Loading the Jaipur collection…",
+      "emptyState": [],
+      "propertyLinks": 0,
+      "schemaTypes": [
+        "WebSite",
+        "RealEstateAgent",
+        "BreadcrumbList",
+        "CollectionPage"
+      ],
+      "sameAs": [],
+      "callButtons": 0,
+      "whatsappLinks": 0,
+      "initialMainTextCharacters": 30,
+      "completeHtmlTextCharacters": 4177,
+      "completeHtmlH1": [
+        "Residential Plots for Sale on Ajmer Road, Jaipur"
+      ],
+      "streamedBeyondMain": true,
+      "propertyNamesPresent": true,
+      "zeroBathroomMention": false,
+      "rentalEmptyState": []
+    },
+    {
+      "path": "/buy/jaipur/diggi-road/residential-plots",
+      "status": 200,
+      "h1": [],
+      "openingText": "Loading the Jaipur collection…",
+      "emptyState": [],
+      "propertyLinks": 0,
+      "schemaTypes": [
+        "WebSite",
+        "RealEstateAgent",
+        "BreadcrumbList",
+        "CollectionPage"
+      ],
+      "sameAs": [],
+      "callButtons": 0,
+      "whatsappLinks": 0,
+      "initialMainTextCharacters": 30,
+      "completeHtmlTextCharacters": 4517,
+      "completeHtmlH1": [
+        "Residential Plots for Sale on Diggi Road, Jaipur"
+      ],
+      "streamedBeyondMain": true,
+      "propertyNamesPresent": true,
+      "zeroBathroomMention": false,
+      "rentalEmptyState": []
+    },
+    {
+      "path": "/buy/jaipur/vaishali-nagar/2-bhk-flats",
+      "status": 200,
+      "h1": [],
+      "openingText": "Loading the Jaipur collection…",
+      "emptyState": [],
+      "propertyLinks": 0,
+      "schemaTypes": [
+        "WebSite",
+        "RealEstateAgent",
+        "BreadcrumbList",
+        "CollectionPage"
+      ],
+      "sameAs": [],
+      "callButtons": 0,
+      "whatsappLinks": 0,
+      "initialMainTextCharacters": 30,
+      "completeHtmlTextCharacters": 3864,
+      "completeHtmlH1": [
+        "2 BHK Flats for Sale in Vaishali Nagar, Jaipur"
+      ],
+      "streamedBeyondMain": true,
+      "propertyNamesPresent": false,
+      "zeroBathroomMention": true,
+      "rentalEmptyState": []
+    },
+    {
+      "path": "/buy/jaipur/sodala/3-bhk-flats",
+      "status": 200,
+      "h1": [],
+      "openingText": "Loading the Jaipur collection…",
+      "emptyState": [],
+      "propertyLinks": 0,
+      "schemaTypes": [
+        "WebSite",
+        "RealEstateAgent",
+        "BreadcrumbList",
+        "CollectionPage"
+      ],
+      "sameAs": [],
+      "callButtons": 0,
+      "whatsappLinks": 0,
+      "initialMainTextCharacters": 30,
+      "completeHtmlTextCharacters": 3781,
+      "completeHtmlH1": [
+        "3 BHK Flats for Sale in Sodala, Jaipur"
+      ],
+      "streamedBeyondMain": true,
+      "propertyNamesPresent": true,
+      "zeroBathroomMention": true,
+      "rentalEmptyState": []
+    },
+    {
+      "path": "/buy/jaipur/plots-under-20-lakh",
+      "status": 200,
+      "h1": [],
+      "openingText": "Loading the Jaipur collection…",
+      "emptyState": [],
+      "propertyLinks": 0,
+      "schemaTypes": [
+        "WebSite",
+        "RealEstateAgent",
+        "BreadcrumbList",
+        "CollectionPage"
+      ],
+      "sameAs": [],
+      "callButtons": 0,
+      "whatsappLinks": 0,
+      "initialMainTextCharacters": 30,
+      "completeHtmlTextCharacters": 5401,
+      "completeHtmlH1": [
+        "Residential Plots Under ₹20 Lakh in Jaipur"
+      ],
+      "streamedBeyondMain": true,
+      "propertyNamesPresent": true,
+      "zeroBathroomMention": false,
+      "rentalEmptyState": []
+    },
+    {
+      "path": "/property-types/villas",
+      "status": 200,
+      "h1": [],
+      "openingText": "Loading property collection...",
+      "emptyState": [],
+      "propertyLinks": 0,
+      "schemaTypes": [
+        "WebSite",
+        "RealEstateAgent",
+        "BreadcrumbList"
+      ],
+      "sameAs": [],
+      "callButtons": 0,
+      "whatsappLinks": 0,
+      "initialMainTextCharacters": 30,
+      "completeHtmlTextCharacters": 3584,
+      "completeHtmlH1": [
+        "Villas in Jaipur for Sale &amp; Rent ."
+      ],
+      "streamedBeyondMain": true,
+      "propertyNamesPresent": false,
+      "zeroBathroomMention": false,
+      "rentalEmptyState": [
+        "e clearly marked for demonstration. 00 properties No matching listings are available here yet. Explore all Jaipur properties or list your property . Villas in Jaipur for Sale &amp; Rent | GD"
+      ]
+    },
+    {
+      "path": "/property-types/independent-houses",
+      "status": 200,
+      "h1": [],
+      "openingText": "Loading property collection...",
+      "emptyState": [],
+      "propertyLinks": 0,
+      "schemaTypes": [
+        "WebSite",
+        "RealEstateAgent",
+        "BreadcrumbList"
+      ],
+      "sameAs": [],
+      "callButtons": 0,
+      "whatsappLinks": 0,
+      "initialMainTextCharacters": 30,
+      "completeHtmlTextCharacters": 3656,
+      "completeHtmlH1": [
+        "Independent Houses in Jaipur for Sale &amp; Rent ."
+      ],
+      "streamedBeyondMain": true,
+      "propertyNamesPresent": false,
+      "zeroBathroomMention": false,
+      "rentalEmptyState": [
+        "e clearly marked for demonstration. 00 properties No matching listings are available here yet. Explore all Jaipur properties or list your property ."
+      ]
+    },
+    {
+      "path": "/jaipur/mansarovar",
+      "status": 200,
+      "h1": [],
+      "openingText": "Loading Jaipur locality...",
+      "emptyState": [],
+      "propertyLinks": 0,
+      "schemaTypes": [
+        "WebSite",
+        "RealEstateAgent",
+        "BreadcrumbList"
+      ],
+      "sameAs": [],
+      "callButtons": 0,
+      "whatsappLinks": 0,
+      "initialMainTextCharacters": 26,
+      "completeHtmlTextCharacters": 3921,
+      "completeHtmlH1": [
+        "Property in Mansarovar , Jaipur."
+      ],
+      "streamedBeyondMain": true,
+      "propertyNamesPresent": false,
+      "zeroBathroomMention": false,
+      "rentalEmptyState": [
+        "e clearly marked for demonstration. 00 properties No matching listings are available here yet. Explore all Jaipur properties or list your property ."
+      ]
+    },
+    {
+      "path": "/jaipur/vaishali-nagar",
+      "status": 200,
+      "h1": [],
+      "openingText": "Loading Jaipur locality...",
+      "emptyState": [],
+      "propertyLinks": 0,
+      "schemaTypes": [
+        "WebSite",
+        "RealEstateAgent",
+        "BreadcrumbList",
+        "ItemList"
+      ],
+      "sameAs": [],
+      "callButtons": 0,
+      "whatsappLinks": 0,
+      "initialMainTextCharacters": 26,
+      "completeHtmlTextCharacters": 5029,
+      "completeHtmlH1": [
+        "Property in Vaishali Nagar , Jaipur."
+      ],
+      "streamedBeyondMain": true,
+      "propertyNamesPresent": false,
+      "zeroBathroomMention": true,
+      "rentalEmptyState": []
+    },
+    {
+      "path": "/jaipur/jagatpura",
+      "status": 200,
+      "h1": [],
+      "openingText": "Loading Jaipur locality...",
+      "emptyState": [],
+      "propertyLinks": 0,
+      "schemaTypes": [
+        "WebSite",
+        "RealEstateAgent",
+        "BreadcrumbList"
+      ],
+      "sameAs": [],
+      "callButtons": 0,
+      "whatsappLinks": 0,
+      "initialMainTextCharacters": 26,
+      "completeHtmlTextCharacters": 3939,
+      "completeHtmlH1": [
+        "Property in Jagatpura , Jaipur."
+      ],
+      "streamedBeyondMain": true,
+      "propertyNamesPresent": false,
+      "zeroBathroomMention": false,
+      "rentalEmptyState": [
+        "e clearly marked for demonstration. 00 properties No matching listings are available here yet. Explore all Jaipur properties or list your property ."
+      ]
+    },
+    {
+      "path": "/jaipur/sanganer",
+      "status": 200,
+      "h1": [],
+      "openingText": "Loading Jaipur locality...",
+      "emptyState": [],
+      "propertyLinks": 0,
+      "schemaTypes": [
+        "WebSite",
+        "RealEstateAgent",
+        "BreadcrumbList",
+        "ItemList"
+      ],
+      "sameAs": [],
+      "callButtons": 0,
+      "whatsappLinks": 0,
+      "initialMainTextCharacters": 26,
+      "completeHtmlTextCharacters": 4774,
+      "completeHtmlH1": [
+        "Property in Sanganer , Jaipur."
+      ],
+      "streamedBeyondMain": true,
+      "propertyNamesPresent": false,
+      "zeroBathroomMention": false,
+      "rentalEmptyState": []
+    },
+    {
+      "path": "/jaipur/malviya-nagar",
+      "status": 200,
+      "h1": [],
+      "openingText": "Loading Jaipur locality...",
+      "emptyState": [],
+      "propertyLinks": 0,
+      "schemaTypes": [
+        "WebSite",
+        "RealEstateAgent",
+        "BreadcrumbList"
+      ],
+      "sameAs": [],
+      "callButtons": 0,
+      "whatsappLinks": 0,
+      "initialMainTextCharacters": 26,
+      "completeHtmlTextCharacters": 3970,
+      "completeHtmlH1": [
+        "Property in Malviya Nagar , Jaipur."
+      ],
+      "streamedBeyondMain": true,
+      "propertyNamesPresent": false,
+      "zeroBathroomMention": false,
+      "rentalEmptyState": [
+        "e clearly marked for demonstration. 00 properties No matching listings are available here yet. Explore all Jaipur properties or list your property ."
+      ]
+    },
+    {
+      "path": "/jaipur/ajmer-road",
+      "status": 200,
+      "h1": [],
+      "openingText": "Loading Jaipur locality...",
+      "emptyState": [],
+      "propertyLinks": 0,
+      "schemaTypes": [
+        "WebSite",
+        "RealEstateAgent",
+        "BreadcrumbList",
+        "ItemList"
+      ],
+      "sameAs": [],
+      "callButtons": 0,
+      "whatsappLinks": 0,
+      "initialMainTextCharacters": 26,
+      "completeHtmlTextCharacters": 5334,
+      "completeHtmlH1": [
+        "Property in Ajmer Road , Jaipur."
+      ],
+      "streamedBeyondMain": true,
+      "propertyNamesPresent": true,
+      "zeroBathroomMention": false,
+      "rentalEmptyState": []
+    },
+    {
+      "path": "/property/jaipur/pincode/302020",
+      "status": 200,
+      "h1": [],
+      "openingText": "Loading postal-code listings…",
+      "emptyState": [],
+      "propertyLinks": 0,
+      "schemaTypes": [
+        "WebSite",
+        "RealEstateAgent",
+        "BreadcrumbList"
+      ],
+      "sameAs": [],
+      "callButtons": 0,
+      "whatsappLinks": 0,
+      "initialMainTextCharacters": 29,
+      "completeHtmlTextCharacters": 2668,
+      "completeHtmlH1": [
+        "Property in Jaipur 302020 ."
+      ],
+      "streamedBeyondMain": true,
+      "propertyNamesPresent": false,
+      "zeroBathroomMention": false,
+      "rentalEmptyState": []
+    },
+    {
+      "path": "/wishlist",
+      "status": 200,
+      "h1": [
+        "Your wishlist."
+      ],
+      "openingText": "Home / My wishlist Your personal collection Your wishlist. A little collection of places you could call home. Loading your wishlist…",
+      "emptyState": [],
+      "propertyLinks": 0,
+      "schemaTypes": [
+        "WebSite",
+        "RealEstateAgent",
+        "BreadcrumbList"
+      ],
+      "sameAs": [],
+      "callButtons": 0,
+      "whatsappLinks": 0,
+      "initialMainTextCharacters": 132,
+      "completeHtmlTextCharacters": 1302,
+      "completeHtmlH1": [
+        "Your wishlist."
+      ],
+      "streamedBeyondMain": false,
+      "propertyNamesPresent": false,
+      "zeroBathroomMention": false,
+      "rentalEmptyState": []
+    }
+  ],
+  "assets": [
+    {
+      "url": "https://gdhomes.in/_next/static/chunks/1_0ijo__0h5bf.css",
+      "status": 200,
+      "type": "text/css; charset=UTF-8"
+    },
+    {
+      "url": "https://gdhomes.in/_next/static/chunks/0-m5k8ev23cy-.js",
+      "status": 200,
+      "type": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://gdhomes.in/_next/static/chunks/0xtkfbm72unyq.js",
+      "status": 200,
+      "type": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://gdhomes.in/_next/static/chunks/1yv1o96_-gmh5.js",
+      "status": 200,
+      "type": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://gdhomes.in/_next/static/chunks/19-is-0cfiw_n.js",
+      "status": 200,
+      "type": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://gdhomes.in/_next/static/chunks/turbopack-27u243h3tbor7.js",
+      "status": 200,
+      "type": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://gdhomes.in/_next/static/chunks/14ai_uy6ia-td.js",
+      "status": 200,
+      "type": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://gdhomes.in/_next/static/chunks/2hr6iy8i9e9nj.js",
+      "status": 200,
+      "type": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://gdhomes.in/_next/static/chunks/093jurrte1xg1.js",
+      "status": 200,
+      "type": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://gdhomes.in/brand/gd-homes-logo.png",
+      "status": 200,
+      "type": "image/png"
+    },
+    {
+      "url": "https://gdhomes.in/_next/static/chunks/2b7x7r5zrcj1_.js",
+      "status": 200,
+      "type": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://gdhomes.in/_next/static/chunks/11p345i5sn--v.js",
+      "status": 200,
+      "type": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://gdhomes.in/_next/static/chunks/0cz1d0mv5g_q7.js",
+      "status": 200,
+      "type": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://gdhomes.in/images/properties/hero.jpg",
+      "status": 200,
+      "type": "image/jpeg"
+    },
+    {
+      "url": "https://gdhomes.in/api/property-media/20e09bcf-92a2-4245-9e4e-4b84cea2cabc.jpg",
+      "status": 200,
+      "type": "image/jpeg"
+    },
+    {
+      "url": "https://gdhomes.in/api/property-media/c61fbd86-9524-4d72-80db-adebdb8cdb5e.png",
+      "status": 200,
+      "type": "image/png"
+    },
+    {
+      "url": "https://gdhomes.in/api/property-media/44be5105-1db7-4a41-a904-84643af4afa0.png",
+      "status": 200,
+      "type": "image/png"
+    },
+    {
+      "url": "https://gdhomes.in/api/property-media/ec6894bb-2c39-4d66-8dc5-c3251853297e.png",
+      "status": 200,
+      "type": "image/png"
+    },
+    {
+      "url": "https://gdhomes.in/api/property-media/6eb38d23-d068-45e7-8352-731a30dff79b.png",
+      "status": 200,
+      "type": "image/png"
+    },
+    {
+      "url": "https://gdhomes.in/api/property-media/61d6079e-b32c-44ca-90a7-5d12fee39054.png",
+      "status": 200,
+      "type": "image/png"
+    },
+    {
+      "url": "https://gdhomes.in/api/property-media/8b851fec-c6de-47ad-9e10-41a19fe62de1.png",
+      "status": 200,
+      "type": "image/png"
+    },
+    {
+      "url": "https://gdhomes.in/api/property-media/0c8c4609-f0a5-4f1a-b427-110269e03e28.png",
+      "status": 200,
+      "type": "image/png"
+    },
+    {
+      "url": "https://gdhomes.in/api/property-media/25ca38fb-389c-4788-a8f5-5e595934261d.png",
+      "status": 200,
+      "type": "image/png"
+    },
+    {
+      "url": "https://gdhomes.in/api/property-media/1f173155-184d-427c-aa3c-20bf46ce8123.png",
+      "status": 200,
+      "type": "image/png"
+    },
+    {
+      "url": "https://gdhomes.in/neighbourhoods/diggi-road-v1.webp",
+      "status": 200,
+      "type": "image/webp"
+    },
+    {
+      "url": "https://gdhomes.in/api/property-media/2d39d5fe-8b4e-4456-8d51-1e0fe4da2317.png",
+      "status": 200,
+      "type": "image/png"
+    },
+    {
+      "url": "https://gdhomes.in/api/property-media/2ada79a0-c9d9-4c52-96cd-11600d8c3bad.png",
+      "status": 200,
+      "type": "image/png"
+    },
+    {
+      "url": "https://gdhomes.in/neighbourhoods/ajmer-road-v1.webp",
+      "status": 200,
+      "type": "image/webp"
+    },
+    {
+      "url": "https://gdhomes.in/neighbourhoods/balawala-v1.webp",
+      "status": 200,
+      "type": "image/webp"
+    },
+    {
+      "url": "https://gdhomes.in/neighbourhoods/manpur-teelawala-v1.webp",
+      "status": 200,
+      "type": "image/webp"
+    },
+    {
+      "url": "https://gdhomes.in/images/properties/interior.jpg",
+      "status": 200,
+      "type": "image/jpeg"
+    },
+    {
+      "url": "https://gdhomes.in/_next/static/chunks/1q8jmw_v-_gwr.js",
+      "status": 200,
+      "type": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://gdhomes.in/_next/static/chunks/45a-s2cjzp50x.css",
+      "status": 200,
+      "type": "text/css; charset=UTF-8"
+    },
+    {
+      "url": "https://gdhomes.in/_next/static/chunks/35fzscyqaeamn.js",
+      "status": 200,
+      "type": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://gdhomes.in/_next/static/chunks/0pp8d51-_4n4o.js",
+      "status": 200,
+      "type": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://gdhomes.in/_next/static/chunks/3he4kkged0at3.js",
+      "status": 200,
+      "type": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://gdhomes.in/_next/static/chunks/353pvfqua5wbw.js",
+      "status": 200,
+      "type": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://gdhomes.in/api/property-media/f87edd7c-a800-4fcc-8771-d74b7ebaaed6.jpg",
+      "status": 200,
+      "type": "image/jpeg"
+    },
+    {
+      "url": "https://gdhomes.in/api/property-media/d03ac560-15de-4d09-8683-fc259002506a.jpg",
+      "status": 200,
+      "type": "image/jpeg"
+    },
+    {
+      "url": "https://gdhomes.in/api/property-media/6e8b522a-9888-4548-a4fe-6bae1f67f117.jpg",
+      "status": 200,
+      "type": "image/jpeg"
+    },
+    {
+      "url": "https://gdhomes.in/api/property-media/e99331d5-6a26-4967-9494-f2f953ec8558.jpg",
+      "status": 200,
+      "type": "image/jpeg"
+    },
+    {
+      "url": "https://gdhomes.in/api/property-media/2fa7268a-3c3c-481f-b002-f5f46f1e5244.jpg",
+      "status": 200,
+      "type": "image/jpeg"
+    },
+    {
+      "url": "https://gdhomes.in/api/property-media/4696e095-7bd6-48e2-ad04-e66401156f16.jpg",
+      "status": 200,
+      "type": "image/jpeg"
+    },
+    {
+      "url": "https://gdhomes.in/api/property-media/59f173b3-30d2-46fc-b62a-9d3b7f190397.png",
+      "status": 200,
+      "type": "image/png"
+    },
+    {
+      "url": "https://gdhomes.in/api/property-media/f7d73a6d-1f33-4d8e-b06f-e317c0de9943.png",
+      "status": 200,
+      "type": "image/png"
+    },
+    {
+      "url": "https://gdhomes.in/api/property-media/7187e591-0633-4b0d-b0b3-8eaafdf59989.png",
+      "status": 200,
+      "type": "image/png"
+    },
+    {
+      "url": "https://gdhomes.in/api/property-media/24d647d5-fac8-4812-a56f-a0fb0f6a25a3.png",
+      "status": 200,
+      "type": "image/png"
+    },
+    {
+      "url": "https://gdhomes.in/api/property-media/4b05657e-4820-4405-8624-266314e0ccea.png",
+      "status": 200,
+      "type": "image/png"
+    },
+    {
+      "url": "https://gdhomes.in/api/property-media/171ba5d2-044a-45a4-8e9a-bb27e2000720.png",
+      "status": 200,
+      "type": "image/png"
+    },
+    {
+      "url": "https://gdhomes.in/api/property-media/33890f07-d1a1-476c-94ff-aebd8319677a.png",
+      "status": 200,
+      "type": "image/png"
+    },
+    {
+      "url": "https://gdhomes.in/properties/golden-city/brochure-page-2.png",
+      "status": 200,
+      "type": "image/png"
+    },
+    {
+      "url": "https://gdhomes.in/api/property-media/972426a1-84a5-4af3-9e9f-97b4bd4fc14c.png",
+      "status": 200,
+      "type": "image/png"
+    },
+    {
+      "url": "https://gdhomes.in/properties/golden-city/brochure-page-1.png",
+      "status": 200,
+      "type": "image/png"
+    },
+    {
+      "url": "https://gdhomes.in/api/property-media/264b4e4f-3371-4181-b9f6-a75b85c89fed.png",
+      "status": 200,
+      "type": "image/png"
+    },
+    {
+      "url": "https://gdhomes.in/properties/golden-city/brochure-page-3.png",
+      "status": 200,
+      "type": "image/png"
+    },
+    {
+      "url": "https://gdhomes.in/properties/golden-city/layout-preview.png",
+      "status": 200,
+      "type": "image/png"
+    },
+    {
+      "url": "https://gdhomes.in/properties/ds-enclave/poster.png",
+      "status": 200,
+      "type": "image/png"
+    },
+    {
+      "url": "https://gdhomes.in/properties/ds-enclave/layout-preview.png",
+      "status": 200,
+      "type": "image/png"
+    },
+    {
+      "url": "https://gdhomes.in/_next/static/chunks/3t-9u-6xkpnk8.js",
+      "status": 200,
+      "type": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://gdhomes.in/_next/static/chunks/1naflqgtyb892.js",
+      "status": 200,
+      "type": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://gdhomes.in/properties/vizata-enclave/cover.svg",
+      "status": 200,
+      "type": "image/svg+xml"
+    }
+  ],
+  "redirects": [
+    {
+      "url": "http://gdhomes.in/",
+      "status": 200,
+      "location": null
+    },
+    {
+      "url": "https://www.gdhomes.in/",
+      "status": 308,
+      "location": "https://gdhomes.in"
+    },
+    {
+      "url": "https://gdhomes.in/buy-property-in-jaipur/",
+      "status": 308,
+      "location": "/buy-property-in-jaipur"
+    },
+    {
+      "url": "https://gdhomes.in/seo-audit-missing-page-20261222",
+      "status": 404,
+      "location": null
+    }
+  ],
+  "robots": {
+    "status": 200,
+    "text": "User-Agent: *\nAllow: /\nAllow: /api/property-media/\nDisallow: /api/\nDisallow: /admin/\n\nSitemap: https://gdhomes.in/sitemap.xml\n"
+  },
+  "interpretation": "Next streamed HTML may place content in later segments outside the initial main tag. A short initial main is NOT proof of a blank rendered page; complete document H1/content is checked separately. Browser visual interactions remain unverified."
+}

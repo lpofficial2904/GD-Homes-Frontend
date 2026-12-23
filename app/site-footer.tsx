@@ -19,7 +19,7 @@ export function SiteFooter() {
     <div className="signature-footer-inner">
       <div className="signature-footer-invitation">
         <div><p className="signature-footer-eyebrow"><span/>{business.footerEyebrow}</p><h2 className="editorial">{business.footerTitle}<br/><em>{business.footerAccent}</em></h2></div>
-        <div className="signature-footer-invitation-action"><p>From your first search to your next move,<br/>discover the possibilities with GD Homes.</p><Link href="/properties">Explore properties <span><PropertyIcon name="arrow"/></span></Link></div>
+        <div className="signature-footer-invitation-action"><p>Looking to buy, sell or rent property in Jaipur?<br/>Compare current listings or share your requirements with GD Homes.</p><Link href="/properties">Explore properties <span><PropertyIcon name="arrow"/></span></Link></div>
       </div>
       <div className="signature-footer-columns">
         <div className="signature-footer-brand"><Link href="/" aria-label="GD Homes home" className="signature-footer-logo"><BrandLogo/></Link><p>{business.footerIntro}</p><span className="signature-footer-city"><PropertyIcon name="pin"/>{business.city}, {business.region}</span></div>

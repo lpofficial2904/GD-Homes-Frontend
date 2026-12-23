@@ -1,3 +1,4 @@
+import {responsiveImageProps} from '../lib/responsive-images.ts';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
@@ -11,7 +12,7 @@ const ts = require('typescript');
 function load(file, imports) {
   const compiled = { exports: {} };
   const code = ts.transpileModule(readFileSync(new URL(file, import.meta.url), 'utf8'), { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022, jsx: ts.JsxEmit.ReactJSX } }).outputText;
-  new Function('require', 'module', 'exports', 'Buffer', code)(key => key === './storage-config' || key === './storage-config.ts' ? { storageMode: () => 'json' } : imports[key.replace(/\.ts$/, '').replace(/^\.\.\/lib\//, '@shared/')], compiled, compiled.exports, Buffer);
+  new Function('require', 'module', 'exports', 'Buffer', code)(key => key === '@/lib/responsive-images' ? {responsiveImageProps} : key === 'next/navigation' ? {usePathname:()=>'/jaipur/ajmer-road/plots/test-property'} : key === './storage-config' || key === './storage-config.ts' ? { storageMode: () => 'json' } : imports[key.replace(/\.ts$/, '').replace(/^\.\.\/lib\//, '@shared/')], compiled, compiled.exports, Buffer);
   return compiled.exports;
 }
 const business = (await import('../lib/business.ts')).business;
@@ -21,6 +22,7 @@ test('mobile contact bar works without a dealer and attaches the open property t
   const React = require('react');
   const { renderToStaticMarkup } = require('react-dom/server');
   const { PropertyContactButtons } = load('../app/property-contact-buttons.tsx', {
+
     '@shared/company-contact': load('../../backend/lib/company-contact.ts', {}),
     '@/lib/use-public-business': { usePublicBusiness: () => business },
     'react/jsx-runtime': require('react/jsx-runtime'),
@@ -34,7 +36,7 @@ test('mobile contact bar works without a dealer and attaches the open property t
     const encoded = html.match(/https:\/\/wa.me\/919828325258\?text=([^"]+)/)?.[1];
     const message = decodeURIComponent(encoded);
     assert.ok(message.includes(title));
-    assert.ok(message.includes(`https://gdhomes.in/properties/${propertyId}`));
+    assert.ok(message.includes('https://gdhomes.in/jaipur/ajmer-road/plots/test-property'));
     assert.ok(!message.includes('undefined'));
     assert.ok(html.includes('rel="noopener noreferrer"'));
   }

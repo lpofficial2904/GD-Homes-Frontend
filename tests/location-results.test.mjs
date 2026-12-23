@@ -1,3 +1,4 @@
+import * as filterUrl from '../../backend/lib/filter-url.ts';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -18,7 +19,7 @@ const properties = [
 function render(snapshot) {
   const imports = {
     react: React, 'react/jsx-runtime': require('react/jsx-runtime'),
-    '@shared/nearby': nearby, '@shared/property-filters': filters,
+    '@shared/nearby': nearby, '@shared/filter-url':filterUrl,'@shared/property-filters': filters,
     '@/lib/location-session': { currentLocationSession: { subscribe: () => () => {}, getSnapshot: () => snapshot, getServerSnapshot: () => snapshot } },
     './nearby-property-suggestions': { NearbyPropertySuggestions: () => null },
     './property-listing-card': { PropertyListingCard: ({ property, locationNote }) => React.createElement('article', { 'data-property': property.id }, property.title, locationNote) },
