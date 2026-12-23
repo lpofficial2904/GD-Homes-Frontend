@@ -41,7 +41,7 @@ function deviceReading(position: GeolocationPosition): Coordinates | null {
     || !Number.isFinite(accuracy) || accuracy < 0 || !Number.isFinite(timestamp) || Date.now() - timestamp > 30000 || timestamp > Date.now() + 5000) return null;
   return { latitude, longitude, accuracy, timestamp };
 }
-function preciseEnough(point: Coordinates): boolean { return point.accuracy <= 500; }
+function preciseEnough(point: Coordinates): boolean { return point.accuracy <= 100; }
 const coarseLocationError = () => new Error('Your device location is too approximate for nearby homes. Enable precise location/GPS and try Detect again.');
 
 export function getCurrentCoordinates(): Promise<Coordinates> {

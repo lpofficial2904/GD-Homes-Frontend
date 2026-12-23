@@ -47,10 +47,10 @@ test('returns the best available estimate at timeout instead of inventing accura
   environment({ watchPosition(success) { reading = success; return 9; }, clearWatch(id) { cleared.push(id); } });
   const promise = getCurrentCoordinates();
   reading({ coords: { latitude: 28.46, longitude: 77.03, accuracy: 500 } });
-  reading({ coords: { latitude: 28.461, longitude: 77.031, accuracy: 112 } });
+  reading({ coords: { latitude: 28.461, longitude: 77.031, accuracy: 80 } });
   reading({ coords: { latitude: 28.462, longitude: 77.032, accuracy: 250 } });
   context.mock.timers.tick(15000);
-  assert.equal((await promise).accuracy, 112);
+  assert.equal((await promise).accuracy, 80);
   assert.deepEqual(cleared, [9]);
 });
 test('very coarse device readings are rejected for nearby search', async context => {
@@ -201,4 +201,15 @@ test('provider failure does not pretend coordinates are a city', async () => {
 test('missing address is surfaced instead of an empty successful lookup', async () => {
   mock.method(globalThis, 'fetch', async () => Response.json({ city: '', locality: '' }));
   await assert.rejects(resolveCurrentAddress({ latitude: 0, longitude: 0, accuracy: 5 }, new AbortController().signal), /No city or locality/);
+});
+
+
+test('requires fresh high-accuracy browser acquisition without cached positions',async()=>{
+ let options;
+ environment({getCurrentPosition(success,_failure,value){options=value;success({coords:{latitude:26.9,longitude:75.8,accuracy:15},timestamp:Date.now()});}});
+ const point=await getCurrentCoordinates();assert.equal(options.enableHighAccuracy,true);assert.equal(options.maximumAge,0);assert.equal(point.accuracy,15);
+});
+test('a 300-metre reading is not accepted as a precise nearby position',async()=>{
+ environment({getCurrentPosition(success){success({coords:{latitude:26.9,longitude:75.8,accuracy:300},timestamp:Date.now()});}});
+ await assert.rejects(getCurrentCoordinates(),/too approximate/);
 });
