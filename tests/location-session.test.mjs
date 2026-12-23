@@ -55,3 +55,5 @@ test('reverse lookup failure retains valid coordinates for nearby searches witho
   const session = createLocationSession({ getCurrentCoordinates: async () => point, resolveCurrentAddress: async () => { throw new Error('Address lookup unavailable.'); } });
   const result = await session.request(); assert.equal(result.phase, 'ready'); assert.equal(result.point, point); assert.equal(result.address.displayLabel,'Current location');assert.equal(result.address.match,'coordinates');assert.equal(result.address.locality,'');assert.equal(result.error,'');
 });
+
+test('coarse coordinates remain usable but never claim an exact neighbourhood',async()=>{const coarse={...point,accuracy:15000};const session=createLocationSession({getCurrentCoordinates:async()=>coarse,resolveCurrentAddress:async()=>({...address,fullAddress:'An estimated address'})});const result=await session.request();assert.equal(result.phase,'ready');assert.equal(result.point,coarse);assert.equal(result.address.displayLabel,'Approximate current location');assert.equal(result.address.match,'approximate');assert.equal(result.address.fullAddress,'');assert.equal(result.address.locality,'');});

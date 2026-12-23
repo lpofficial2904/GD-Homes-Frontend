@@ -53,7 +53,7 @@ test('returns the best available estimate at timeout instead of inventing accura
   assert.equal((await promise).accuracy, 80);
   assert.deepEqual(cleared, [9]);
 });
-test('very coarse device readings are rejected for nearby search', async context => {
+test('coarse device readings retain their real reported accuracy', async context => {
   context.mock.timers.enable({ apis: ['setTimeout'] });
   let reading;
   let cleared = false;
@@ -61,7 +61,7 @@ test('very coarse device readings are rejected for nearby search', async context
   const pending = getCurrentCoordinates();
   reading({ coords: { latitude: 28.46, longitude: 77.03, accuracy: 15000 } });
   context.mock.timers.tick(15000);
-  await assert.rejects(pending, /too approximate.*precise location/);
+  assert.equal((await pending).accuracy,15000);
   assert.equal(cleared, true);
 });
 test('a stale device reading is skipped until a fresh one arrives', async () => {
@@ -86,7 +86,7 @@ test('expired search positions are identified for a new device lookup', () => {
 });
 test('invalid coordinate ranges are not accepted from a fallback device reading', async () => {
   environment({ getCurrentPosition(success) { success({ coords: { latitude: 123, longitude: 456, accuracy: 5 } }); } });
-  await assert.rejects(getCurrentCoordinates(), /too approximate/);
+  await assert.rejects(getCurrentCoordinates(), /could not determine/);
 });
 test('permission denial explains how to retry', async () => {
   environment({ getCurrentPosition(success, failure) { failure({ code: 1 }); } });
@@ -209,7 +209,7 @@ test('requires fresh high-accuracy browser acquisition without cached positions'
  environment({getCurrentPosition(success,_failure,value){options=value;success({coords:{latitude:26.9,longitude:75.8,accuracy:15},timestamp:Date.now()});}});
  const point=await getCurrentCoordinates();assert.equal(options.enableHighAccuracy,true);assert.equal(options.maximumAge,0);assert.equal(point.accuracy,15);
 });
-test('a 300-metre reading is not accepted as a precise nearby position',async()=>{
+test('a valid 300-metre reading is available without claiming better precision',async()=>{
  environment({getCurrentPosition(success){success({coords:{latitude:26.9,longitude:75.8,accuracy:300},timestamp:Date.now()});}});
- await assert.rejects(getCurrentCoordinates(),/too approximate/);
+ assert.equal((await getCurrentCoordinates()).accuracy,300);
 });

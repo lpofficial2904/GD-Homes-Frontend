@@ -41,8 +41,6 @@ function deviceReading(position: GeolocationPosition): Coordinates | null {
     || !Number.isFinite(accuracy) || accuracy < 0 || !Number.isFinite(timestamp) || Date.now() - timestamp > 30000 || timestamp > Date.now() + 5000) return null;
   return { latitude, longitude, accuracy, timestamp };
 }
-function preciseEnough(point: Coordinates): boolean { return point.accuracy <= 100; }
-const coarseLocationError = () => new Error('Your device location is too approximate for nearby homes. Enable precise location/GPS and try Detect again.');
 
 export function getCurrentCoordinates(): Promise<Coordinates> {
   if (!globalThis.isSecureContext) return Promise.reject(new Error('Open this site on localhost or HTTPS to use your location.'));
@@ -62,7 +60,7 @@ export function getCurrentCoordinates(): Promise<Coordinates> {
       const cleanup = () => { finished = true; clearTimeout(timer); if (watch !== undefined) geolocation.clearWatch(watch); };
       const timer = setTimeout(() => {
         cleanup();
-        if (best && preciseEnough(best)) resolve(best); else reject(best ? coarseLocationError() : failure({ code: 3 }));
+        if (best) resolve(best); else reject(failure({ code: 3 }));
       }, 15000);
       try {
         watch = geolocation.watchPosition(position => {
@@ -74,13 +72,13 @@ export function getCurrentCoordinates(): Promise<Coordinates> {
         }, error => {
           if (finished) return;
           cleanup();
-          if (best && error.code !== 1 && preciseEnough(best)) resolve(best); else reject(best && error.code !== 1 ? coarseLocationError() : failure(error));
+          if (best && error.code !== 1) resolve(best); else reject(failure(error));
         }, options);
         if (finished) geolocation.clearWatch(watch);
       } catch { cleanup(); reject(failure({ code: 2 })); }
     } else {
       geolocation.getCurrentPosition(
-        position => { const point = deviceReading(position); if (point && preciseEnough(point)) resolve(point); else reject(coarseLocationError()); },
+        position => { const point = deviceReading(position); if (point) resolve(point); else reject(failure({code:2})); },
         error => reject(failure(error)), options,
       );
     }

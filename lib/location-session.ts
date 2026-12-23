@@ -26,10 +26,11 @@ export function createLocationSession(dependencies = { getCurrentCoordinates, re
           let address: LocationAddress;
           try { address = await dependencies.resolveCurrentAddress(point, controller.signal); }
           finally { clearTimeout(timeout); }
+          if(point.accuracy>100)address={...address,displayLabel:'Approximate current location',fullAddress:'',building:'',street:'',locality:'',searchQuery:'',match:'approximate'};
           update({ phase: 'ready', point, address, error: '' });
         } catch (error) {
           if(point){
-            update({phase:'ready',point,address:{city:'',locality:'',region:'',searchQuery:'',displayLabel:'Current location',match:'coordinates',provider:'device'},error:''});
+            update({phase:'ready',point,address:{city:'',locality:'',region:'',searchQuery:'',displayLabel:point.accuracy>100?'Approximate current location':'Current location',match:point.accuracy>100?'approximate':'coordinates',provider:'device'},error:''});
           }else update({ phase: 'error', point, address: null, error: error instanceof DOMException && error.name === 'AbortError' ? 'Location address lookup timed out. Enter your locality manually or retry.' : error instanceof Error ? error.message : 'Unable to detect your location. Enter your locality manually.' });
         } finally { pending = null; }
         return snapshot;

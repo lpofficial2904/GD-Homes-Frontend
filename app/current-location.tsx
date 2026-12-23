@@ -49,11 +49,12 @@ export function CurrentLocation({ query, setQuery, onDetected, onManual, onLocat
       <p className="mt-1 text-[11px] text-[#516a83]">Check the building and address before using it.</p>
       {currentAddress.provider === 'google' && <a href="https://maps.google.com" target="_blank" rel="noopener noreferrer" className="mt-1 inline-block text-[11px] underline underline-offset-2">Google Maps</a>}
     </div>}
-    <div id="location-status" aria-live="polite" aria-atomic="true" className={busy || error || currentAddress?.match==='coordinates' || currentAddress?.match==='city' ? 'mt-2 text-xs leading-5' : 'sr-only'}>
+    <div id="location-status" aria-live="polite" aria-atomic="true" className={busy || error || currentAddress?.match==='coordinates' || currentAddress?.match==='city' || currentAddress?.match==='approximate' ? 'mt-2 text-xs leading-5' : 'sr-only'}>
       {phase === 'locating' && <p className="text-[#516a83]">Allow location access. Refining your device position for up to 15 seconds…</p>}
       {phase === 'resolving' && <p className="text-[#516a83]">Coordinates found. Looking up your city…</p>}
+      {currentAddress?.match==='approximate'&&<p className="text-[#516a83]">Your browser returned an approximate position. Nearby distances may be inaccurate. Enable precise location and press Detect to improve it.</p>}
       {currentAddress?.match==='coordinates'&&<p className="mt-2 text-[11px] leading-5 text-[#516a83]" role="status">Location detected. Nearby search uses your device position; the address name is unavailable.</p>}
-    {currentAddress?.match==='city'&&<p className="mt-2 text-[11px] leading-5 text-[#516a83]" role="status">City detected. Nearby results use your precise device position.</p>}
+    {currentAddress?.match==='city'&&<p className="mt-2 text-[11px] leading-5 text-[#516a83]" role="status">City detected. Nearby results use your device position.</p>}
     {error && <p role="alert" className="text-amber-800">{error}</p>}
     </div>
   </div>;

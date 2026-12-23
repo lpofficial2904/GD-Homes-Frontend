@@ -7,3 +7,7 @@ The reported screenshot occurs after valid device coordinates are acquired but r
 ## Precise device acquisition
 
 Browser acquisition continues to request enableHighAccuracy: true and maximumAge: 0, with watchPosition seeking a <=50 m fix for up to 15 seconds. The maximum accepted best reading is now 100 m (previously 500 m); poorer readings require a fresh retry with precise location enabled. The search UI shows the device-reported accuracy and an explicit Check on map link for the actual coordinates. Address/city labels never replace the device search origin. Exact building accuracy cannot be guaranteed by web code. 31 location/session tests pass, covering acquisition options, stale readings, improving fixes, coarse rejection, permission errors and geocoder fallback. A physical phone GPS test and live deployment are still pending.
+
+## Desktop approximate readings
+
+The strict 100 m rejection introduced in the previous revision was too restrictive for desktop location providers. Valid fresh browser readings now retain their actual accuracy after seeking a better fix; permission denial and invalid/stale readings remain errors. Readings over 100 m are explicitly labelled Approximate current location, with no exact street/building/locality claim and an accuracy warning. Device coordinates still drive distance search; Detect retries the native high-accuracy request. This does not turn an approximate provider estimate into GPS precision. 32 location/session tests pass, including coarse-reading acceptance without false address precision.
