@@ -11,3 +11,7 @@ Browser acquisition continues to request enableHighAccuracy: true and maximumAge
 ## Desktop approximate readings
 
 The strict 100 m rejection introduced in the previous revision was too restrictive for desktop location providers. Valid fresh browser readings now retain their actual accuracy after seeking a better fix; permission denial and invalid/stale readings remain errors. Readings over 100 m are explicitly labelled Approximate current location, with no exact street/building/locality claim and an accuracy warning. Device coordinates still drive distance search; Detect retries the native high-accuracy request. This does not turn an approximate provider estimate into GPS precision. 32 location/session tests pass, including coarse-reading acceptance without false address precision.
+
+## Keep the resolved locality visible
+
+For approximate readings, the UI now keeps the reverse-geocoder's actual locality/area name as Near [name], rather than replacing it with a generic Approximate current location label. City-only data remains city-level. Accuracy is still displayed separately, estimated building/street details are suppressed for approximate readings, and the actual device coordinates remain the search origin. Generic text is used only if no provider returns a place name. Added regressions for a 125 m reading, preserved locality and duplicate Near prefixes. 34 location/session tests pass.

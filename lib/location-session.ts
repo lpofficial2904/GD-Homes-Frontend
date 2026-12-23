@@ -26,7 +26,11 @@ export function createLocationSession(dependencies = { getCurrentCoordinates, re
           let address: LocationAddress;
           try { address = await dependencies.resolveCurrentAddress(point, controller.signal); }
           finally { clearTimeout(timeout); }
-          if(point.accuracy>100)address={...address,displayLabel:'Approximate current location',fullAddress:'',building:'',street:'',locality:'',searchQuery:'',match:'approximate'};
+          if(point.accuracy>100){
+            const area=(address.locality||address.city||address.displayLabel).replace(/^Near\s+/i,'').trim();
+            const named=area&&!/^(?:approximate )?current location$/i.test(area);
+            address={...address,displayLabel:named?'Near '+area:'Approximate current location',fullAddress:'',building:'',street:'',match:'approximate'};
+          }
           update({ phase: 'ready', point, address, error: '' });
         } catch (error) {
           if(point){
