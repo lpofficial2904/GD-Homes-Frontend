@@ -126,40 +126,41 @@
   .refined-filter-actions>button:last-child{display:flex;align-items:center;gap:18px;background:#102b3d;color:#fff;padding:10px 12px;border-radius:5px;font-size:10px}
   .property-results-toolbar{gap:8px}
 }
-.enquiry-confirmation-premium .enquiry-confirmation-content>.confirmation-readable-reference{font-size:8px;color:#516a83;margin:0 0 15px;letter-spacing:.02em}
-.confirmation-readable-reference strong{font-size:10px;color:#0065b3;font-weight:500;margin-left:6px;white-space:nowrap}
+.enquiry-confirmation-premium .enquiry-confirmation-content>.confirmation-readable-reference{font-size:10px;color:#516a83;margin:0 0 17px;padding:10px 0 14px;border-bottom:1px dashed #dce7f5;letter-spacing:.02em}
+.confirmation-readable-reference strong{display:inline-block;font-size:10px;color:#0065b3;font-weight:600;margin-left:6px;white-space:normal;overflow-wrap:anywhere}
 
-.enquiry-confirmation.enquiry-confirmation-premium{width:min(460px,calc(100vw - 28px));max-height:calc(100dvh - 28px);border:1px solid #dce7f5;border-radius:17px;background:radial-gradient(ellipse at 50% 28%,#ffffff,#ffffff 85%);box-shadow:0 35px 110px #102b3d52;animation:none}
-.enquiry-confirmation-premium::backdrop{background:#102b3d6b;backdrop-filter:blur(9px)}
-.enquiry-confirmation-premium .enquiry-confirmation-topline{padding:12px 23px;background:transparent;color:#102b3d;border-bottom:1px solid #dce7f5;letter-spacing:0}
+.enquiry-confirmation.enquiry-confirmation-premium{width:min(490px,calc(100vw - 28px));max-height:calc(100dvh - 28px);border:1px solid #ffffffb3;border-radius:24px;background:#fff;box-shadow:0 40px 120px #071d3866,0 8px 24px #071d3826;animation:none}
+.enquiry-confirmation-premium::backdrop{background:#071d3894;backdrop-filter:blur(12px)}
+.enquiry-confirmation-premium .enquiry-confirmation-topline{padding:17px 26px;background:linear-gradient(120deg,#102b3d,#174a6a);color:#fff;border-bottom:1px solid #ffffff1f;letter-spacing:0}
 .confirmation-brand{display:flex;align-items:center;gap:10px}
-.enquiry-confirmation-premium .enquiry-confirmation-topline .confirmation-original-logo{width:44px;height:38px;background:transparent;padding:0;border-radius:0}
+.enquiry-confirmation-premium .enquiry-confirmation-topline .confirmation-original-logo{width:46px;height:42px;background:#fff;padding:4px;border-radius:10px}
 .confirmation-brand>span{font-size:11px;font-weight:600;letter-spacing:.09em}
-.confirmation-brand small{display:block;font-size:6px;font-weight:400;letter-spacing:.18em;color:#0065b3;margin-top:4px}
-.enquiry-confirmation-premium .enquiry-confirmation-topline .confirmation-status{display:flex;align-items:center;gap:6px;border:1px solid #dce7f5;border-radius:20px;padding:6px 9px;color:#516a83;background:#f5f9ff;font-size:8px;letter-spacing:.02em;white-space:nowrap}
-.confirmation-status i{width:4px;height:4px;border-radius:50%;background:#315d80}
-.enquiry-confirmation-premium .enquiry-confirmation-content{padding:21px 30px 19px}
+.confirmation-brand small{display:block;font-size:7px;font-weight:400;letter-spacing:.18em;color:#d7bd8b;margin-top:5px}
+.enquiry-confirmation-premium .enquiry-confirmation-topline .confirmation-status{display:flex;align-items:center;gap:7px;border:1px solid #ffffff30;border-radius:20px;padding:7px 10px;color:#e7f3ff;background:#ffffff0d;font-size:9px;letter-spacing:.02em;white-space:nowrap}
+.confirmation-status i{width:5px;height:5px;border-radius:50%;background:#9fe2ca;box-shadow:0 0 0 3px #9fe2ca17}
+.enquiry-confirmation-premium .enquiry-confirmation-content{padding:25px 32px 20px;background:radial-gradient(ellipse at 50% 0%,#edf5ff,transparent 48%)}
 .confirmation-seal-stage{position:relative;display:grid;place-items:center;width:88px;height:88px;margin:0 auto 14px}
-.confirmation-seal-orbit{position:absolute;inset:0;border:1px solid #dce7f545;border-radius:50%}
+.confirmation-seal-orbit{position:absolute;inset:0;border:1px solid #0075d51a;border-radius:50%}
 .confirmation-seal-orbit:after{content:'';position:absolute;inset:8px;border:1px solid #dce7f524;border-radius:50%}
-.enquiry-confirmation-premium .enquiry-confirmation-seal{width:59px;height:59px;background:linear-gradient(140deg,#eaf3ff,#f5f9ff);border:1px solid #dce7f5;box-shadow:0 6px 15px #102b3d0b;margin:0;color:#102b3d}
+.enquiry-confirmation-premium .enquiry-confirmation-seal{width:62px;height:62px;background:linear-gradient(145deg,#008bee,#0062b4);border:1px solid #ffffff;box-shadow:0 8px 22px #0075d530,0 0 0 7px #0075d509;margin:0;color:#fff}
 .enquiry-confirmation-premium .enquiry-confirmation-seal svg{width:31px;height:31px}
 .confirmation-seal-spark{position:absolute;width:5px;height:5px;border-radius:1px;background:#d8b579;transform:rotate(45deg)}
 .confirmation-spark-one{right:7px;top:20px}
 .confirmation-spark-two{left:9px;bottom:20px;width:3px;height:3px;background:#91b7db}
-.enquiry-confirmation-premium .enquiry-confirmation-content .eyebrow{font-size:7px;letter-spacing:.18em;color:#0065b3}
-.enquiry-confirmation-premium .enquiry-confirmation-content h2{font-size:35px;line-height:1.08;letter-spacing:-.035em;margin:12px 0 14px}
+.enquiry-confirmation-premium .enquiry-confirmation-content .eyebrow{font-size:8px;font-weight:600;letter-spacing:.17em;color:#0065b3}
+.enquiry-confirmation-premium .enquiry-confirmation-content h2{font-size:41px;line-height:1.08;letter-spacing:-.035em;margin:13px 0 15px}
 .enquiry-confirmation-premium h2 em{font-weight:400;color:#0065b3}
-.enquiry-confirmation-premium .enquiry-confirmation-content>p:not(.eyebrow):not(.enquiry-confirmation-countdown){font-size:11px;line-height:1.9;color:#516a83;max-width:325px;margin-left:auto;margin-right:auto}
-.enquiry-confirmation-premium .enquiry-confirmation-property{justify-content:start;gap:12px;text-align:left;margin:21px 0 15px;padding:12px;background:#f5f9ff;border:1px solid #dce7f5;border-radius:8px}
+.enquiry-confirmation-premium .enquiry-confirmation-content>p:not(.eyebrow):not(.enquiry-confirmation-countdown){font-size:12px;line-height:1.85;color:#516a83;max-width:355px;margin-left:auto;margin-right:auto}
+.enquiry-confirmation-premium .enquiry-confirmation-property{justify-content:start;gap:12px;text-align:left;margin:21px 0 15px;padding:15px;background:linear-gradient(110deg,#f3f8ff,#fbfdff);border:1px solid #dce7f5;border-left:3px solid #0075d5;border-radius:12px}
 .confirmation-property-mark{display:grid;place-items:center;width:34px;height:36px;flex:none;background:#ffffff;border:1px solid #dce7f5;border-radius:5px}
 .enquiry-confirmation-premium .confirmation-property-mark svg{width:17px;height:17px;color:#0065b3}
-.enquiry-confirmation-property small{display:block;color:#0065b3;font-size:6px;letter-spacing:.13em;line-height:1.6}
-.enquiry-confirmation-property strong{display:block;font-size:11px;line-height:1.6;font-weight:500;color:#102b3d;margin-top:3px}
-.confirmation-receipt{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px 15px;margin:14px 0 17px;color:#516a83;font-size:8px}
+.enquiry-confirmation-property small{display:block;color:#0065b3;font-size:7px;letter-spacing:.13em;line-height:1.6}
+.enquiry-confirmation-property strong{display:block;font-size:12px;line-height:1.6;font-weight:600;color:#102b3d;margin-top:4px;overflow-wrap:anywhere}
+.confirmation-receipt{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px 15px;margin:14px 0 17px;color:#516a83;font-size:9px}
 .confirmation-receipt>span{display:inline-flex;align-items:center;gap:5px}
 .confirmation-receipt svg{width:12px;height:12px;color:#516a83}
-.enquiry-confirmation-premium .enquiry-confirmation-content .confirmation-home-button{margin-top:0;padding:10px 11px 10px 16px;border-radius:7px;font-size:11px;box-shadow:0 4px 12px #102b3d0d}
+.enquiry-confirmation-premium .enquiry-confirmation-content .confirmation-home-button{margin-top:0;min-height:48px;padding:10px 12px 10px 18px;border:1px solid #ffffff26;border-radius:11px;background:linear-gradient(110deg,#0075d5,#0065b3);font-size:12px;box-shadow:0 5px 14px #0075d526;transition:box-shadow .2s,filter .2s}
+.enquiry-confirmation-premium .confirmation-home-button:hover{filter:brightness(1.06);box-shadow:0 7px 18px #0075d536}
 .confirmation-home-button>span{display:grid;place-items:center;width:27px;height:27px;border:1px solid #ffffff26;border-radius:50%;background:#ffffff08;transition:transform .2s}
 .confirmation-home-button>span svg{width:14px;height:14px}
 .confirmation-home-button:hover>span{transform:translateX(2px)}

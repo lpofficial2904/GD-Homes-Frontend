@@ -42,17 +42,16 @@ export function CurrentLocation({ query, setQuery, onDetected, onManual, onLocat
       </button>
       <div className="min-w-0 flex-1"><div className="mb-1.5 flex items-center justify-between gap-2"><button type="button" onClick={() => void locate()} disabled={busy} className="text-left text-[10px] font-bold uppercase tracking-[.13em] text-[#516a83]">Location</button><button type="button" onClick={() => void locate()} disabled={busy} className="whitespace-nowrap text-[10px] font-semibold text-[#0065b3] hover:underline">{busy ? 'Locating…' : 'Detect'}</button></div><input id="property-location" aria-label="Jaipur locality or project" aria-describedby="location-status" value={busy ? '' : query} onChange={e => edit(e.target.value)} onClick={() => { if (!query.trim() && !attempted.current) void locate(); }} placeholder={phase === 'locating' ? 'Getting your location…' : phase === 'resolving' ? 'Finding your city…' : 'City, locality or project'} className="block w-full min-w-0 bg-transparent text-base text-navy placeholder:text-[#516a83] focus:outline-none sm:text-sm"/></div>
     </div>
-    {acceptDetection&&location.point&&!busy&&<div className="mt-2 flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[#dce7f5] bg-[#f5f9ff] px-3 py-2 text-[11px] text-[#516a83]"><span>Device location / Accuracy: about {Math.max(1,Math.ceil(location.point.accuracy))} m</span><a href={'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(location.point.latitude+','+location.point.longitude)} target="_blank" rel="noopener noreferrer" className="font-medium text-[#0065b3] underline underline-offset-2">Check on map</a></div>}
     {currentAddress?.fullAddress && <div className="mt-2 rounded-lg bg-[#f5f9ff] px-3 py-2.5 text-xs leading-5 text-[#516a83]">
       <p className="font-medium text-navy">Detected address</p>
       <p className="mt-1 break-words">{currentAddress.fullAddress}</p>
       <p className="mt-1 text-[11px] text-[#516a83]">Check the building and address before using it.</p>
       {currentAddress.provider === 'google' && <a href="https://maps.google.com" target="_blank" rel="noopener noreferrer" className="mt-1 inline-block text-[11px] underline underline-offset-2">Google Maps</a>}
     </div>}
-    <div id="location-status" aria-live="polite" aria-atomic="true" className={busy || error || currentAddress?.match==='coordinates' || currentAddress?.match==='city' || currentAddress?.match==='approximate' ? 'mt-2 text-xs leading-5' : 'sr-only'}>
+    <div id="location-status" aria-live="polite" aria-atomic="true" className={busy || error || currentAddress?.match==='coordinates' || currentAddress?.match==='city' ? 'mt-2 text-xs leading-5' : 'sr-only'}>
       {phase === 'locating' && <p className="text-[#516a83]">Allow location access. Refining your device position for up to 15 seconds…</p>}
       {phase === 'resolving' && <p className="text-[#516a83]">Coordinates found. Looking up your city…</p>}
-      {currentAddress?.match==='approximate'&&<p className="text-[#516a83]">Your browser returned an approximate position. Nearby distances may be inaccurate. Enable precise location and press Detect to improve it.</p>}
+
       {currentAddress?.match==='coordinates'&&<p className="mt-2 text-[11px] leading-5 text-[#516a83]" role="status">Location detected. Nearby search uses your device position; the address name is unavailable.</p>}
     {currentAddress?.match==='city'&&<p className="mt-2 text-[11px] leading-5 text-[#516a83]" role="status">City detected. Nearby results use your device position.</p>}
     {error && <p role="alert" className="text-amber-800">{error}</p>}
