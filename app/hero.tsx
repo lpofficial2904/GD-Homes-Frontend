@@ -30,7 +30,6 @@ export function LuxuryHero({
         height={1400}
         unoptimized={/^https?:/.test(scene === "Exterior" ? business.heroImage : business.heroInteriorImage)}
         sizes="100vw"
-        preload={scene === "Exterior"}
         loading="eager"
         fetchPriority="high"
         className="scene-image absolute inset-0 -z-20 h-full w-full object-cover object-[65%_56%]"
