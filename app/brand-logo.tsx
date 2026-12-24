@@ -4,7 +4,7 @@ import {responsiveImageProps} from '@/lib/responsive-images';
 import { usePublicBusiness } from '@/lib/use-public-business';
 
 /** One original logo asset for every public-facing brand placement. */
-export function BrandLogo({ className = '', priority = false }: { className?: string; priority?: boolean }) {
+export function BrandLogo({ className = '', priority = false, sizes = '96px' }: { className?: string; priority?: boolean; sizes?: string }) {
   const business = usePublicBusiness();
-  return <img src={business.logoUrl} {...responsiveImageProps(business.logoUrl,priority?'(max-width:760px) 264px, 340px':'96px')} alt={business.logoAlt || business.name} width={1340} height={1170} loading="eager" fetchPriority={priority ? 'high' : 'auto'} decoding="async" className={`brand-logo-image ${className}`}/>;
+  return <img src={business.logoUrl} {...responsiveImageProps(business.logoUrl,sizes)} alt={business.logoAlt || business.name} width={1340} height={1170} loading={priority ? 'eager' : 'lazy'} fetchPriority={priority ? 'high' : 'auto'} decoding="async" className={`brand-logo-image ${className}`}/>;
 }

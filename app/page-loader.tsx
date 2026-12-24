@@ -26,7 +26,7 @@ function RouteLoader() {
       <motion.p className="brand-loader-eyebrow" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: .45 }}>JAIPUR · REAL ESTATE</motion.p>
       <div className="brand-loader-stage">
         <motion.div className="brand-loader-halo" aria-hidden="true" initial={{ opacity: 0, scale: reducedMotion ? 1 : .85 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 1.5 }}/>
-        <motion.div className="brand-loader-logo" initial={{ opacity: 0, y: reducedMotion ? 0 : 18, scale: reducedMotion ? 1 : .94 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ duration: .85, ease: [.22, 1, .36, 1] }}><BrandLogo priority/></motion.div>
+        <motion.div className="brand-loader-logo" initial={{ opacity: 0, y: reducedMotion ? 0 : 18, scale: reducedMotion ? 1 : .94 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ duration: .85, ease: [.22, 1, .36, 1] }}><BrandLogo sizes="(max-width:760px) 264px, 340px"/></motion.div>
       </div>
       <motion.div className="brand-loader-caption" initial={{ opacity: 0, y: reducedMotion ? 0 : 6 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: .5, duration: .55 }}>
         <p>A place for your next chapter.</p>
